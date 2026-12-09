@@ -88,6 +88,14 @@ export function getCompanyId() {
     return rawId.toLowerCase().trim().replace(/[^a-z0-9-_]/g, "") || "default";
 }
 
+export function resolveCompanyId(cfg) {
+    if (cfg && cfg.name) {
+        const slug = slugifyCompanyName(cfg.name);
+        if (slug) return slug;
+    }
+    return getCompanyId();
+}
+
 function normalizeBlocks(rawBlocks) {
     return {
         ...DEFAULT_BLOCKS,
@@ -184,8 +192,8 @@ export function decodeBase64ToConfig(b64) {
 
 export function buildShareableUrl(cfg) {
     const baseUrl = window.location.href.split("?")[0].split("#")[0];
-    const companyId = getCompanyId();
-    return `${baseUrl}?id=${companyId}`;
+    const targetId = resolveCompanyId(cfg);
+    return `${baseUrl}?id=${targetId}`;
 }
 
 export function loadInitialConfig() {
@@ -221,14 +229,14 @@ export function loadInitialConfig() {
     }
 }
 
-export async function saveActiveConfig(cfg) {
+export async function saveActiveConfig(cfg, explicitId = null) {
     const merged = {
         ...DEFAULT_CONFIG,
         ...cfg,
         blocks: normalizeBlocks(cfg.blocks)
     };
     state.config = merged;
-    const companyId = getCompanyId();
+    const companyId = explicitId || resolveCompanyId(merged);
 
     try {
         localStorage.setItem(`${STORAGE_KEYS.ACTIVE}_${companyId}`, JSON.stringify(merged));
@@ -288,7 +296,7 @@ export function subscribeToCloudConfig(onUpdate) {
         unsubscribeCloud = null;
     }
 
-    const companyId = getCompanyId();
+    const companyId = resolveCompanyId(state.config);
     const startListener = () => {
         unsubscribeCloud = db.collection("businesses").doc(companyId).onSnapshot((doc) => {
             if (!doc.exists) return;

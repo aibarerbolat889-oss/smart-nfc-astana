@@ -157,7 +157,7 @@ function renderSavedClientsList() {
             fillFormFromConfig(cleanCfg);
             renderPage();
             showGeneratedLink(cleanCfg);
-            showToast(`"${cleanCfg.name}" базаға жазылды ✓`);
+            showToast(`"${cleanCfg.name}" жеке базаға жазылды ✓`);
         };
 
         const linkBtn = document.createElement("button");
@@ -322,7 +322,7 @@ export function initAdminSystem() {
         this.disabled = false;
         renderPage();
         showGeneratedLink(newCfg);
-        showToast(cloudOk ? "Базаға сақталды — барлығында жаңарады! ✓" : "Локальды сақталды (база ережесін тексеріңіз)");
+        showToast(cloudOk ? "Жеке базаға сақталды — барлығында жаңарады! ✓" : "Локальды сақталды (база ережесін тексеріңіз)");
     });
 
     document.getElementById("copy-nfc-url-btn").addEventListener("click", function () {
@@ -361,6 +361,7 @@ export function initAdminSystem() {
 
         await saveActiveConfig(cfgToSave);
         renderPage();
+        showGeneratedLink(cfgToSave);
 
         if (existingIdx >= 0) {
             list[existingIdx] = securedClient;
