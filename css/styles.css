@@ -1,0 +1,192 @@
+:root {
+    --accent: #D4AF37;
+    --accent-soft: rgba(212, 175, 55, 0.15);
+    --accent-border: rgba(212, 175, 55, 0.42);
+    --accent-contrast: #09090B;
+
+    /* Қараңғы режим (Dark) */
+    --page-bg: #050507;
+    --shell-bg: #0C0D10;
+    --shell-border: rgba(255, 255, 255, 0.09);
+    --header-bg: radial-gradient(circle at top, rgba(212, 175, 55, 0.18), transparent 65%), #090A0D;
+    --header-text: #F4F4F6;
+    --header-sub: #A1A1AA;
+    --sheet-bg: #111217;
+    --card-bg: #181920;
+    --card-hover: #1E2029;
+    --card-border: rgba(255, 255, 255, 0.08);
+    --text-primary: #F4F4F6;
+    --text-secondary: #A1A1AA;
+    --text-muted: #71717A;
+    --input-bg: #121318;
+    --input-border: rgba(255, 255, 255, 0.12);
+    --modal-border: rgba(255, 255, 255, 0.10);
+    --modal-sub: #A1A1AA;
+}
+
+:root[data-theme="light"] {
+    /* Жарық режим (Light) */
+    --page-bg: #E8ECF2;
+    --shell-bg: #F6F5F0;
+    --shell-border: rgba(15, 23, 42, 0.10);
+    --header-bg: radial-gradient(circle at top, rgba(212, 175, 55, 0.24), transparent 70%), #141519;
+    --header-text: #FFFFFF;
+    --header-sub: #D4D4D8;
+    --sheet-bg: #F6F5F0;
+    --card-bg: #FFFFFF;
+    --card-hover: #FAF9F5;
+    --card-border: rgba(15, 23, 42, 0.08);
+    --text-primary: #18181B;
+    --text-secondary: #52525B;
+    --text-muted: #71717A;
+    --input-bg: #F4F3EE;
+    --input-border: rgba(15, 23, 42, 0.12);
+    --modal-border: rgba(15, 23, 42, 0.10);
+    --modal-sub: #52525B;
+}
+
+body {
+    background-color: var(--page-bg);
+    color: var(--text-primary);
+    transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+.app-shell {
+    background-color: var(--shell-bg);
+    border-color: var(--shell-border);
+    color: var(--text-primary);
+    transition: background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease;
+}
+
+.header-backdrop {
+    background: var(--header-bg);
+    color: var(--header-text);
+    transition: background 0.25s ease, color 0.25s ease;
+}
+
+.curved-sheet {
+    background-color: var(--sheet-bg);
+    color: var(--text-primary);
+    border-top-left-radius: 26px;
+    border-top-right-radius: 26px;
+    margin-top: -12px;
+    position: relative;
+    z-index: 2;
+    transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+.bento-card {
+    background-color: var(--card-bg);
+    border: 1px solid var(--card-border);
+    color: var(--text-primary);
+    transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+}
+
+.bento-card-interactive:hover {
+    background-color: var(--card-hover);
+}
+
+.bento-card-interactive:active {
+    transform: scale(0.99);
+}
+
+.themed-input {
+    background-color: var(--input-bg);
+    border: 1px solid var(--input-border);
+    color: var(--text-primary);
+    transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.themed-input::placeholder {
+    color: var(--text-muted);
+}
+
+.themed-input:focus {
+    outline: none;
+    border-color: var(--accent);
+}
+
+.accent-text {
+    color: var(--accent);
+}
+
+.accent-bg {
+    background-color: var(--accent);
+    color: var(--accent-contrast);
+}
+
+.accent-soft-bg {
+    background-color: var(--accent-soft);
+}
+
+/* Жарық режимде бонус картасы да таза көрінуі үшін */
+:root[data-theme="dark"] #ui-bonus-card {
+    background-color: rgba(212, 175, 55, 0.10) !important;
+    border-color: var(--accent-border) !important;
+}
+
+:root[data-theme="dark"] #ui-bonus-text {
+    color: #E4E4E7 !important;
+}
+
+:root[data-theme="light"] #ui-bonus-card {
+    background-color: #F4EFE6 !important;
+    border-color: #E5DEC9 !important;
+}
+
+:root[data-theme="light"] #ui-bonus-text {
+    color: #27272A !important;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(6px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.fade-in {
+    animation: fadeIn 0.2s ease-out;
+}
+
+@keyframes shake {
+
+    0%,
+    100% {
+        transform: translateX(0);
+    }
+
+    25% {
+        transform: translateX(-6px);
+    }
+
+    75% {
+        transform: translateX(6px);
+    }
+}
+
+.animate-shake {
+    animation: shake 0.25s ease-in-out 2;
+}
+
+/* ===== TEST CSS PATCH START ===== */
+.curved-sheet .bento-card-interactive {
+    box-shadow:
+        inset 1.5px 1.5px 1px rgba(255, 255, 255, 0.22),
+        inset -1.5px -1.5px 1.5px rgba(255, 255, 255, 0.08),
+        0 6px 14px rgba(0, 0, 0, 0.34);
+}
+
+:root[data-theme="light"] .curved-sheet .bento-card-interactive {
+    box-shadow:
+        inset 1.5px 1.5px 1px rgba(255, 255, 255, 0.95),
+        inset -1.5px -1.5px 1.5px rgba(255, 255, 255, 0.55),
+        0 5px 12px rgba(15, 23, 42, 0.08);
+}
+
+/* ===== TEST CSS PATCH END ===== */

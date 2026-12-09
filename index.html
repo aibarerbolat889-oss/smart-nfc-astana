@@ -1,0 +1,1163 @@
+<!DOCTYPE html>
+<html lang="kk">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart NFC — Цифрлық Бизнес Карта</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body class="min-h-screen flex justify-center items-start sm:py-6 px-0 sm:px-4 font-sans antialiased">
+
+    <main
+        class="app-shell w-full max-w-[440px] sm:rounded-[34px] sm:border min-h-screen sm:min-h-0 overflow-hidden shadow-2xl relative">
+
+        <!-- 1. ЖОҒАРҒЫ БӨЛЕК БРЕНД / ЛОГОТИП АЙМАҒЫ -->
+        <header class="header-backdrop pt-5 pb-6 px-6 text-center relative">
+            <div class="flex items-center justify-between gap-2 mb-5">
+                <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full border text-[11px] font-semibold"
+                    style="background-color: rgba(255,255,255,0.06); border-color: rgba(255,255,255,0.14); color: var(--header-text);">
+                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+                    <span>SMART NFC PASS</span>
+                </div>
+
+                <div class="flex items-center gap-1.5">
+                    <div class="inline-flex items-center rounded-full px-1 py-0.5 border text-[11px] font-bold"
+                        style="background-color: rgba(255,255,255,0.06); border-color: rgba(255,255,255,0.14); color: var(--header-text);">
+                        <button type="button" id="lang-kk-btn" class="px-2 py-0.5 rounded-full transition">ҚАЗ</button>
+                        <span class="opacity-35">/</span>
+                        <button type="button" id="lang-ru-btn" class="px-2 py-0.5 rounded-full transition">РУС</button>
+                    </div>
+
+                    <button type="button" id="public-theme-toggle-btn" title="Теманы ауыстыру"
+                        aria-label="Теманы ауыстыру"
+                        class="w-7 h-7 rounded-full border flex items-center justify-center text-xs active:scale-90 transition"
+                        style="background-color: rgba(255,255,255,0.06); border-color: rgba(255,255,255,0.14); color: var(--header-text);">
+                        ☀️
+                    </button>
+                </div>
+            </div>
+
+            <!-- Бөлек логотип / монограмма рамкасы -->
+            <div class="relative w-20 h-20 mx-auto mb-3.5">
+                <img id="ui-logo-img" src="" alt="Логотип"
+                    class="hidden w-20 h-20 rounded-2xl object-cover border shadow-xl"
+                    style="border-color: var(--accent-border);">
+                <div id="ui-logo-monogram"
+                    class="w-20 h-20 rounded-2xl border flex items-center justify-center font-display text-2xl font-extrabold accent-text shadow-xl"
+                    style="background-color: rgba(24, 24, 27, 0.85); border-color: var(--accent-border);">
+                    QC</div>
+            </div>
+
+            <!-- Ірі атау және қосымша атау -->
+            <h1 id="ui-name"
+                class="font-display text-2xl sm:text-3xl font-extrabold tracking-wide uppercase leading-none accent-text">
+                QAZAQ</h1>
+            <p id="ui-name-sub" class="font-display text-xs sm:text-sm font-bold tracking-[0.18em] uppercase mt-1.5"
+                style="color: var(--header-text);">COFFEE & KITCHEN</p>
+            <p id="ui-subtitle" class="text-xs mt-1.5 font-medium" style="color: var(--header-sub);">
+                Кофехана & Мейрамхана • Астана</p>
+        </header>
+
+        <!-- 2. ШЕТІ ИІЛГЕН БӨЛЕК НЕГІЗГІ БЛОК -->
+        <div class="curved-sheet px-4 pt-4 pb-6 space-y-3">
+
+            <!-- Бонус / Сыйлық баннері -->
+            <section id="ui-bonus-card" class="rounded-2xl border p-3.5"
+                style="background-color: #F4EFE6; border-color: #E5DEC9;">
+                <div class="flex items-start gap-2.5">
+                    <span class="text-base leading-none mt-0.5">🎁</span>
+                    <div class="min-w-0">
+                        <div id="ui-bonus-badge" class="text-xs font-bold accent-text mb-0.5">Арнайы бонус / Сыйлық
+                        </div>
+                        <p id="ui-bonus-text" class="text-xs font-medium leading-snug" style="color: #27272A;"></p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 5-жұлдызды бағалау картасы -->
+            <section id="ui-rating-card" class="bento-card rounded-2xl p-4">
+                <h2 id="ui-rate-title" class="font-display text-sm sm:text-base font-bold leading-snug">Қызмет көрсетуді
+                    бағалаңыз:</h2>
+                <p id="ui-rate-sub" class="text-[11px] sm:text-xs mt-0.5" style="color: var(--text-secondary);">Сіздің
+                    пікіріңіз бізге күн сайын
+                    жақсаруға көмектеседі</p>
+
+                <div class="flex items-center gap-3 mt-3">
+                    <!-- 2GIS эмблемасы -->
+                    <div class="w-11 h-11 rounded-xl bg-[#9AD62B] flex items-center justify-center shrink-0 shadow-sm">
+                        <div class="w-6 h-6 rounded-full bg-white flex items-center justify-center">
+                            <span class="font-extrabold text-[11px] text-[#0F172A]">2G</span>
+                        </div>
+                    </div>
+
+                    <div class="min-w-0 flex-1">
+                        <div id="star-group" class="flex items-center gap-1" role="radiogroup" aria-label="Бағалау">
+                            <button type="button" data-star="1" class="star-btn text-slate-400/50 focus:outline-none">
+                                <svg class="w-7 h-7 fill-current" viewBox="0 0 24 24">
+                                    <path
+                                        d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" />
+                                </svg>
+                            </button>
+                            <button type="button" data-star="2" class="star-btn text-slate-400/50 focus:outline-none">
+                                <svg class="w-7 h-7 fill-current" viewBox="0 0 24 24">
+                                    <path
+                                        d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" />
+                                </svg>
+                            </button>
+                            <button type="button" data-star="3" class="star-btn text-slate-400/50 focus:outline-none">
+                                <svg class="w-7 h-7 fill-current" viewBox="0 0 24 24">
+                                    <path
+                                        d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" />
+                                </svg>
+                            </button>
+                            <button type="button" data-star="4" class="star-btn text-slate-400/50 focus:outline-none">
+                                <svg class="w-7 h-7 fill-current" viewBox="0 0 24 24">
+                                    <path
+                                        d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" />
+                                </svg>
+                            </button>
+                            <button type="button" data-star="5" class="star-btn text-slate-400/50 focus:outline-none">
+                                <svg class="w-7 h-7 fill-current" viewBox="0 0 24 24">
+                                    <path
+                                        d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" />
+                                </svg>
+                            </button>
+                        </div>
+                        <p id="rating-status" class="text-[11px] font-semibold mt-0.5"
+                            style="color: var(--text-secondary);">
+                            Жұлдызшаны таңдаңыз ↑</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Негізгі әрекет батырмалары -->
+            <section class="space-y-2.5">
+                <button type="button" id="action-menu-btn"
+                    class="bento-card bento-card-interactive w-full p-3.5 rounded-2xl flex items-center justify-between text-left">
+                    <div class="flex items-center gap-3 min-w-0">
+                        <div class="w-10 h-10 rounded-xl flex items-center justify-center text-lg shrink-0"
+                            style="background-color: #FEF3C7; color: #D97706;">📋</div>
+                        <div class="min-w-0">
+                            <div id="ui-menu-title" class="text-sm font-bold truncate">Онлайн-мәзір / Прайс</div>
+                            <div id="ui-menu-desc" class="text-[11px] truncate" style="color: var(--text-secondary);">
+                                Толық тізім мен
+                                бағаларды көру</div>
+                        </div>
+                    </div>
+                    <svg class="w-4 h-4 shrink-0" style="color: var(--text-muted);" fill="none" stroke="currentColor"
+                        viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+                    </svg>
+                </button>
+
+                <button type="button" id="action-wifi-btn"
+                    class="bento-card bento-card-interactive w-full p-3.5 rounded-2xl flex items-center justify-between text-left">
+                    <div class="flex items-center gap-3 min-w-0">
+                        <div class="w-10 h-10 rounded-xl flex items-center justify-center text-lg shrink-0"
+                            style="background-color: #E0F2FE; color: #0284C7;">📶</div>
+                        <div class="min-w-0">
+                            <div id="ui-wifi-title" class="text-sm font-bold truncate">Wi-Fi-ға қосылу</div>
+                            <div id="ui-wifi-sub" class="text-[11px] truncate" style="color: var(--text-secondary);">
+                                Тегін интернет
+                            </div>
+                        </div>
+                    </div>
+                    <svg class="w-4 h-4 shrink-0" style="color: var(--text-muted);" fill="none" stroke="currentColor"
+                        viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+                    </svg>
+                </button>
+
+                <a id="action-ig-btn" href="#" target="_blank" rel="noopener noreferrer"
+                    class="bento-card bento-card-interactive w-full p-3.5 rounded-2xl flex items-center justify-between">
+                    <div class="flex items-center gap-3 min-w-0">
+                        <div class="w-10 h-10 rounded-xl flex items-center justify-center text-lg shrink-0"
+                            style="background-color: #FCE7F3; color: #DB2777;">📸</div>
+                        <div class="min-w-0">
+                            <div id="ui-ig-title" class="text-sm font-bold truncate">Instagram парақшамыз</div>
+                            <div id="ui-ig-desc" class="text-[11px] truncate" style="color: var(--text-secondary);">
+                                Жаңалықтар, акциялар және фотолар
+                            </div>
+                        </div>
+                    </div>
+                    <svg class="w-4 h-4 shrink-0" style="color: var(--text-muted);" fill="none" stroke="currentColor"
+                        viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+                    </svg>
+                </a>
+
+                <button type="button" id="action-wa-btn"
+                    class="bento-card bento-card-interactive w-full p-3.5 rounded-2xl flex items-center justify-between text-left">
+                    <div class="flex items-center gap-3 min-w-0">
+                        <div class="w-10 h-10 rounded-xl flex items-center justify-center text-lg shrink-0"
+                            style="background-color: #DCFCE7; color: #16A34A;">💬</div>
+                        <div class="min-w-0">
+                            <div id="ui-wa-card-title" class="text-sm font-bold truncate">Кері байланыс / WhatsApp</div>
+                            <div id="ui-wa-card-desc" class="text-[11px] truncate"
+                                style="color: var(--text-secondary);">Сапа менеджеріне хабарласу
+                            </div>
+                        </div>
+                    </div>
+                    <svg class="w-4 h-4 shrink-0" style="color: var(--text-muted);" fill="none" stroke="currentColor"
+                        viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+                    </svg>
+                </button>
+            </section>
+
+            <!-- ФУТЕР -->
+            <footer class="pt-3 pb-1 text-center select-none">
+                <div class="inline-flex items-center justify-center gap-1.5 text-[11px]"
+                    style="color: var(--text-muted);">
+                    <span id="footer-brand-tap" class="cursor-pointer">Smart NFC • Астана</span>
+                    <button type="button" id="security-lock-trigger" title="Әкімші панелі"
+                        aria-label="Әкімші панеліне кіру"
+                        class="p-1 rounded-lg opacity-60 hover:opacity-100 transition">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+                        </svg>
+                    </button>
+                </div>
+            </footer>
+        </div>
+
+        <!-- MODAL 0: ПІКІР ЖӘНЕ БАҒАЛАУ (REVIEW MODAL) -->
+        <div id="review-modal"
+            class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-md flex items-center justify-center p-4">
+            <div id="review-modal-card"
+                class="bento-card w-full max-w-[420px] rounded-3xl p-5 sm:p-6 max-h-[90vh] flex flex-col shadow-2xl fade-in">
+                <div class="flex items-center justify-between pb-3 border-b shrink-0"
+                    style="border-color: var(--modal-border);">
+                    <div>
+                        <h3 id="modal-review-title" class="font-display text-base sm:text-lg font-bold">Қызметті бағалау
+                        </h3>
+                        <p id="modal-review-sub" class="text-[11px]" style="color: var(--modal-sub);">Пікіріңіз біз үшін
+                            өте маңызды</p>
+                    </div>
+                    <button type="button" data-close="review-modal" aria-label="Жабу"
+                        class="w-9 h-9 rounded-full bg-slate-500/15 hover:bg-slate-500/25 active:scale-90 flex items-center justify-center text-base font-bold transition shrink-0">✕</button>
+                </div>
+
+                <div class="overflow-y-auto pt-4 space-y-4">
+                    <div class="text-center">
+                        <div id="modal-star-group" class="flex justify-center items-center gap-2 my-1"
+                            role="radiogroup">
+                            <button type="button" data-star="1"
+                                class="star-btn p-1 text-slate-400/50 focus:outline-none">
+                                <svg class="w-11 h-11 fill-current" viewBox="0 0 24 24">
+                                    <path
+                                        d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" />
+                                </svg>
+                            </button>
+                            <button type="button" data-star="2"
+                                class="star-btn p-1 text-slate-400/50 focus:outline-none">
+                                <svg class="w-11 h-11 fill-current" viewBox="0 0 24 24">
+                                    <path
+                                        d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" />
+                                </svg>
+                            </button>
+                            <button type="button" data-star="3"
+                                class="star-btn p-1 text-slate-400/50 focus:outline-none">
+                                <svg class="w-11 h-11 fill-current" viewBox="0 0 24 24">
+                                    <path
+                                        d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" />
+                                </svg>
+                            </button>
+                            <button type="button" data-star="4"
+                                class="star-btn p-1 text-slate-400/50 focus:outline-none">
+                                <svg class="w-11 h-11 fill-current" viewBox="0 0 24 24">
+                                    <path
+                                        d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" />
+                                </svg>
+                            </button>
+                            <button type="button" data-star="5"
+                                class="star-btn p-1 text-slate-400/50 focus:outline-none">
+                                <svg class="w-11 h-11 fill-current" viewBox="0 0 24 24">
+                                    <path
+                                        d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" />
+                                </svg>
+                            </button>
+                        </div>
+                        <p id="modal-rating-status" class="text-xs sm:text-sm font-bold accent-text mt-1"></p>
+                    </div>
+
+                    <!-- 1–3 ЖҰЛДЫЗ ПАНЕЛІ -->
+                    <div id="private-feedback-panel" class="hidden pt-3 border-t fade-in"
+                        style="border-color: var(--modal-border);">
+                        <div class="rounded-2xl bg-amber-500/10 border border-amber-500/30 p-3.5 mb-3">
+                            <p id="ui-low-title" class="text-xs sm:text-sm font-bold text-amber-500">Қызметімізді
+                                жақсартуға көмектесіңіз</p>
+                            <p id="ui-low-sub" class="text-[11px] sm:text-xs mt-0.5" style="color: var(--modal-sub);">
+                                Хабарламаңыз
+                                тікелей Сапа менеджері WhatsApp-ына жіберіледі:</p>
+                        </div>
+                        <div id="quick-tags-container" class="flex flex-wrap gap-1.5 mb-3"></div>
+                        <textarea id="private-message-input" rows="3"
+                            placeholder="Ұсынысыңызды немесе ескертуіңізді осында жазыңыз..."
+                            class="themed-input w-full rounded-2xl p-3.5 text-sm"></textarea>
+                        <button type="button" id="send-wa-feedback-btn"
+                            class="mt-3.5 w-full py-3.5 px-4 rounded-2xl bg-[#25D366] hover:bg-[#20bd5a] active:scale-[0.99] transition text-black font-bold text-sm flex items-center justify-center gap-2 shadow-lg">
+                            <span id="ui-wa-btn-text">WhatsApp арқылы Сапа менеджеріне жіберу</span>
+                        </button>
+                    </div>
+
+                    <!-- 4–5 ЖҰЛДЫЗ ПАНЕЛІ -->
+                    <div id="public-feedback-panel" class="hidden pt-3 border-t fade-in"
+                        style="border-color: var(--modal-border);">
+                        <div class="rounded-2xl accent-soft-bg border p-3.5 mb-3 text-center">
+                            <p id="ui-high-title" class="text-xs sm:text-sm font-bold accent-text">Жоғары бағаңызға
+                                рақмет! ⭐</p>
+                            <p id="ui-high-sub" class="text-[11px] sm:text-xs mt-0.5" style="color: var(--modal-sub);">
+                                Дайын пікірді
+                                1 батырмамен көшіріп, 2GIS-ке қойыңыз:</p>
+                        </div>
+                        <div id="templates-container" class="space-y-2 mb-4"></div>
+                        <a id="ui-gis-btn" href="#" target="_blank" rel="noopener noreferrer"
+                            class="w-full py-3.5 px-4 rounded-2xl bg-[#26B34B] hover:bg-[#209e41] active:scale-[0.99] transition text-white font-bold text-sm flex items-center justify-center gap-2 shadow-lg shadow-[#26B34B]/25">
+                            <span id="ui-gis-btn-text">⭐ 2GIS-те пікір қалдыру</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- MODAL 1: МӘЗІР -->
+        <div id="sample-menu-modal"
+            class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
+            <div
+                class="bento-card w-full max-w-[440px] rounded-t-3xl sm:rounded-3xl p-5 max-h-[85vh] flex flex-col shadow-2xl fade-in">
+                <div class="flex items-center justify-between pb-3 border-b shrink-0"
+                    style="border-color: var(--modal-border);">
+                    <h3 id="sample-menu-title" class="font-display text-base font-bold">📋 Онлайн мәзір (Үлгі)</h3>
+                    <button type="button" data-close="sample-menu-modal"
+                        class="w-8 h-8 rounded-full bg-slate-500/15 hover:bg-slate-500/25 flex items-center justify-center text-sm">✕</button>
+                </div>
+                <div id="sample-menu-list" class="overflow-y-auto py-2 divide-y"
+                    style="border-color: var(--modal-border);"></div>
+            </div>
+        </div>
+
+        <!-- MODAL 2: WI-FI -->
+        <div id="wifi-modal"
+            class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+            <div class="bento-card w-full max-w-sm rounded-3xl p-5 shadow-2xl fade-in">
+                <div class="flex items-center justify-between pb-3 border-b" style="border-color: var(--modal-border);">
+                    <h3 id="modal-wifi-title" class="font-display text-base font-bold flex items-center gap-2">
+                        <span>📶</span> Wi-Fi-ға қосылу
+                    </h3>
+                    <button type="button" data-close="wifi-modal"
+                        class="w-8 h-8 rounded-full bg-slate-500/15 hover:bg-slate-500/25 flex items-center justify-center text-sm">✕</button>
+                </div>
+                <div class="my-4 space-y-3 text-center">
+                    <div class="inline-block p-3 rounded-2xl bg-white border shadow-sm">
+                        <img id="modal-wifi-qr" src="" alt="Wi-Fi QR" class="w-36 h-36 mx-auto"
+                            onerror="this.parentElement.classList.add('hidden')">
+                    </div>
+                    <p id="modal-wifi-qr-hint" class="text-[11px]" style="color: var(--modal-sub);">Камерамен QR-кодты
+                        сканерлеңіз немесе
+                        құпиясөзді көшіріңіз</p>
+                    <div class="p-3 rounded-2xl themed-input text-left">
+                        <div id="modal-wifi-ssid-label" class="text-[11px]" style="color: var(--modal-sub);">Желі атауы
+                            (Wi-Fi):</div>
+                        <div id="modal-wifi-ssid" class="text-sm font-bold mt-0.5"></div>
+                    </div>
+                    <div class="p-3 rounded-2xl themed-input flex items-center justify-between gap-2 text-left">
+                        <div>
+                            <div id="modal-wifi-pwd-label" class="text-[11px]" style="color: var(--modal-sub);">
+                                Құпиясөз:</div>
+                            <div id="modal-wifi-pwd" class="text-base font-mono font-bold accent-text mt-0.5"></div>
+                        </div>
+                        <button type="button" id="copy-wifi-pwd-btn"
+                            class="py-2.5 px-3.5 rounded-xl accent-bg active:scale-95 font-bold text-xs transition">Құпиясөзді
+                            көшіру</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- MODAL 3: ҚҰПИЯСӨЗ -->
+        <div id="pin-security-modal"
+            class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-md flex items-center justify-center p-4">
+            <div id="pin-card-box" class="bento-card w-full max-w-xs rounded-3xl p-6 text-center shadow-2xl fade-in">
+                <div id="pin-modal-lock-icon"
+                    class="w-12 h-12 mx-auto mb-3 rounded-2xl accent-soft-bg border flex items-center justify-center accent-text cursor-pointer select-none active:scale-90 transition">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+                    </svg>
+                </div>
+                <h3 class="font-display text-base font-bold">Әкімші панелі қорғалған</h3>
+                <p class="text-xs mt-1" style="color: var(--modal-sub);">Баптауларды ашу үшін құпиясөзді
+                    енгізіңіз</p>
+                <p id="pin-hint-reveal"
+                    class="hidden mt-2 text-xs font-mono font-bold accent-text bg-amber-500/10 border border-amber-500/30 rounded-xl py-1.5 px-2.5">
+                </p>
+                <form id="pin-verify-form" class="mt-4 space-y-3">
+                    <input type="password" id="pin-code-input" maxlength="24" placeholder="Құпиясөз" autocomplete="off"
+                        class="themed-input w-full text-center text-lg font-mono tracking-[0.2em] py-3 rounded-2xl">
+                    <p id="pin-error-msg" class="hidden text-xs font-semibold text-rose-500">Қате құпиясөз! Қайта
+                        теріңіз.</p>
+                    <div class="grid grid-cols-2 gap-2 pt-1">
+                        <button type="button" data-close="pin-security-modal"
+                            class="py-2.5 px-3 rounded-xl border text-xs font-semibold"
+                            style="border-color: var(--modal-border); color: var(--modal-sub);">Бас тарту</button>
+                        <button type="submit"
+                            class="py-2.5 px-3 rounded-xl accent-bg font-bold text-xs shadow-md">Ашу</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- MODAL 4: ӘКІМШІ ПАНЕЛІ -->
+        <div id="generator-modal"
+            class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
+            <div
+                class="bento-card w-full max-w-[440px] rounded-t-3xl sm:rounded-3xl p-5 max-h-[92vh] flex flex-col shadow-2xl fade-in">
+                <div class="flex items-center justify-between pb-3 border-b shrink-0"
+                    style="border-color: var(--modal-border);">
+                    <div>
+                        <h3 class="font-display text-base font-bold accent-text">⚙️ Бизнес баптаулары</h3>
+                        <p class="text-[11px]" style="color: var(--modal-sub);">Әмбебап стиль, логотип және NFC
+                            сілтеме</p>
+                    </div>
+                    <div class="flex items-center gap-1.5">
+                        <button type="button" id="lock-admin-btn"
+                            class="py-1.5 px-2.5 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 text-rose-500 font-bold text-[11px] transition">🔒
+                            Құлыптау</button>
+                        <button type="button" data-close="generator-modal"
+                            class="w-8 h-8 rounded-full bg-slate-500/15 hover:bg-slate-500/25 flex items-center justify-center text-sm">✕</button>
+                    </div>
+                </div>
+
+                <div class="overflow-y-auto py-3.5 space-y-4 pr-1">
+                    <div>
+                        <label class="block text-xs font-semibold mb-1.5">1. Дайын сала шаблоны:</label>
+                        <div class="grid grid-cols-2 gap-2">
+                            <button type="button" id="tpl-restaurant-btn"
+                                class="py-2.5 px-3 rounded-xl border text-xs font-bold transition flex items-center justify-center gap-1.5"><span>☕</span>
+                                Мейрамхана / Кафе</button>
+                            <button type="button" id="tpl-detailing-btn"
+                                class="py-2.5 px-3 rounded-xl border text-xs font-bold transition flex items-center justify-center gap-1.5"><span>🚗</span>
+                                Автомойка / Детейлинг</button>
+                        </div>
+                    </div>
+
+                    <div class="p-3.5 rounded-2xl themed-input space-y-3">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-bold">🎨 Дизайн және бренд түсі</span>
+                            <div class="inline-flex rounded-xl p-0.5 border" style="border-color: var(--modal-border);">
+                                <button type="button" id="theme-dark-btn"
+                                    class="px-2.5 py-1 rounded-lg text-[11px] font-bold transition">🌙 Қараңғы</button>
+                                <button type="button" id="theme-light-btn"
+                                    class="px-2.5 py-1 rounded-lg text-[11px] font-bold transition">☀️ Ашық</button>
+                            </div>
+                        </div>
+                        <div class="flex items-center justify-between gap-2">
+                            <div id="accent-swatches" class="flex items-center gap-2">
+                                <button type="button" data-color="#D4AF37"
+                                    class="w-7 h-7 rounded-full border-2 border-white shadow"
+                                    style="background:#D4AF37;"></button>
+                                <button type="button" data-color="#10B981"
+                                    class="w-7 h-7 rounded-full border-2 border-transparent shadow"
+                                    style="background:#10B981;"></button>
+                                <button type="button" data-color="#2563EB"
+                                    class="w-7 h-7 rounded-full border-2 border-transparent shadow"
+                                    style="background:#2563EB;"></button>
+                                <button type="button" data-color="#F43F5E"
+                                    class="w-7 h-7 rounded-full border-2 border-transparent shadow"
+                                    style="background:#F43F5E;"></button>
+                                <button type="button" data-color="#8B5CF6"
+                                    class="w-7 h-7 rounded-full border-2 border-transparent shadow"
+                                    style="background:#8B5CF6;"></button>
+                            </div>
+                            <label class="inline-flex items-center gap-1.5 text-[11px] font-medium cursor-pointer">
+                                <span>Басқа:</span>
+                                <input type="color" id="inp-accent-picker" value="#D4AF37"
+                                    class="w-7 h-7 rounded cursor-pointer bg-transparent border-0">
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="p-3.5 rounded-2xl themed-input space-y-2.5">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-bold">🖼️ Компания логотипі</span>
+                            <button type="button" id="clear-logo-btn"
+                                class="text-[11px] text-rose-500 hover:underline">Өшіру (Монограмма)</button>
+                        </div>
+                        <input type="url" id="inp-logo-url" placeholder="Логотип суретінің URL сілтемесі (https://...)"
+                            class="themed-input w-full rounded-xl px-3 py-2 text-xs">
+                        <label
+                            class="block w-full py-2 px-3 rounded-xl border border-dashed text-center text-[11px] font-semibold cursor-pointer hover:opacity-80 transition"
+                            style="border-color: var(--accent-border); color: var(--accent);">
+                            📁 Құрылғыдан сурет жүктеу
+                            <input type="file" id="inp-logo-file" accept="image/*" class="hidden">
+                        </label>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                        <div>
+                            <label class="block text-[11px] mb-1" style="color: var(--modal-sub);">Мекеме атауы
+                                *</label>
+                            <input type="text" id="inp-name" class="themed-input w-full rounded-xl px-3 py-2.5 text-xs">
+                        </div>
+                        <div>
+                            <label class="block text-[11px] mb-1" style="color: var(--modal-sub);">Санаты /
+                                Қаласы</label>
+                            <input type="text" id="inp-subtitle"
+                                class="themed-input w-full rounded-xl px-3 py-2.5 text-xs">
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                        <div>
+                            <label class="block text-[11px] mb-1" style="color: var(--modal-sub);">2GIS сілтемесі
+                                *</label>
+                            <input type="url" id="inp-gis" class="themed-input w-full rounded-xl px-3 py-2.5 text-xs">
+                        </div>
+                        <div>
+                            <label class="block text-[11px] mb-1" style="color: var(--modal-sub);">WhatsApp нөмірі
+                                (77...) *</label>
+                            <input type="text" id="inp-wa" class="themed-input w-full rounded-xl px-3 py-2.5 text-xs">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-[11px] mb-1" style="color: var(--modal-sub);">Сыйлық / Бонус
+                            баннері</label>
+                        <textarea id="inp-bonus" rows="2"
+                            class="themed-input w-full rounded-xl px-3 py-2 text-xs"></textarea>
+                    </div>
+
+                    <div>
+                        <label class="block text-[11px] mb-1" style="color: var(--modal-sub);">Сыртқы Мәзір/Прайс
+                            сілтемесі</label>
+                        <input type="url" id="inp-menu-url" class="themed-input w-full rounded-xl px-3 py-2.5 text-xs">
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-2.5">
+                        <div>
+                            <label class="block text-[11px] mb-1" style="color: var(--modal-sub);">Wi-Fi атауы</label>
+                            <input type="text" id="inp-wifi-name"
+                                class="themed-input w-full rounded-xl px-3 py-2.5 text-xs">
+                        </div>
+                        <div>
+                            <label class="block text-[11px] mb-1" style="color: var(--modal-sub);">Wi-Fi
+                                құпиясөзі</label>
+                            <input type="text" id="inp-wifi-pass"
+                                class="themed-input w-full rounded-xl px-3 py-2.5 text-xs">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-[11px] mb-1" style="color: var(--modal-sub);">Instagram
+                            сілтемесі</label>
+                        <input type="url" id="inp-ig" class="themed-input w-full rounded-xl px-3 py-2.5 text-xs">
+                    </div>
+
+                    <!-- БАСТЫ БЕТТЕГІ БЛОКТАРДЫ ҚОСУ / АЛЫП ТАСТАУ -->
+                    <div class="p-3.5 rounded-2xl themed-input space-y-2.5">
+                        <div class="text-xs font-bold">🧩 Басты беттегі блоктар (қосу / алып тастау)</div>
+                        <div class="grid grid-cols-2 gap-2 text-xs">
+                            <label class="flex items-center gap-2 p-2 rounded-xl border cursor-pointer"
+                                style="border-color: var(--modal-border);">
+                                <input type="checkbox" id="blk-bonus" class="accent-amber-500 rounded" checked>
+                                <span>🎁 Бонус баннері</span>
+                            </label>
+                            <label class="flex items-center gap-2 p-2 rounded-xl border cursor-pointer"
+                                style="border-color: var(--modal-border);">
+                                <input type="checkbox" id="blk-rating" class="accent-amber-500 rounded" checked>
+                                <span>⭐ 2GIS / Бағалау</span>
+                            </label>
+                            <label class="flex items-center gap-2 p-2 rounded-xl border cursor-pointer"
+                                style="border-color: var(--modal-border);">
+                                <input type="checkbox" id="blk-menu" class="accent-amber-500 rounded" checked>
+                                <span>📋 Мәзір / Прайс</span>
+                            </label>
+                            <label class="flex items-center gap-2 p-2 rounded-xl border cursor-pointer"
+                                style="border-color: var(--modal-border);">
+                                <input type="checkbox" id="blk-wifi" class="accent-amber-500 rounded" checked>
+                                <span>📶 Wi-Fi</span>
+                            </label>
+                            <label class="flex items-center gap-2 p-2 rounded-xl border cursor-pointer"
+                                style="border-color: var(--modal-border);">
+                                <input type="checkbox" id="blk-instagram" class="accent-amber-500 rounded" checked>
+                                <span>📸 Instagram</span>
+                            </label>
+                            <label class="flex items-center gap-2 p-2 rounded-xl border cursor-pointer"
+                                style="border-color: var(--modal-border);">
+                                <input type="checkbox" id="blk-whatsapp" class="accent-amber-500 rounded" checked>
+                                <span>💬 WhatsApp</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="p-3.5 rounded-2xl themed-input flex items-center justify-between gap-3">
+                        <div>
+                            <div class="text-xs font-bold">🔐 Әкімші құпиясөзі</div>
+                            <div class="text-[10px]" style="color: var(--modal-sub);">4, 6, 8 сан немесе әріптер (кемі 4
+                                таңба)</div>
+                        </div>
+                        <input type="text" id="inp-admin-pin" maxlength="24"
+                            class="themed-input w-32 text-center font-mono font-bold text-sm py-2 px-2 rounded-xl">
+                    </div>
+
+                    <button type="button" id="apply-and-generate-btn"
+                        class="w-full py-3.5 px-4 rounded-2xl accent-bg active:scale-[0.99] font-extrabold text-xs sm:text-sm transition shadow-lg">Сақтау
+                        және NFC сілтемесін жасау</button>
+
+                    <div id="generated-link-box" class="hidden p-3.5 rounded-2xl themed-input border space-y-2 fade-in"
+                        style="border-color: var(--accent-border);">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-bold accent-text">🔗 Дайын NFC-сілтеме:</span>
+                            <span id="nfc-bytes-badge"
+                                class="text-[10px] font-semibold px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-500">0
+                                байт</span>
+                        </div>
+                        <input type="text" id="generated-url-output" readonly
+                            class="themed-input w-full rounded-xl px-2.5 py-2 text-[11px] font-mono">
+                        <button type="button" id="copy-nfc-url-btn"
+                            class="w-full py-2.5 px-3 rounded-xl bg-[#26B34B] hover:bg-[#209e41] active:scale-[0.99] text-white font-bold text-xs transition">🔗
+                            NFC сілтемені көшіру</button>
+                    </div>
+
+                    <div class="pt-3 border-t space-y-2.5" style="border-color: var(--modal-border);">
+                        <div class="flex items-center justify-between">
+                            <h4 class="text-xs font-bold">📋 Сақталған клиенттер тізімі</h4>
+                            <button type="button" id="save-to-clients-btn"
+                                class="py-1.5 px-3 rounded-xl accent-soft-bg border accent-text font-bold text-[11px] transition">💾
+                                Тізімге қосу</button>
+                        </div>
+                        <div id="saved-clients-list" class="space-y-2"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="toast-notification"
+            class="hidden fixed bottom-6 left-1/2 -translate-x-1/2 z-50 accent-bg font-bold text-xs py-2.5 px-4 rounded-full shadow-2xl">
+            Сақталды! ✓</div>
+    </main>
+
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+
+    <!-- ES6 Модульдері -->
+    <script type="module" src="js/main.js"></script>
+
+    <!-- ===== TEST PATCH START: 紧凑多端适配 / 立体反光 / 下拉刷新 / 外部图标替换 ===== -->
+    <style id="test-v2-patch-style">
+        #test-ptr-bar {
+            position: fixed;
+            top: 0;
+            left: 50%;
+            transform: translate(-50%, -120%);
+            z-index: 70;
+            padding: 6px 14px;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 700;
+            background: var(--accent);
+            color: var(--accent-contrast);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.32);
+            transition: transform 0.16s ease;
+            pointer-events: none;
+            white-space: nowrap;
+        }
+
+        body {
+            padding-top: 0 !important;
+            padding-bottom: 0 !important;
+        }
+
+        .app-shell {
+            max-width: 440px;
+            min-height: 100dvh;
+            border-radius: 0;
+        }
+
+        .header-backdrop {
+            padding-top: 12px !important;
+            padding-bottom: 18px !important;
+        }
+
+        .header-backdrop>div.flex {
+            margin-bottom: 12px !important;
+        }
+
+        .header-backdrop .relative.w-20.h-20 {
+            width: 64px !important;
+            height: 64px !important;
+            margin-bottom: 10px !important;
+        }
+
+        .curved-sheet {
+            padding: 10px 12px 14px !important;
+            gap: 8px !important;
+        }
+
+        .curved-sheet>*+* {
+            margin-top: 8px !important;
+        }
+
+        .curved-sheet .space-y-2\.5>*+* {
+            margin-top: 7px !important;
+        }
+
+        .curved-sheet .bento-card,
+        #ui-bonus-card {
+            padding: 10px 12px !important;
+            border-radius: 16px !important;
+        }
+
+        /* 16:9 横屏与大屏设备紧凑兼容 */
+        @media (min-width: 720px) {
+            body {
+                align-items: center !important;
+                padding: 12px 16px !important;
+            }
+
+            .app-shell {
+                max-width: 820px !important;
+                min-height: auto !important;
+                border-radius: 26px !important;
+            }
+
+            .curved-sheet .space-y-2\.5 {
+                display: grid;
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 8px;
+            }
+
+            .curved-sheet .space-y-2\.5>*+* {
+                margin-top: 0 !important;
+            }
+        }
+
+        @media (max-height: 700px) {
+            .header-backdrop {
+                padding-top: 10px !important;
+                padding-bottom: 14px !important;
+            }
+
+            .header-backdrop .relative.w-20.h-20 {
+                width: 54px !important;
+                height: 54px !important;
+                margin-bottom: 8px !important;
+            }
+
+            .curved-sheet .bento-card,
+            #ui-bonus-card {
+                padding: 8px 10px !important;
+            }
+        }
+
+        /* 功能按键左上 + 右下高光反光与立体浮雕 */
+        .curved-sheet .bento-card-interactive,
+        .curved-sheet #ui-rating-card {
+            position: relative;
+            background-image: linear-gradient(145deg, rgba(255, 255, 255, 0.05), rgba(0, 0, 0, 0.14));
+            box-shadow:
+                inset 1.5px 1.5px 1px rgba(255, 255, 255, 0.22),
+                inset -1.5px -1.5px 1.5px rgba(255, 255, 255, 0.08),
+                0 6px 14px rgba(0, 0, 0, 0.34);
+        }
+
+        :root[data-theme="light"] .curved-sheet .bento-card-interactive,
+        :root[data-theme="light"] .curved-sheet #ui-rating-card {
+            background-image: linear-gradient(145deg, rgba(255, 255, 255, 0.75), rgba(15, 23, 42, 0.02));
+            box-shadow:
+                inset 1.5px 1.5px 1px rgba(255, 255, 255, 0.95),
+                inset -1.5px -1.5px 1.5px rgba(255, 255, 255, 0.55),
+                0 5px 12px rgba(15, 23, 42, 0.08);
+        }
+
+        .curved-sheet .bento-card-interactive:hover {
+            transform: translateY(-1px);
+            box-shadow:
+                inset 1.5px 1.5px 1.2px rgba(255, 255, 255, 0.28),
+                inset -1.5px -1.5px 1.5px rgba(255, 255, 255, 0.11),
+                0 9px 18px rgba(0, 0, 0, 0.4);
+        }
+
+        .curved-sheet .bento-card-interactive:active {
+            transform: translateY(1px) scale(0.992);
+            box-shadow:
+                inset 1.5px 1.5px 2.5px rgba(0, 0, 0, 0.35),
+                0 2px 6px rgba(0, 0, 0, 0.22);
+        }
+
+        .test-external-icon {
+            width: 22px;
+            height: 22px;
+            object-fit: contain;
+            display: block;
+        }
+    </style>
+
+    <script id="test-v2-patch-script">
+        (() => {
+            function upgradeIconsWithExternalCdn() {
+                const iconMap = [
+                    {
+                        container: document.querySelector("#ui-rating-card .bg-\\[\\#9AD62B\\]"),
+                        src: "https://cdn.jsdelivr.net/npm/lucide-static@latest/icons/map-pin.svg",
+                        alt: "2GIS"
+                    },
+                    {
+                        container: document.querySelector("#action-menu-btn .w-10.h-10"),
+                        src: "https://cdn.jsdelivr.net/npm/lucide-static@latest/icons/clipboard-list.svg",
+                        alt: "Menu"
+                    },
+                    {
+                        container: document.querySelector("#action-wifi-btn .w-10.h-10"),
+                        src: "https://cdn.jsdelivr.net/npm/lucide-static@latest/icons/wifi.svg",
+                        alt: "Wi-Fi"
+                    },
+                    {
+                        container: document.querySelector("#action-ig-btn .w-10.h-10"),
+                        src: "https://cdn.jsdelivr.net/npm/simple-icons@latest/icons/instagram.svg",
+                        alt: "Instagram"
+                    },
+                    {
+                        container: document.querySelector("#action-wa-btn .w-10.h-10"),
+                        src: "https://cdn.jsdelivr.net/npm/simple-icons@latest/icons/whatsapp.svg",
+                        alt: "WhatsApp"
+                    }
+                ];
+
+                iconMap.forEach(({ container, src, alt }) => {
+                    if (!container || container.dataset.testIconApplied) return;
+                    const img = document.createElement("img");
+                    img.src = src;
+                    img.alt = alt;
+                    img.className = "test-external-icon";
+                    img.onload = () => {
+                        container.dataset.testIconApplied = "1";
+                        container.innerHTML = "";
+                        container.appendChild(img);
+                    };
+                });
+            }
+
+            function initPullToRefreshPatch() {
+                if (document.getElementById("test-ptr-bar")) return;
+                const bar = document.createElement("div");
+                bar.id = "test-ptr-bar";
+                bar.textContent = "↓ Жаңарту үшін төмен тартыңыз";
+                document.body.prepend(bar);
+
+                let startY = 0;
+                let pulling = false;
+                let pullDistance = 0;
+                const threshold = 72;
+
+                function isAtTop() {
+                    const scroller = document.scrollingElement || document.documentElement;
+                    return (window.scrollY || scroller.scrollTop || 0) <= 0;
+                }
+
+                window.addEventListener("touchstart", (e) => {
+                    if (e.touches.length === 1 && isAtTop()) {
+                        startY = e.touches[0].clientY;
+                        pulling = true;
+                        pullDistance = 0;
+                    }
+                }, { passive: true });
+
+                window.addEventListener("touchmove", (e) => {
+                    if (!pulling) return;
+                    pullDistance = e.touches[0].clientY - startY;
+                    if (pullDistance > 0 && isAtTop()) {
+                        const offset = Math.min(pullDistance * 0.45, 52);
+                        bar.style.transform = `translate(-50%, ${offset}px)`;
+                        bar.textContent = pullDistance >= threshold ? "↑ Жіберіңіз, жаңарады" : "↓ Жаңарту үшін төмен тартыңыз";
+                    } else {
+                        pulling = false;
+                        bar.style.transform = "translate(-50%, -120%)";
+                    }
+                }, { passive: true });
+
+                window.addEventListener("touchend", () => {
+                    if (!pulling) return;
+                    pulling = false;
+                    if (pullDistance >= threshold) {
+                        bar.style.transform = "translate(-50%, 14px)";
+                        bar.textContent = "↻ Жаңартылуда...";
+                        location.reload();
+                    } else {
+                        bar.style.transform = "translate(-50%, -120%)";
+                    }
+                });
+            }
+
+            window.addEventListener("DOMContentLoaded", () => {
+                upgradeIconsWithExternalCdn();
+                initPullToRefreshPatch();
+            });
+        })();
+    </script>
+    <!-- ===== TEST PATCH END ===== -->
+
+    <!-- ===== USER ICON OVERRIDE PATCH START (2GIS / Menu / Instagram) ===== -->
+    <style id="user-icon-override-style">
+        .user-custom-icon-img {
+            width: 28px;
+            height: 28px;
+            border-radius: 8px;
+            object-fit: cover;
+            display: block;
+        }
+    </style>
+    <script id="user-icon-override-script">
+        (() => {
+            function applyUserProvidedIcons() {
+                const overrides = [
+                    {
+                        selector: "#ui-rating-card .w-11.h-11",
+                        src: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ60UiJvoyaYZX0h69JsNzwnwAi8gT8zFRmqRheAdowj1i7YujuNoMq6_p5&s=10",
+                        alt: "2GIS"
+                    },
+                    {
+                        selector: "#action-menu-btn .w-10.h-10",
+                        src: "https://cdn-icons-png.flaticon.com/512/1046/1046849.png",
+                        alt: "Menu"
+                    },
+                    {
+                        selector: "#action-ig-btn .w-10.h-10",
+                        src: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQMF26xG5hXb9C8x45HlpeFviZz2_389ZfHCq_FQURtHg&s=10",
+                        alt: "Instagram"
+                    }
+                ];
+
+                overrides.forEach(({ selector, src, alt }) => {
+                    const box = document.querySelector(selector);
+                    if (!box) return;
+                    const img = document.createElement("img");
+                    img.src = src;
+                    img.alt = alt;
+                    img.className = "user-custom-icon-img";
+                    box.innerHTML = "";
+                    box.appendChild(img);
+                });
+            }
+
+            if (document.readyState === "loading") {
+                document.addEventListener("DOMContentLoaded", () => setTimeout(applyUserProvidedIcons, 30));
+            } else {
+                setTimeout(applyUserProvidedIcons, 30);
+            }
+        })();
+    </script>
+    <!-- ===== USER ICON OVERRIDE PATCH END ===== -->
+
+    <!-- ===== TEST V3 PATCH START: 放大头像防重叠 / 底部留白填充 / 点击外部关弹窗 / 放大语言按钮与切换动画 ===== -->
+    <style id="test-v3-patch-style">
+        /* 1. 放大商家头像并拉开与下方文字的间距，防止重叠 */
+        .header-backdrop .relative.w-20.h-20,
+        #ui-logo-img,
+        #ui-logo-monogram {
+            width: 88px !important;
+            height: 88px !important;
+            border-radius: 22px !important;
+        }
+
+        .header-backdrop .relative.w-20.h-20 {
+            margin-top: 4px !important;
+            margin-bottom: 16px !important;
+        }
+
+        #ui-name {
+            margin-top: 2px !important;
+            position: relative;
+            z-index: 2;
+        }
+
+        #ui-name-sub {
+            margin-top: 6px !important;
+        }
+
+        #ui-subtitle {
+            margin-top: 6px !important;
+            margin-bottom: 4px !important;
+        }
+
+        /* 2. 放大语言切换按钮并加入过渡动画 */
+        #lang-kk-btn,
+        #lang-ru-btn {
+            min-width: 48px !important;
+            padding: 6px 12px !important;
+            font-size: 13px !important;
+            line-height: 1.1 !important;
+            transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.22s ease, color 0.22s ease, opacity 0.2s ease !important;
+        }
+
+        #lang-kk-btn:active,
+        #lang-ru-btn:active {
+            transform: scale(0.92);
+        }
+
+        @keyframes v3LangFadeSlide {
+            0% {
+                opacity: 0.35;
+                transform: translateY(6px);
+            }
+
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .v3-lang-animating {
+            animation: v3LangFadeSlide 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        /* 3. 填补底部空缺：底部状态补充栏与柔和收尾块 */
+        #v3-bottom-filler {
+            margin-top: 12px;
+            padding: 12px 14px;
+            border-radius: 18px;
+            border: 1px solid var(--card-border);
+            background: var(--card-bg);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            font-size: 11px;
+            color: var(--text-secondary);
+            box-shadow:
+                inset 1px 1px 0 rgba(255, 255, 255, 0.14),
+                0 4px 12px rgba(0, 0, 0, 0.18);
+        }
+
+        #v3-bottom-filler .v3-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 999px;
+            background: var(--accent);
+            flex-shrink: 0;
+        }
+
+        #v3-bottom-spacer-accent {
+            margin-top: 10px;
+            height: 28px;
+            border-radius: 16px;
+            background: linear-gradient(180deg, rgba(212, 175, 55, 0.08), rgba(212, 175, 55, 0.01));
+            border: 1px dashed var(--accent-border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 10px;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--text-muted);
+        }
+    </style>
+
+    <script id="test-v3-patch-script">
+        (() => {
+            function enhanceBottomFiller() {
+                const sheet = document.querySelector(".curved-sheet");
+                const footer = sheet?.querySelector("footer");
+                if (!sheet || !footer || document.getElementById("v3-bottom-filler")) return;
+
+                const filler = document.createElement("div");
+                filler.id = "v3-bottom-filler";
+                filler.innerHTML = `
+                    <span class="flex items-center gap-2 min-w-0">
+                        <span class="v3-dot"></span>
+                        <span id="v3-filler-text" class="truncate">NFC Instant Pass • Қолжетімді қызметтер</span>
+                    </span>
+                    <span id="v3-filler-tag" class="font-semibold accent-text shrink-0">24/7</span>
+                `;
+
+                const accentStrip = document.createElement("div");
+                accentStrip.id = "v3-bottom-spacer-accent";
+                accentStrip.textContent = "SMART NFC DIGITAL EXPERIENCE";
+
+                sheet.insertBefore(filler, footer);
+                sheet.appendChild(accentStrip);
+                syncV3FillerLang();
+            }
+
+            function syncV3FillerLang() {
+                const fillerText = document.getElementById("v3-filler-text");
+                if (!fillerText) return;
+                const isRu = document.documentElement.lang === "ru";
+                fillerText.textContent = isRu
+                    ? "NFC Instant Pass • Быстрый доступ к сервисам"
+                    : "NFC Instant Pass • Қолжетімді қызметтер";
+            }
+
+            function triggerLangSwitchAnimation() {
+                const targets = [
+                    document.querySelector(".curved-sheet"),
+                    document.getElementById("ui-name"),
+                    document.getElementById("ui-name-sub"),
+                    document.getElementById("ui-subtitle")
+                ].filter(Boolean);
+
+                targets.forEach((el) => {
+                    el.classList.remove("v3-lang-animating");
+                    void el.offsetWidth;
+                    el.classList.add("v3-lang-animating");
+                });
+
+                setTimeout(syncV3FillerLang, 20);
+            }
+
+            function bindOutsideModalDismiss() {
+                const modalIds = [
+                    "sample-menu-modal",
+                    "wifi-modal",
+                    "pin-security-modal",
+                    "generator-modal"
+                ];
+
+                modalIds.forEach((id) => {
+                    const modalEl = document.getElementById(id);
+                    if (!modalEl || modalEl.dataset.v3OutsideBound) return;
+                    modalEl.dataset.v3OutsideBound = "1";
+                    modalEl.addEventListener("click", (e) => {
+                        if (e.target === modalEl) {
+                            modalEl.classList.add("hidden");
+                            document.body.style.overflow = "";
+                        }
+                    });
+                });
+            }
+
+            function bindLanguageButtons() {
+                ["lang-kk-btn", "lang-ru-btn"].forEach((btnId) => {
+                    const btn = document.getElementById(btnId);
+                    if (!btn || btn.dataset.v3LangBound) return;
+                    btn.dataset.v3LangBound = "1";
+                    btn.addEventListener("click", () => {
+                        triggerLangSwitchAnimation();
+                    });
+                });
+            }
+
+            window.addEventListener("DOMContentLoaded", () => {
+                enhanceBottomFiller();
+                bindOutsideModalDismiss();
+                bindLanguageButtons();
+            });
+        })();
+    </script>
+    <!-- ===== TEST V3 PATCH END ===== -->
+
+</body>
+
+</html>
