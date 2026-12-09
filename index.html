@@ -807,27 +807,12 @@
 
     <script id="test-v2-patch-script">
         (() => {
-            function upgradeIconsWithExternalCdn() {
+            function upgradeRemainingIconsWithExternalCdn() {
                 const iconMap = [
-                    {
-                        container: document.querySelector("#ui-rating-card .bg-\\[\\#9AD62B\\]"),
-                        src: "https://cdn.jsdelivr.net/npm/lucide-static@latest/icons/map-pin.svg",
-                        alt: "2GIS"
-                    },
-                    {
-                        container: document.querySelector("#action-menu-btn .w-10.h-10"),
-                        src: "https://cdn.jsdelivr.net/npm/lucide-static@latest/icons/clipboard-list.svg",
-                        alt: "Menu"
-                    },
                     {
                         container: document.querySelector("#action-wifi-btn .w-10.h-10"),
                         src: "https://cdn.jsdelivr.net/npm/lucide-static@latest/icons/wifi.svg",
                         alt: "Wi-Fi"
-                    },
-                    {
-                        container: document.querySelector("#action-ig-btn .w-10.h-10"),
-                        src: "https://cdn.jsdelivr.net/npm/simple-icons@latest/icons/instagram.svg",
-                        alt: "Instagram"
                     },
                     {
                         container: document.querySelector("#action-wa-btn .w-10.h-10"),
@@ -902,7 +887,7 @@
             }
 
             window.addEventListener("DOMContentLoaded", () => {
-                upgradeIconsWithExternalCdn();
+                upgradeRemainingIconsWithExternalCdn();
                 initPullToRefreshPatch();
             });
         })();
@@ -921,28 +906,31 @@
     </style>
     <script id="user-icon-override-script">
         (() => {
-            function applyUserProvidedIcons() {
-                const overrides = [
-                    {
-                        selector: "#ui-rating-card .w-11.h-11",
-                        src: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ60UiJvoyaYZX0h69JsNzwnwAi8gT8zFRmqRheAdowj1i7YujuNoMq6_p5&s=10",
-                        alt: "2GIS"
-                    },
-                    {
-                        selector: "#action-menu-btn .w-10.h-10",
-                        src: "https://cdn-icons-png.flaticon.com/512/1046/1046849.png",
-                        alt: "Menu"
-                    },
-                    {
-                        selector: "#action-ig-btn .w-10.h-10",
-                        src: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQMF26xG5hXb9C8x45HlpeFviZz2_389ZfHCq_FQURtHg&s=10",
-                        alt: "Instagram"
-                    }
-                ];
+            const overrides = [
+                {
+                    selector: "#ui-rating-card .w-11.h-11",
+                    src: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ60UiJvoyaYZX0h69JsNzwnwAi8gT8zFRmqRheAdowj1i7YujuNoMq6_p5&s=10",
+                    alt: "2GIS"
+                },
+                {
+                    selector: "#action-menu-btn .w-10.h-10",
+                    src: "https://cdn-icons-png.flaticon.com/512/1046/1046849.png",
+                    alt: "Menu"
+                },
+                {
+                    selector: "#action-ig-btn .w-10.h-10",
+                    src: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQMF26xG5hXb9C8x45HlpeFviZz2_389ZfHCq_FQURtHg&s=10",
+                    alt: "Instagram"
+                }
+            ];
 
+            function applyUserProvidedIcons() {
                 overrides.forEach(({ selector, src, alt }) => {
                     const box = document.querySelector(selector);
                     if (!box) return;
+                    const existingImg = box.querySelector("img.user-custom-icon-img");
+                    if (existingImg && existingImg.src === src) return;
+
                     const img = document.createElement("img");
                     img.src = src;
                     img.alt = alt;
@@ -952,11 +940,11 @@
                 });
             }
 
-            if (document.readyState === "loading") {
-                document.addEventListener("DOMContentLoaded", () => setTimeout(applyUserProvidedIcons, 30));
-            } else {
-                setTimeout(applyUserProvidedIcons, 30);
-            }
+            window.addEventListener("DOMContentLoaded", () => {
+                applyUserProvidedIcons();
+                const observer = new MutationObserver(() => applyUserProvidedIcons());
+                observer.observe(document.body, { childList: true, subtree: true });
+            });
         })();
     </script>
     <!-- ===== USER ICON OVERRIDE PATCH END ===== -->
