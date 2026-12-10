@@ -114,15 +114,10 @@ body {
 }
 
 .gis-mark {
-    display: grid;
-    place-items: center;
-    flex: 0 0 2.5rem;
-    height: 2.5rem;
-    border-radius: 0.7rem;
-    background-color: #b5e257;
-    color: #253409;
-    font-size: 0.72rem;
-    font-weight: 800;
+    width: 3rem;
+    height: 3rem;
+    flex: 0 0 3rem;
+    object-fit: contain;
 }
 
 .rating-stars {
@@ -170,6 +165,11 @@ body {
     height: 1.35rem;
     object-fit: contain;
     border-radius: 0.25rem;
+}
+
+.service-icon-local {
+    width: 2rem;
+    height: 2rem;
 }
 
 .bento-card {
