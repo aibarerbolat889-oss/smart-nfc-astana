@@ -157,8 +157,6 @@ function startEditing(companyId, config) {
     const binding = document.getElementById("owner-binding");
     const uid = document.getElementById("owner-uid");
     const status = document.getElementById("owner-status");
-    const copyOwnerLink = document.getElementById("copy-owner-link-btn");
-    copyOwnerLink.classList.add("hidden");
     const showBinding = state.editorRole === "admin";
     binding.classList.toggle("hidden", !showBinding);
     binding.disabled = true;
@@ -170,7 +168,6 @@ function startEditing(companyId, config) {
     loadOwnerUid(companyId).then((value) => {
         if (revision !== editRevision) return;
         uid.value = value;
-        copyOwnerLink.classList.toggle("hidden", !value);
         binding.disabled = false;
         status.textContent = "";
     }).catch(() => {
@@ -286,7 +283,6 @@ export function initAdminSystem() {
         status.textContent = "Рұқсат сақталып жатыр…";
         try {
             await saveOwnerUid(editingId, uid);
-            document.getElementById("copy-owner-link-btn").classList.toggle("hidden", !uid);
             status.textContent = uid ? "Иесінің рұқсаты сақталды." : "Иесінің рұқсаты алынды.";
         } catch {
             status.textContent = "Рұқсатты сақтау мүмкін болмады.";
@@ -295,10 +291,6 @@ export function initAdminSystem() {
             busy = false;
         }
     });
-
-    document.getElementById("copy-owner-link-btn").onclick = () => {
-        if (!busy && editingId) copyToClipboard(buildShareableUrl(editingId, true));
-    };
 
     document.getElementById("tpl-restaurant-btn").addEventListener("click", () => {
         fillFormFromConfig({ ...readFormToConfig(), type: "restaurant", accent: TEMPLATES.restaurant.accent });

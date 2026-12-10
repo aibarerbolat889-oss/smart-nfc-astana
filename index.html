@@ -210,7 +210,9 @@
             <footer class="pt-3 pb-1 text-center select-none">
                 <div class="inline-flex items-center justify-center gap-1.5 text-[11px]"
                     style="color: var(--text-muted);">
-                    <span id="footer-brand-tap" class="cursor-pointer">Smart NFC • Астана</span>
+                    <span>Smart NFC • Астана</span>
+                    <button id="security-lock-trigger" type="button" aria-label="Жеке кабинет" title="Кабинетті ашу үшін 5 рет басыңыз"
+                        class="hidden p-1 rounded-lg opacity-60 hover:opacity-100 transition">🔒</button>
                 </div>
             </footer>
         </div>
@@ -635,7 +637,6 @@
                             class="themed-input w-full px-3 py-2 rounded-xl text-xs">
                         <p class="text-xs">Рұқсатты алып тастау үшін өрісті бос қалдырып, сақтаңыз.</p>
                         <button type="button" id="save-owner-btn" class="themed-input w-full py-2 rounded-xl text-xs font-bold">Иесінің рұқсатын сақтау</button>
-                        <button type="button" id="copy-owner-link-btn" class="hidden themed-input w-full py-2 rounded-xl text-xs font-bold">Жеке кабинет сілтемесін көшіру</button>
                         <p id="owner-status" role="status" class="text-xs"></p>
                     </fieldset>
                     <p id="publish-status" role="status" class="text-xs"></p>
@@ -675,7 +676,7 @@
 
 
     <!-- ES6 Модульдері -->
-    <script type="module" src="js/main.js?v=6"></script>
+    <script type="module" src="js/main.js?v=7"></script>
 
 </body>
 

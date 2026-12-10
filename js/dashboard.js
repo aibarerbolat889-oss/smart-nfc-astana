@@ -37,7 +37,6 @@ export function initDashboard({ edit, remove, logout }) {
             actions.append(
                 button("Ашу", () => edit(companyId)),
                 button("NFC сілтемесі", () => copyToClipboard(buildShareableUrl(companyId))),
-                button("Кабинет сілтемесі", () => copyToClipboard(buildShareableUrl(companyId, true))),
                 button("Өшіру", async () => {
                     const message = await remove({ companyId, name });
                     if (message) status.textContent = message;

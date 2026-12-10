@@ -1,4 +1,4 @@
-import { initFirebase, loadInitialConfig, subscribeToCloudConfig, getCabinetRoute, state } from './state.js';
+import { initFirebase, loadInitialConfig, subscribeToCloudConfig, getCabinetRoute, getCompanyId, buildShareableUrl, state } from './state.js';
 import { applyDesignTokens, renderPage } from './ui.js';
 import { initCustomerInteractions } from './customer.js';
 import { initAdminSystem } from './admin.js';
@@ -9,9 +9,19 @@ document.addEventListener("DOMContentLoaded", () => {
     const legacyLink = params.has("cfg") && !hasBusiness;
     const notice = document.getElementById("cloud-status");
     const root = document.documentElement;
+    const lock = document.getElementById("security-lock-trigger");
+    let lockTaps = 0;
+
+    lock.addEventListener("click", () => {
+        const id = getCompanyId();
+        if (!id || !hasBusiness || state.cloudStatus !== "ready") return;
+        if (++lockTaps === 5) window.location.assign(buildShareableUrl(id, true));
+    });
 
     function showStatus(status) {
         state.cloudStatus = status;
+        lock.classList.toggle("hidden", !hasBusiness || status !== "ready");
+        if (status !== "ready") lockTaps = 0;
         const messages = {
             missing: "Бұл NFC сілтемесіне тиесілі мекеме табылмады.",
             error: "Мекеме деректерін жүктеу мүмкін болмады. Бетті қайта ашып көріңіз."
