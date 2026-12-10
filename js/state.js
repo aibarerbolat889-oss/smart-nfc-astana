@@ -288,8 +288,20 @@ export async function saveActiveConfig(cfg, companyId, create = false) {
     await db.runTransaction(async (transaction) => {
         const existing = await transaction.get(ref);
         if (create && existing.exists) throw new Error("id-exists");
+        if (!create && !existing.exists) throw new Error("missing-business");
         if (create) transaction.set(ref, data);
         else transaction.set(ref, data, { merge: true });
     });
     cacheConfig(companyId, cfg);
+}
+
+export async function deleteBusiness(companyId) {
+    if (!db || !companyId || state.editorRole !== "admin") throw new Error("admin-required");
+    const batch = db.batch();
+    batch.delete(db.collection("businesses").doc(companyId));
+    batch.delete(db.collection("businessOwners").doc(companyId));
+    await batch.commit();
+    try {
+        localStorage.removeItem(`${STORAGE_KEYS.ACTIVE}_${companyId}`);
+    } catch { }
 }

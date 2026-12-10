@@ -37,7 +37,7 @@ service cloud.firestore {
 
     match /businesses/{businessId} {
       allow get: if true;
-      allow list, create: if isAdmin();
+      allow list, create, delete: if isAdmin();
       allow update: if isAdmin() || (isOwner(businessId) && ownerEditsProfile());
     }
 

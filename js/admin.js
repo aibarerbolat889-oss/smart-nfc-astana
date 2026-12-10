@@ -2,7 +2,7 @@ import { TEMPLATES } from './config.js';
 import {
     state, DEFAULT_BLOCKS, saveActiveConfig, buildShareableUrl,
     subscribeToBusinesses, getCompanyId, signInEditor, signOutEditor,
-    loadBusinessForEditing, loadOwnerUid, saveOwnerUid
+    loadBusinessForEditing, loadOwnerUid, saveOwnerUid, deleteBusiness
 } from './state.js';
 import { applyDesignTokens, showToast, copyToClipboard } from './ui.js';
 
@@ -136,7 +136,7 @@ function renderSavedClientsList(clients) {
     listEl.innerHTML = "";
     clients.forEach((clientCfg) => {
         const item = document.createElement("div");
-        item.className = "themed-input p-3 rounded-2xl flex items-center justify-between gap-2";
+        item.className = "themed-input p-3 rounded-2xl flex flex-wrap items-center justify-between gap-2";
         const companyId = clientCfg.companyId;
         const details = document.createElement("div");
         details.className = "min-w-0";
@@ -146,7 +146,10 @@ function renderSavedClientsList(clients) {
         const subtitle = document.createElement("div");
         subtitle.className = "text-[10px] truncate";
         subtitle.textContent = clientCfg.subtitle || "Сақталған профиль";
-        details.append(name, subtitle);
+        const id = document.createElement("div");
+        id.className = "text-[10px] truncate";
+        id.textContent = `ID: ${companyId}`;
+        details.append(name, subtitle, id);
         item.append(details);
 
         const actions = document.createElement("div");
@@ -164,10 +167,36 @@ function renderSavedClientsList(clients) {
         linkBtn.textContent = "Сілтеме";
         linkBtn.onclick = () => copyToClipboard(buildShareableUrl(companyId), () => showToast(`"${clientCfg.name}" сілтемесі көшірілді! ✓`));
 
-        actions.append(openBtn, linkBtn);
+        const deleteBtn = document.createElement("button");
+        deleteBtn.type = "button";
+        deleteBtn.className = "py-1.5 px-2.5 rounded-xl bg-rose-500/15 text-rose-500 font-bold text-[10px] transition";
+        deleteBtn.textContent = "Өшіру";
+        deleteBtn.onclick = () => removeBusiness(clientCfg);
+
+        actions.append(openBtn, linkBtn, deleteBtn);
         item.appendChild(actions);
         listEl.appendChild(item);
     });
+}
+
+async function removeBusiness({ companyId, name }) {
+    if (busy || state.editorRole !== "admin") return;
+    if (!window.confirm(`«${name}» мекемесін (ID: ${companyId}) өшіру керек пе? Оның NFC сілтемесі енді ашылмайды.`)) return;
+
+    const status = document.getElementById("publish-status");
+    busy = true;
+    status.textContent = "Мекеме өшіріліп жатыр…";
+    try {
+        await deleteBusiness(companyId);
+        if (editingId === companyId) startEditing(null, TEMPLATES.restaurant);
+        status.textContent = "Мекеме өшірілді.";
+    } catch (error) {
+        status.textContent = error.code === "permission-denied"
+            ? "Өшіруге рұқсат жоқ. Firestore ережелерін жаңартыңыз."
+            : "Мекемені өшіру мүмкін болмады.";
+    } finally {
+        busy = false;
+    }
 }
 
 function startEditing(companyId, config, create = false, exists = false) {
