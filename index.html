@@ -1,10 +1,28 @@
 <!DOCTYPE html>
-<html lang="kk">
+<html lang="kk" class="profile-loading">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Smart NFC — Цифрлық Бизнес Карта</title>
+    <script>
+        (() => {
+            let savedTheme;
+            try { savedTheme = localStorage.getItem("smart_nfc_user_theme_v1"); } catch {}
+            document.documentElement.dataset.theme = savedTheme === "light" || savedTheme === "dark"
+                ? savedTheme
+                : (window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
+        })();
+    </script>
+    <style>
+        html.profile-loading { background: #0c0d10; color: #f4f4f6; }
+        html.profile-loading[data-theme="light"] { background: #f6f5f0; color: #18181b; }
+        html.profile-loading body, html.profile-loading .app-shell { background: transparent; }
+        html.profile-loading .app-shell > :not(#cloud-status) { display: none !important; }
+        html.profile-loading #cloud-status { display: block !important; color: inherit; padding: 2rem 1rem; }
+        html.profile-unavailable .header-backdrop > :not(.header-controls),
+        html.profile-unavailable .curved-sheet > section { display: none !important; }
+    </style>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -52,7 +70,7 @@
         </header>
 
         <!-- 2. ШЕТІ ИІЛГЕН БӨЛЕК НЕГІЗГІ БЛОК -->
-        <p id="cloud-status" role="status" class="hidden px-4 pt-4 text-center text-xs"></p>
+        <p id="cloud-status" role="status" class="hidden px-4 pt-4 text-center text-xs">Мекеме деректері жүктеліп жатыр…</p>
         <div class="curved-sheet px-4 pt-4 pb-6 space-y-3">
 
             <section id="ui-feedback-card" class="bento-card rounded-2xl p-4">
@@ -622,7 +640,7 @@
     <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 
     <!-- ES6 Модульдері -->
-    <script type="module" src="js/main.js"></script>
+    <script type="module" src="js/main.js?v=2"></script>
 
 </body>
 
