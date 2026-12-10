@@ -1,4 +1,4 @@
-import { webUrl, whatsappNumber } from "./links.js";
+import { webUrl, whatsappNumber, get2GisReviewLinks } from "./links.js";
 import { state } from './state.js';
 
 export const UI_TEXT = {
@@ -26,6 +26,7 @@ export const UI_TEXT = {
         highTitle: "Жоғары бағаңызға рақмет! ⭐",
         highSub: "Дайын пікірді 1 батырмамен көшіріп, 2GIS-ке қойыңыз:",
         gisBtn: "⭐ 2GIS-те пікір қалдыру",
+        gisWebBtn: "Браузерде ашу",
         copyBtn: "Көшіру",
         copiedBtn: "Көшірілді! ✓",
         copiedToast: "Көшірілді! ✓",
@@ -96,6 +97,7 @@ export const UI_TEXT = {
         highTitle: "Спасибо за высокую оценку! ⭐",
         highSub: "Скопируйте готовый отзыв в 1 клик и вставьте в 2GIS:",
         gisBtn: "⭐ Оставить отзыв в 2GIS",
+        gisWebBtn: "Открыть в браузере",
         copyBtn: "Копировать",
         copiedBtn: "Скопировано! ✓",
         copiedToast: "Көшірілді! ✓",
@@ -160,15 +162,6 @@ function getContrastColor(hex) {
     if (clean.length !== 6) return "#09090B";
     const [r, g, b] = [0, 2, 4].map(i => parseInt(clean.substring(i, i + 2), 16));
     return (0.299 * r + 0.587 * g + 0.114 * b) / 255 > 0.6 ? "#09090B" : "#FFFFFF";
-}
-
-function format2GisReviewUrl(rawUrl) {
-    const clean = webUrl(rawUrl);
-    if (!clean) return "";
-    const url = new URL(clean);
-    if (!/(^|\.)2gis\.(kz|ru|com|ae|kg|uz|by)$/.test(url.hostname)) return "";
-    const firm = url.pathname.match(/^\/[^/]+\/firm\/\d+/);
-    return firm ? `${url.origin}${firm[0]}/tab/reviews/addreview` : clean;
 }
 
 function splitBrandTitle(fullName) {
@@ -373,10 +366,15 @@ export function renderPage() {
         menuBtn.classList.toggle("hidden", blocks.showMenu === false);
     }
     const gisBtn = document.getElementById("ui-gis-btn");
-    const gisUrl = format2GisReviewUrl(cfg.gisUrl);
-    if (gisUrl) gisBtn.href = gisUrl;
+    const { preferredUrl, webReviewUrl } = get2GisReviewLinks(cfg.gisUrl, navigator.userAgent);
+    if (preferredUrl) gisBtn.href = preferredUrl;
     else gisBtn.removeAttribute("href");
-    gisBtn.classList.toggle("hidden", !gisUrl);
+    gisBtn.classList.toggle("hidden", !preferredUrl);
+    const webReviewBtn = document.getElementById("ui-gis-web-btn");
+    if (webReviewUrl) webReviewBtn.href = webReviewUrl;
+    else webReviewBtn.removeAttribute("href");
+    webReviewBtn.classList.toggle("hidden", !webReviewUrl || !/Android|iPhone|iPad|iPod/i.test(navigator.userAgent));
+    webReviewBtn.textContent = dict.gisWebBtn;
     document.getElementById("send-wa-feedback-btn").disabled = !whatsappNumber(cfg.whatsapp);
     document.getElementById("ui-menu-title").textContent = isDetailing ? dict.menuTitleDetailing : dict.menuTitleRestaurant;
     document.getElementById("ui-menu-desc").textContent = webUrl(cfg.menuUrl) ? dict.menuDescExt : dict.menuDescSample;
@@ -421,10 +419,10 @@ export function renderPage() {
     }
 
     renderQuickTags();
-    renderReviewTemplates();
+    renderReviewTemplates(gisBtn);
 }
 
-function renderReviewTemplates() {
+function renderReviewTemplates(gisBtn) {
     const container = document.getElementById("templates-container");
     container.innerHTML = "";
     const dict = t();
@@ -445,10 +443,12 @@ function renderReviewTemplates() {
         copyBtn.addEventListener("click", () => {
             copyToClipboard(txt, () => {
                 copyBtn.textContent = dict.copiedBtn;
-                showToast(dict.copiedGisToast);
+                if (gisBtn.hasAttribute("href")) {
+                    showToast(dict.copiedGisToast);
+                    gisBtn.click();
+                }
                 setTimeout(() => { copyBtn.textContent = t().copyBtn; }, 2500);
             });
-            window.open(directReviewUrl, "_blank", "noopener,noreferrer");
         });
 
         row.append(p, copyBtn);
