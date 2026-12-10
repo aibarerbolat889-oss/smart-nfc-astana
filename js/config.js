@@ -10,11 +10,8 @@ export const FIREBASE_CONFIG = {
 
 export const STORAGE_KEYS = {
     ACTIVE: "nfc_universal_active_v3",
-    CLIENTS: "nfc_universal_clients_v3",
-    PIN: "nfc_admin_pin_v3"
+    CLIENTS: "nfc_universal_clients_v3"
 };
-
-export const DEFAULT_PIN = "202600";
 
 export const TEMPLATES = {
     restaurant: {

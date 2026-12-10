@@ -1,3 +1,4 @@
+import { webUrl, whatsappNumber } from "./links.js";
 import { state } from './state.js';
 
 export const UI_TEXT = {
@@ -162,12 +163,12 @@ function getContrastColor(hex) {
 }
 
 function format2GisReviewUrl(rawUrl) {
-    const clean = (rawUrl || "https://2gis.kz").trim();
-    const firmMatch = clean.match(/^(https?:\/\/[^/]*2gis\.[^/]+\/[^/]+\/firm\/\d+)/i);
-    if (firmMatch) {
-        return `${firmMatch[1]}/tab/reviews/addreview`;
-    }
-    return clean;
+    const clean = webUrl(rawUrl);
+    if (!clean) return "";
+    const url = new URL(clean);
+    if (!/(^|\.)2gis\.(kz|ru|com|ae|kg|uz|by)$/.test(url.hostname)) return "";
+    const firm = url.pathname.match(/^\/[^/]+\/firm\/\d+/);
+    return firm ? `${url.origin}${firm[0]}/tab/reviews/addreview` : clean;
 }
 
 function splitBrandTitle(fullName) {
@@ -209,20 +210,27 @@ export function showToast(msg) {
 
 export function copyToClipboard(text, onSuccess) {
     const dict = t();
-    navigator.clipboard?.writeText(text).then(() => {
+    const success = () => {
         showToast(dict.copiedToast);
-        if (onSuccess) onSuccess();
-    }).catch(() => {
-        const ta = document.createElement("textarea");
-        ta.value = text;
-        ta.style.cssText = "position:fixed;opacity:0;";
-        document.body.appendChild(ta);
-        ta.select();
-        document.execCommand("copy");
-        document.body.removeChild(ta);
-        showToast(dict.copiedToast);
-        if (onSuccess) onSuccess();
-    });
+        onSuccess?.();
+    };
+    const fallback = () => {
+        const field = document.createElement("textarea");
+        field.value = text;
+        field.style.cssText = "position:fixed;opacity:0;";
+        document.body.appendChild(field);
+        field.select();
+        try {
+            if (document.execCommand("copy")) success();
+        } finally {
+            field.remove();
+        }
+    };
+    if (navigator.clipboard?.writeText) {
+        navigator.clipboard.writeText(text).then(success).catch(fallback);
+    } else {
+        fallback();
+    }
 }
 
 function getMonogram(name) {
@@ -364,9 +372,14 @@ export function renderPage() {
     if (menuBtn) {
         menuBtn.classList.toggle("hidden", blocks.showMenu === false);
     }
-    document.getElementById("ui-gis-btn").href = format2GisReviewUrl(cfg.gisUrl);
+    const gisBtn = document.getElementById("ui-gis-btn");
+    const gisUrl = format2GisReviewUrl(cfg.gisUrl);
+    if (gisUrl) gisBtn.href = gisUrl;
+    else gisBtn.removeAttribute("href");
+    gisBtn.classList.toggle("hidden", !gisUrl);
+    document.getElementById("send-wa-feedback-btn").disabled = !whatsappNumber(cfg.whatsapp);
     document.getElementById("ui-menu-title").textContent = isDetailing ? dict.menuTitleDetailing : dict.menuTitleRestaurant;
-    document.getElementById("ui-menu-desc").textContent = cfg.menuUrl ? dict.menuDescExt : dict.menuDescSample;
+    document.getElementById("ui-menu-desc").textContent = webUrl(cfg.menuUrl) ? dict.menuDescExt : dict.menuDescSample;
 
     // 4. Wi-Fi
     document.getElementById("ui-wifi-title").textContent = dict.wifiTitle;
@@ -383,10 +396,6 @@ export function renderPage() {
         document.getElementById("modal-wifi-ssid").textContent = cfg.wifiName;
         document.getElementById("modal-wifi-pwd").textContent = cfg.wifiPass || dict.wifiNoPass;
 
-        const wifiPayload = `WIFI:T:WPA;S:${cfg.wifiName};P:${cfg.wifiPass || ""};;`;
-        const qrImg = document.getElementById("modal-wifi-qr");
-        qrImg.parentElement.classList.remove("hidden");
-        qrImg.src = `https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=${encodeURIComponent(wifiPayload)}`;
     } else {
         wifiBtn.classList.add("hidden");
     }
@@ -395,16 +404,17 @@ export function renderPage() {
     document.getElementById("ui-ig-title").textContent = dict.igTitle;
     document.getElementById("ui-ig-desc").textContent = dict.igDesc;
     const igBtn = document.getElementById("action-ig-btn");
-    if (blocks.showInstagram !== false && cfg.instagramUrl?.trim()) {
+    const instagramUrl = webUrl(cfg.instagramUrl);
+    if (blocks.showInstagram !== false && instagramUrl) {
         igBtn.classList.remove("hidden");
-        igBtn.href = cfg.instagramUrl;
+        igBtn.href = instagramUrl;
     } else {
         igBtn.classList.add("hidden");
     }
 
     // 6. Кері байланыс / WhatsApp
     const waBtn = document.getElementById("action-wa-btn");
-    if (blocks.showWhatsapp !== false && cfg.whatsapp?.trim()) {
+    if (blocks.showWhatsapp !== false && whatsappNumber(cfg.whatsapp)) {
         waBtn.classList.remove("hidden");
     } else {
         waBtn.classList.add("hidden");
@@ -419,9 +429,6 @@ function renderReviewTemplates() {
     container.innerHTML = "";
     const dict = t();
     const list = dict.reviews[state.config.type] || dict.reviews.restaurant;
-    const directReviewUrl = format2GisReviewUrl(state.config.gisUrl);
-
-    document.getElementById("ui-gis-btn").href = directReviewUrl;
 
     list.forEach((txt) => {
         const row = document.createElement("div");

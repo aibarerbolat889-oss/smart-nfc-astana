@@ -1,3 +1,4 @@
+import { webUrl, whatsappNumber } from "./links.js";
 import { state, setUserLang, saveUserThemeOverride, getSystemTheme } from './state.js';
 import { copyToClipboard, renderPage, t } from './ui.js';
 
@@ -86,9 +87,10 @@ export function initCustomerInteractions() {
     // «Кері байланыс / WhatsApp» батырмасы — тікелей кері байланыс панелін ашады
     document.getElementById("action-wa-btn")?.addEventListener("click", () => {
         const dict = t();
-        state.selectedRating = state.selectedRating || 2;
+        state.selectedRating = 0;
         syncStarsVisual("#modal-star-group", state.selectedRating);
-        modalStatusText.textContent = dict.modalRatingLow(state.selectedRating);
+        modalStatusText.textContent = "";
+        renderPage();
         publicPanel.classList.add("hidden");
         privatePanel.classList.remove("hidden");
         reviewModal.classList.remove("hidden");
@@ -110,19 +112,24 @@ export function initCustomerInteractions() {
     document.getElementById("send-wa-feedback-btn").addEventListener("click", () => {
         const dict = t();
         const msg = document.getElementById("private-message-input").value.trim();
-        const phone = (state.config.whatsapp || "").replace(/\D/g, "");
+        const phone = whatsappNumber(state.config.whatsapp);
+        if (!phone) return;
         const tags = state.selectedFeedbackTags.size > 0
             ? `${dict.waCategory}: ${Array.from(state.selectedFeedbackTags).join(", ")}\n`
             : "";
+        const greeting = state.selectedRating > 0
+            ? dict.waGreeting(state.config.name, state.selectedRating)
+            : state.config.name;
         const text = encodeURIComponent(
-            `${dict.waGreeting(state.config.name, state.selectedRating)}\n${tags}${msg || dict.waDefaultMsg}`
+            `${greeting}\n${tags}${msg || dict.waDefaultMsg}`
         );
-        window.open(`https://wa.me/${phone}?text=${text}`, "_blank");
+        window.open(`https://wa.me/${phone}?text=${text}`, "_blank", "noopener,noreferrer");
     });
 
     document.getElementById("action-menu-btn").addEventListener("click", () => {
-        if (state.config.menuUrl?.trim()) {
-            window.open(state.config.menuUrl.trim(), "_blank", "noopener,noreferrer");
+        const menuUrl = webUrl(state.config.menuUrl);
+        if (menuUrl) {
+            window.open(menuUrl, "_blank", "noopener,noreferrer");
             return;
         }
         const dict = t();
@@ -143,6 +150,12 @@ export function initCustomerInteractions() {
     });
 
     document.getElementById("action-wifi-btn").addEventListener("click", () => {
+        const escapeWifi = (value) => (value || "").replace(/[\\;,:"]/g, "\\$&");
+        const ssid = escapeWifi(state.config.wifiName);
+        const password = escapeWifi(state.config.wifiPass);
+        const payload = `WIFI:T:${password ? "WPA" : "nopass"};S:${ssid};P:${password};;`;
+        const qrImg = document.getElementById("modal-wifi-qr");
+        qrImg.src = `https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=${encodeURIComponent(payload)}`;
         document.getElementById("wifi-modal").classList.remove("hidden");
     });
 

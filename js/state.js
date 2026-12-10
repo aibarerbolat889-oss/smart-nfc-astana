@@ -1,4 +1,4 @@
-import { STORAGE_KEYS, DEFAULT_CONFIG, DEFAULT_PIN, FIREBASE_CONFIG } from './config.js';
+import { STORAGE_KEYS, DEFAULT_CONFIG, FIREBASE_CONFIG } from './config.js';
 
 const USER_PREFS_KEYS = {
     LANG: "smart_nfc_user_lang_v1",
@@ -58,11 +58,12 @@ export const state = {
     selectedRating: 0,
     selectedFeedbackTags: new Set(),
     isAdminUnlocked: false,
+    cloudStatus: "loading",
     uploadedDataUrlLogo: ""
 };
 
 let db = null;
-let authReadyPromise = null;
+
 let unsubscribeCloud = null;
 
 const CYR_MAP = {
@@ -73,27 +74,19 @@ const CYR_MAP = {
     'ъ': '', 'ы': 'y', 'і': 'i', 'ь': '', 'э': 'e', 'ю': 'yu', 'я': 'ya'
 };
 
-export function slugifyCompanyName(name) {
-    if (!name) return "";
+export function legacyCompanyId(name) {
+    if (!name) return "default";
     const translit = name.toLowerCase().split("").map((ch) => CYR_MAP[ch] ?? ch).join("");
     return translit
         .replace(/[^a-z0-9]+/g, "-")
         .replace(/^-+|-+$/g, "")
-        .slice(0, 32);
+        .slice(0, 32) || "default";
 }
 
 export function getCompanyId() {
     const rawId = new URLSearchParams(window.location.search).get("id");
-    if (!rawId) return "default";
-    return rawId.toLowerCase().trim().replace(/[^a-z0-9-_]/g, "") || "default";
-}
-
-export function resolveCompanyId(cfg) {
-    if (cfg && cfg.name) {
-        const slug = slugifyCompanyName(cfg.name);
-        if (slug) return slug;
-    }
-    return getCompanyId();
+    if (rawId === null) return "default";
+    return /^[a-z0-9_-]+$/i.test(rawId) ? rawId.toLowerCase() : null;
 }
 
 function normalizeBlocks(rawBlocks) {
@@ -101,18 +94,6 @@ function normalizeBlocks(rawBlocks) {
         ...DEFAULT_BLOCKS,
         ...(rawBlocks && typeof rawBlocks === "object" ? rawBlocks : {})
     };
-}
-
-function packBlocksBitmask(blocks) {
-    const b = normalizeBlocks(blocks);
-    return (
-        (b.showBonus ? 1 : 0) |
-        (b.showRating ? 2 : 0) |
-        (b.showMenu ? 4 : 0) |
-        (b.showWifi ? 8 : 0) |
-        (b.showInstagram ? 16 : 0) |
-        (b.showWhatsapp ? 32 : 0)
-    );
 }
 
 function unpackBlocksBitmask(mask) {
@@ -124,26 +105,6 @@ function unpackBlocksBitmask(mask) {
         showWifi: Boolean(mask & 8),
         showInstagram: Boolean(mask & 16),
         showWhatsapp: Boolean(mask & 32)
-    };
-}
-
-function packCompactConfig(cfg) {
-    const safeLogo = (cfg.logo && !cfg.logo.startsWith("data:")) ? cfg.logo : "";
-    return {
-        t: cfg.type === "detailing" ? "d" : "r",
-        m: cfg.theme === "light" ? "l" : "d",
-        a: cfg.accent,
-        l: safeLogo,
-        n: cfg.name,
-        s: cfg.subtitle,
-        g: cfg.gisUrl,
-        w: cfg.whatsapp,
-        b: cfg.bonusText,
-        u: cfg.menuUrl,
-        wn: cfg.wifiName,
-        wp: cfg.wifiPass,
-        i: cfg.instagramUrl,
-        k: packBlocksBitmask(cfg.blocks)
     };
 }
 
@@ -173,14 +134,6 @@ function unpackCompactConfig(raw) {
     };
 }
 
-export function encodeConfigToBase64(cfgObj) {
-    const jsonStr = JSON.stringify(packCompactConfig(cfgObj));
-    const bytes = new TextEncoder().encode(jsonStr);
-    let binStr = "";
-    bytes.forEach((b) => { binStr += String.fromCharCode(b); });
-    return btoa(binStr).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
-}
-
 export function decodeBase64ToConfig(b64) {
     let norm = b64.replace(/-/g, "+").replace(/_/g, "/");
     while (norm.length % 4) norm += "=";
@@ -190,10 +143,12 @@ export function decodeBase64ToConfig(b64) {
     return unpackCompactConfig(JSON.parse(new TextDecoder().decode(bytes)));
 }
 
-export function buildShareableUrl(cfg) {
-    const baseUrl = window.location.href.split("?")[0].split("#")[0];
-    const targetId = resolveCompanyId(cfg);
-    return `${baseUrl}?id=${targetId}`;
+export function buildShareableUrl(companyId) {
+    const url = new URL(window.location.href);
+    url.search = "";
+    url.hash = "";
+    url.searchParams.set("id", companyId);
+    return url.href;
 }
 
 export function loadInitialConfig() {
@@ -229,25 +184,10 @@ export function loadInitialConfig() {
     }
 }
 
-export async function saveActiveConfig(cfg, explicitId = null) {
-    const merged = {
-        ...DEFAULT_CONFIG,
-        ...cfg,
-        blocks: normalizeBlocks(cfg.blocks)
-    };
-    state.config = merged;
-    const companyId = explicitId || resolveCompanyId(merged);
-
+function cacheConfig(companyId, config) {
     try {
-        localStorage.setItem(`${STORAGE_KEYS.ACTIVE}_${companyId}`, JSON.stringify(merged));
-        if (companyId === "default") {
-            localStorage.setItem(STORAGE_KEYS.ACTIVE, JSON.stringify(merged));
-        }
-    } catch (err) {
-        console.warn("localStorage сақтау қатесі:", err);
-    }
-
-    return await saveConfigToCloud(companyId, merged);
+        localStorage.setItem(`${STORAGE_KEYS.ACTIVE}_${companyId}`, JSON.stringify(config));
+    } catch { }
 }
 
 export function getSavedClients() {
@@ -260,90 +200,79 @@ export function setSavedClients(arr) {
     try { localStorage.setItem(STORAGE_KEYS.CLIENTS, JSON.stringify(arr)); } catch { }
 }
 
-export function getAdminPin() {
-    try {
-        const saved = localStorage.getItem(STORAGE_KEYS.PIN);
-        return (saved && saved.trim().length >= 4) ? saved.trim() : DEFAULT_PIN;
-    } catch { return DEFAULT_PIN; }
-}
-
-export function setAdminPin(newPin) {
-    const clean = (newPin || "").trim();
-    if (clean.length >= 4 && clean.length <= 24) {
-        try { localStorage.setItem(STORAGE_KEYS.PIN, clean); } catch { }
-    }
-}
-
 export function initFirebase() {
-    if (!window.firebase || !FIREBASE_CONFIG?.apiKey) return false;
-    if (!firebase.apps.length) {
-        firebase.initializeApp(FIREBASE_CONFIG);
+    if (!window.firebase) return false;
+    try {
+        if (!firebase.apps.length) firebase.initializeApp(FIREBASE_CONFIG);
+        db = firebase.firestore();
+        return true;
+    } catch (err) {
+        console.error("Firebase:", err.code);
+        return false;
     }
-    db = firebase.firestore();
+}
 
-    if (!authReadyPromise) {
-        authReadyPromise = firebase.auth().signInAnonymously().catch((err) => {
-            console.warn("Firebase Auth ескертуі:", err.message);
-        });
+export async function signInAdmin(email, password) {
+    if (!db) throw new Error("firebase-unavailable");
+    const { user } = await firebase.auth().signInWithEmailAndPassword(email, password);
+    try {
+        const admin = await db.collection("admins").doc(user.uid).get();
+        if (!admin.exists) throw new Error("admin-required");
+    } catch (err) {
+        await signOutAdmin();
+        throw err;
     }
-    return true;
+}
+
+export async function signOutAdmin() {
+    if (db) await firebase.auth().signOut();
 }
 
 export function subscribeToCloudConfig(onUpdate) {
-    if (!db) return;
-    if (unsubscribeCloud) {
-        unsubscribeCloud();
-        unsubscribeCloud = null;
+    if (!db) {
+        onUpdate("error");
+        return;
     }
-
-    const companyId = resolveCompanyId(state.config);
-    const startListener = () => {
-        unsubscribeCloud = db.collection("businesses").doc(companyId).onSnapshot((doc) => {
-            if (!doc.exists) return;
-            const cloudData = doc.data();
-            const merged = {
+    unsubscribeCloud?.();
+    const companyId = getCompanyId();
+    if (!companyId) {
+        onUpdate("missing");
+        return;
+    }
+    unsubscribeCloud = db.collection("businesses").doc(companyId)
+        .onSnapshot({ includeMetadataChanges: true }, (doc) => {
+            if (doc.metadata.fromCache) return;
+            if (!doc.exists) {
+                onUpdate("missing");
+                return;
+            }
+            state.config = {
                 ...DEFAULT_CONFIG,
-                ...cloudData,
-                blocks: normalizeBlocks(cloudData.blocks)
+                ...doc.data(),
+                blocks: normalizeBlocks(doc.data().blocks)
             };
-            state.config = merged;
-            try {
-                localStorage.setItem(`${STORAGE_KEYS.ACTIVE}_${companyId}`, JSON.stringify(merged));
-                if (companyId === "default") {
-                    localStorage.setItem(STORAGE_KEYS.ACTIVE, JSON.stringify(merged));
-                }
-            } catch { }
-            onUpdate(state.config);
+            cacheConfig(companyId, state.config);
+            onUpdate("ready");
         }, (err) => {
-            console.error("Firestore оқу қатесі:", err);
+            console.error("Firestore оқу қатесі:", err.code);
+            onUpdate("error");
         });
-    };
-
-    if (authReadyPromise) {
-        authReadyPromise.finally(startListener);
-    } else {
-        startListener();
-    }
 }
 
-export async function saveConfigToCloud(companyId, configData) {
-    if (!db || !companyId) return false;
-    if (authReadyPromise) {
-        await authReadyPromise;
+export async function saveActiveConfig(cfg, companyId, create = false) {
+    if (!companyId || !db || !firebase.auth().currentUser || !state.isAdminUnlocked) {
+        throw new Error("admin-required");
     }
-    try {
-        const cleanData = {
-            ...configData,
-            blocks: normalizeBlocks(configData.blocks)
-        };
-        delete cleanData.updatedAt;
-        await db.collection("businesses").doc(companyId).set({
-            ...cleanData,
-            updatedAt: firebase.firestore.FieldValue.serverTimestamp()
-        }, { merge: true });
-        return true;
-    } catch (err) {
-        console.error("Firestore сақтау қатесі:", err);
-        return false;
-    }
+    const ref = db.collection("businesses").doc(companyId);
+    const data = {
+        ...cfg,
+        blocks: normalizeBlocks(cfg.blocks),
+        updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+    };
+    await db.runTransaction(async (transaction) => {
+        const existing = await transaction.get(ref);
+        if (create && existing.exists) throw new Error("id-exists");
+        transaction.set(ref, data, { merge: !create });
+    });
+    cacheConfig(companyId, cfg);
 }
