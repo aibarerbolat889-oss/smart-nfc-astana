@@ -30,7 +30,7 @@ export const UI_TEXT = {
         copyBtn: "Көшіру",
         copiedBtn: "Көшірілді! ✓",
         copiedToast: "Көшірілді! ✓",
-        copiedGisToast: "Пікір көшірілді! 2GIS ашылуда... ✓",
+        copiedGisToast: "Мәтін көшірілді. Пікір өрісіне қойыңыз.",
         menuTitleDetailing: "Қызметтер прайс-парағы",
         menuTitleRestaurant: "Онлайн-мәзір / Прайс",
         menuDescExt: "Электронды мәзірді ашу ↗",
@@ -101,7 +101,7 @@ export const UI_TEXT = {
         copyBtn: "Копировать",
         copiedBtn: "Скопировано! ✓",
         copiedToast: "Көшірілді! ✓",
-        copiedGisToast: "Отзыв скопирован! Открываем 2GIS... ✓",
+        copiedGisToast: "Текст скопирован. Вставьте его в поле отзыва.",
         menuTitleDetailing: "Прайс-лист услуг",
         menuTitleRestaurant: "Онлайн-меню / Прайс",
         menuDescExt: "Открыть электронное меню ↗",
@@ -239,14 +239,8 @@ function renderLangControls() {
 
     const kkBtn = document.getElementById("lang-kk-btn");
     const ruBtn = document.getElementById("lang-ru-btn");
-    if (kkBtn && ruBtn) {
-        kkBtn.className = !isRu
-            ? "px-2 py-0.5 rounded-full accent-bg transition"
-            : "px-2 py-0.5 rounded-full opacity-75 hover:opacity-100 transition";
-        ruBtn.className = isRu
-            ? "px-2 py-0.5 rounded-full accent-bg transition"
-            : "px-2 py-0.5 rounded-full opacity-75 hover:opacity-100 transition";
-    }
+    kkBtn.setAttribute("aria-pressed", String(!isRu));
+    ruBtn.setAttribute("aria-pressed", String(isRu));
 }
 
 function renderQuickTags() {
@@ -293,17 +287,23 @@ export function renderPage() {
     const logoMono = document.getElementById("ui-logo-monogram");
     logoMono.textContent = getMonogram(cfg.name);
 
-    if (cfg.logo?.trim()) {
-        logoImg.src = cfg.logo.trim();
-        logoImg.classList.remove("hidden");
-        logoMono.classList.add("hidden");
-        logoImg.onerror = () => {
-            logoImg.classList.add("hidden");
-            logoMono.classList.remove("hidden");
-        };
+    const logoUrl = cfg.logo?.trim();
+    const showLogo = (visible) => {
+        logoImg.classList.toggle("hidden", !visible);
+        logoMono.classList.toggle("hidden", visible);
+    };
+    logoImg.onload = () => showLogo(true);
+    logoImg.onerror = () => showLogo(false);
+    if (logoUrl) {
+        if (logoImg.getAttribute("src") !== logoUrl) {
+            showLogo(false);
+            logoImg.setAttribute("src", logoUrl);
+        } else {
+            showLogo(logoImg.complete && logoImg.naturalWidth > 0);
+        }
     } else {
-        logoImg.classList.add("hidden");
-        logoMono.classList.remove("hidden");
+        logoImg.removeAttribute("src");
+        showLogo(false);
     }
 
     const brandSplit = splitBrandTitle(cfg.name);
@@ -317,21 +317,13 @@ export function renderPage() {
     }
     document.getElementById("ui-subtitle").textContent = cfg.subtitle || "";
 
-    // 1. Бонус баннері
+    const showBonus = blocks.showBonus !== false && Boolean(cfg.bonusText?.trim());
+    const showRating = blocks.showRating !== false;
     document.getElementById("ui-bonus-badge").textContent = dict.bonusBadge;
-    const bonusCard = document.getElementById("ui-bonus-card");
-    if (blocks.showBonus !== false && cfg.bonusText?.trim()) {
-        bonusCard.classList.remove("hidden");
-        document.getElementById("ui-bonus-text").textContent = cfg.bonusText;
-    } else {
-        bonusCard.classList.add("hidden");
-    }
-
-    // 2. Бағалау блогы
-    const ratingCard = document.getElementById("ui-rating-card");
-    if (ratingCard) {
-        ratingCard.classList.toggle("hidden", blocks.showRating === false);
-    }
+    document.getElementById("ui-bonus-text").textContent = cfg.bonusText || "";
+    document.getElementById("ui-bonus-card").classList.toggle("hidden", !showBonus);
+    document.getElementById("ui-rating-card").classList.toggle("hidden", !showRating);
+    document.getElementById("ui-feedback-card").classList.toggle("hidden", !showRating && !showBonus);
 
     document.getElementById("ui-rate-title").textContent = dict.rateTitle;
     document.getElementById("ui-rate-sub").textContent = dict.rateSub;

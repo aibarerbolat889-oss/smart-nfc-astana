@@ -8,10 +8,9 @@
     --page-bg: #050507;
     --shell-bg: #0C0D10;
     --shell-border: rgba(255, 255, 255, 0.09);
-    --header-bg: radial-gradient(circle at top, rgba(212, 175, 55, 0.18), transparent 65%), #090A0D;
+    color-scheme: dark;
     --header-text: #F4F4F6;
     --header-sub: #A1A1AA;
-    --sheet-bg: #111217;
     --card-bg: #181920;
     --card-hover: #1E2029;
     --card-border: rgba(255, 255, 255, 0.08);
@@ -29,10 +28,9 @@
     --page-bg: #E8ECF2;
     --shell-bg: #F6F5F0;
     --shell-border: rgba(15, 23, 42, 0.10);
-    --header-bg: radial-gradient(circle at top, rgba(212, 175, 55, 0.24), transparent 70%), #141519;
-    --header-text: #FFFFFF;
-    --header-sub: #D4D4D8;
-    --sheet-bg: #F6F5F0;
+    color-scheme: light;
+    --header-text: #18181B;
+    --header-sub: #52525B;
     --card-bg: #FFFFFF;
     --card-hover: #FAF9F5;
     --card-border: rgba(15, 23, 42, 0.08);
@@ -48,38 +46,137 @@
 body {
     background-color: var(--page-bg);
     color: var(--text-primary);
-    transition: background-color 0.25s ease, color 0.25s ease;
 }
 
 .app-shell {
     background-color: var(--shell-bg);
     border-color: var(--shell-border);
     color: var(--text-primary);
-    transition: background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease;
 }
 
 .header-backdrop {
-    background: var(--header-bg);
+    background: radial-gradient(ellipse at top, var(--accent-soft), transparent 73%), var(--shell-bg);
     color: var(--header-text);
-    transition: background 0.25s ease, color 0.25s ease;
 }
 
 .curved-sheet {
-    background-color: var(--sheet-bg);
+    background-color: var(--shell-bg);
     color: var(--text-primary);
-    border-top-left-radius: 26px;
-    border-top-right-radius: 26px;
-    margin-top: -12px;
-    position: relative;
-    z-index: 2;
-    transition: background-color 0.25s ease, color 0.25s ease;
+    padding-top: 0.5rem;
+    padding-bottom: max(1rem, env(safe-area-inset-bottom));
+}
+
+.header-controls {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+}
+
+.language-switch {
+    display: flex;
+    gap: 0.2rem;
+    border: 1px solid var(--card-border);
+    background-color: var(--card-bg);
+    padding: 0.2rem;
+    border-radius: 2rem;
+}
+
+.language-switch button,
+#public-theme-toggle-btn {
+    min-height: 2.5rem;
+    border-radius: 2rem;
+    font-size: 0.75rem;
+    font-weight: 700;
+}
+
+.language-switch button {
+    min-width: 3rem;
+    color: var(--text-secondary);
+}
+
+.language-switch button[aria-pressed="true"] {
+    background-color: var(--accent);
+    color: var(--accent-contrast);
+}
+
+#public-theme-toggle-btn {
+    width: 2.5rem;
+    background-color: var(--card-bg);
+    border: 1px solid var(--card-border);
+}
+
+.rating-controls {
+    display: flex;
+    align-items: center;
+    gap: clamp(0.35rem, 2.5vw, 0.75rem);
+}
+
+.gis-mark {
+    display: grid;
+    place-items: center;
+    flex: 0 0 2.5rem;
+    height: 2.5rem;
+    border-radius: 0.7rem;
+    background-color: #b5e257;
+    color: #253409;
+    font-size: 0.72rem;
+    font-weight: 800;
+}
+
+.rating-stars {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 2.75rem));
+    gap: 0.1rem;
+}
+
+.rating-stars .star-btn {
+    display: grid;
+    place-items: center;
+    min-height: 2.75rem;
+    border-radius: 0.5rem;
+}
+
+.rating-stars .star-btn svg {
+    width: min(1.75rem, 100%);
+}
+
+.rating-stars .star-btn:focus-visible,
+.header-controls button:focus-visible,
+.curved-sheet .bento-card-interactive:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+}
+
+.bonus-panel:not(.hidden) {
+    display: flex;
+    gap: 0.6rem;
+    padding: 0.75rem;
+    margin-top: 0.65rem;
+    border: 1px solid var(--accent-border);
+    border-radius: 0.75rem;
+    background-color: var(--accent-soft);
+    color: var(--text-primary);
+    overflow-wrap: anywhere;
+}
+
+#ui-rating-card.hidden + .bonus-panel {
+    margin-top: 0;
+}
+
+.service-icon {
+    width: 1.35rem;
+    height: 1.35rem;
+    object-fit: contain;
+    border-radius: 0.25rem;
 }
 
 .bento-card {
     background-color: var(--card-bg);
     border: 1px solid var(--card-border);
     color: var(--text-primary);
-    transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+    transition: transform 0.15s ease;
 }
 
 .bento-card-interactive:hover {
@@ -119,35 +216,9 @@ body {
     background-color: var(--accent-soft);
 }
 
-/* Жарық режимде бонус картасы да таза көрінуі үшін */
-:root[data-theme="dark"] #ui-bonus-card {
-    background-color: rgba(212, 175, 55, 0.10) !important;
-    border-color: var(--accent-border) !important;
-}
-
-:root[data-theme="dark"] #ui-bonus-text {
-    color: #E4E4E7 !important;
-}
-
-:root[data-theme="light"] #ui-bonus-card {
-    background-color: #F4EFE6 !important;
-    border-color: #E5DEC9 !important;
-}
-
-:root[data-theme="light"] #ui-bonus-text {
-    color: #27272A !important;
-}
-
 @keyframes fadeIn {
-    from {
-        opacity: 0;
-        transform: translateY(6px);
-    }
-
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
+    from { opacity: 0; }
+    to { opacity: 1; }
 }
 
 .fade-in {
@@ -173,20 +244,3 @@ body {
 .animate-shake {
     animation: shake 0.25s ease-in-out 2;
 }
-
-/* ===== TEST CSS PATCH START ===== */
-.curved-sheet .bento-card-interactive {
-    box-shadow:
-        inset 1.5px 1.5px 1px rgba(255, 255, 255, 0.22),
-        inset -1.5px -1.5px 1.5px rgba(255, 255, 255, 0.08),
-        0 6px 14px rgba(0, 0, 0, 0.34);
-}
-
-:root[data-theme="light"] .curved-sheet .bento-card-interactive {
-    box-shadow:
-        inset 1.5px 1.5px 1px rgba(255, 255, 255, 0.95),
-        inset -1.5px -1.5px 1.5px rgba(255, 255, 255, 0.55),
-        0 5px 12px rgba(15, 23, 42, 0.08);
-}
-
-/* ===== TEST CSS PATCH END ===== */

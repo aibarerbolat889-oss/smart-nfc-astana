@@ -6,6 +6,7 @@ function syncStarsVisual(containerSelector, rating) {
     document.querySelectorAll(`${containerSelector} .star-btn`).forEach((btn) => {
         const starVal = parseInt(btn.dataset.star, 10);
         const isSelected = starVal <= rating;
+        btn.setAttribute("aria-pressed", String(starVal === rating));
         btn.style.color = isSelected ? "var(--accent)" : "";
         btn.classList.toggle("text-slate-400/50", !isSelected);
         btn.style.transform = starVal === rating ? "scale(1.12)" : "scale(1)";
@@ -165,6 +166,13 @@ export function initCustomerInteractions() {
             setTimeout(() => { this.textContent = t().wifiCopyBtn; }, 2000);
         });
     });
+
+    for (const id of ["sample-menu-modal", "wifi-modal", "pin-security-modal", "generator-modal"]) {
+        const modal = document.getElementById(id);
+        modal.addEventListener("click", (event) => {
+            if (event.target === modal) modal.classList.add("hidden");
+        });
+    }
 
     document.querySelectorAll("[data-close]").forEach((btn) => {
         btn.addEventListener("click", () => {

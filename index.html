@@ -11,54 +11,39 @@
     <link
         href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
         rel="stylesheet">
-    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/styles.css?v=3">
 </head>
 
 <body class="min-h-screen flex justify-center items-start sm:py-6 px-0 sm:px-4 font-sans antialiased">
 
     <main
-        class="app-shell w-full max-w-[440px] sm:rounded-[34px] sm:border min-h-screen sm:min-h-0 overflow-hidden shadow-2xl relative">
+        class="app-shell w-full max-w-[440px] sm:rounded-[28px] sm:border relative">
 
         <!-- 1. ЖОҒАРҒЫ БӨЛЕК БРЕНД / ЛОГОТИП АЙМАҒЫ -->
         <header class="header-backdrop pt-5 pb-6 px-6 text-center relative">
-            <div class="flex items-center justify-between gap-2 mb-5">
-                <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full border text-[11px] font-semibold"
-                    style="background-color: rgba(255,255,255,0.06); border-color: rgba(255,255,255,0.14); color: var(--header-text);">
-                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
-                    <span>SMART NFC PASS</span>
+            <div class="header-controls">
+                <div class="language-switch" aria-label="Тіл / Язык">
+                    <button type="button" id="lang-kk-btn">ҚАЗ</button>
+                    <button type="button" id="lang-ru-btn">РУС</button>
                 </div>
-
-                <div class="flex items-center gap-1.5">
-                    <div class="inline-flex items-center rounded-full px-1 py-0.5 border text-[11px] font-bold"
-                        style="background-color: rgba(255,255,255,0.06); border-color: rgba(255,255,255,0.14); color: var(--header-text);">
-                        <button type="button" id="lang-kk-btn" class="px-2 py-0.5 rounded-full transition">ҚАЗ</button>
-                        <span class="opacity-35">/</span>
-                        <button type="button" id="lang-ru-btn" class="px-2 py-0.5 rounded-full transition">РУС</button>
-                    </div>
-
-                    <button type="button" id="public-theme-toggle-btn" title="Теманы ауыстыру"
-                        aria-label="Теманы ауыстыру"
-                        class="w-7 h-7 rounded-full border flex items-center justify-center text-xs active:scale-90 transition"
-                        style="background-color: rgba(255,255,255,0.06); border-color: rgba(255,255,255,0.14); color: var(--header-text);">
-                        ☀️
-                    </button>
-                </div>
+                <button type="button" id="public-theme-toggle-btn" title="Теманы ауыстыру"
+                    aria-label="Теманы ауыстыру">☀️</button>
             </div>
 
             <!-- Бөлек логотип / монограмма рамкасы -->
             <div class="relative w-20 h-20 mx-auto mb-3.5">
-                <img id="ui-logo-img" src="" alt="Логотип"
-                    class="hidden w-20 h-20 rounded-2xl object-cover border shadow-xl"
+                <img id="ui-logo-img" alt="Логотип"
+                    class="hidden w-20 h-20 rounded-2xl object-cover border"
                     style="border-color: var(--accent-border);">
                 <div id="ui-logo-monogram"
-                    class="w-20 h-20 rounded-2xl border flex items-center justify-center font-display text-2xl font-extrabold accent-text shadow-xl"
-                    style="background-color: rgba(24, 24, 27, 0.85); border-color: var(--accent-border);">
+                    class="w-20 h-20 rounded-2xl border flex items-center justify-center font-display text-2xl font-extrabold accent-text"
+                    style="background-color: var(--card-bg); border-color: var(--accent-border);">
                     QC</div>
             </div>
 
             <!-- Ірі атау және қосымша атау -->
             <h1 id="ui-name"
-                class="font-display text-2xl sm:text-3xl font-extrabold tracking-wide uppercase leading-none accent-text">
+                class="font-display text-2xl sm:text-3xl font-extrabold tracking-wide uppercase leading-tight">
                 QAZAQ</h1>
             <p id="ui-name-sub" class="font-display text-xs sm:text-sm font-bold tracking-[0.18em] uppercase mt-1.5"
                 style="color: var(--header-text);">COFFEE & KITCHEN</p>
@@ -70,71 +55,60 @@
         <p id="cloud-status" role="status" class="hidden px-4 pt-4 text-center text-xs"></p>
         <div class="curved-sheet px-4 pt-4 pb-6 space-y-3">
 
-            <!-- Бонус / Сыйлық баннері -->
-            <section id="ui-bonus-card" class="rounded-2xl border p-3.5"
-                style="background-color: #F4EFE6; border-color: #E5DEC9;">
-                <div class="flex items-start gap-2.5">
-                    <span class="text-base leading-none mt-0.5">🎁</span>
-                    <div class="min-w-0">
-                        <div id="ui-bonus-badge" class="text-xs font-bold accent-text mb-0.5">Арнайы бонус / Сыйлық
+            <section id="ui-feedback-card" class="bento-card rounded-2xl p-4">
+                <div id="ui-rating-card">
+                    <h2 id="ui-rate-title" class="font-display text-sm sm:text-base font-bold leading-snug">Қызмет көрсетуді
+                        бағалаңыз:</h2>
+                    <p id="ui-rate-sub" class="text-[11px] sm:text-xs mt-0.5" style="color: var(--text-secondary);">Сіздің
+                        пікіріңіз бізге күн сайын
+                        жақсаруға көмектеседі</p>
+
+                    <div class="rating-controls mt-3">
+                        <div class="gis-mark" aria-label="2GIS">2GIS</div>
+                        <div class="min-w-0 flex-1">
+                            <div id="star-group" class="rating-stars" role="group" aria-label="Бағалау">
+                                <button type="button" data-star="1" aria-label="1" aria-pressed="false" class="star-btn text-slate-400/50">
+                                    <svg class="w-7 h-7 fill-current" viewBox="0 0 24 24">
+                                        <path
+                                            d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" />
+                                    </svg>
+                                </button>
+                                <button type="button" data-star="2" aria-label="2" aria-pressed="false" class="star-btn text-slate-400/50">
+                                    <svg class="w-7 h-7 fill-current" viewBox="0 0 24 24">
+                                        <path
+                                            d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" />
+                                    </svg>
+                                </button>
+                                <button type="button" data-star="3" aria-label="3" aria-pressed="false" class="star-btn text-slate-400/50">
+                                    <svg class="w-7 h-7 fill-current" viewBox="0 0 24 24">
+                                        <path
+                                            d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" />
+                                    </svg>
+                                </button>
+                                <button type="button" data-star="4" aria-label="4" aria-pressed="false" class="star-btn text-slate-400/50">
+                                    <svg class="w-7 h-7 fill-current" viewBox="0 0 24 24">
+                                        <path
+                                            d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" />
+                                    </svg>
+                                </button>
+                                <button type="button" data-star="5" aria-label="5" aria-pressed="false" class="star-btn text-slate-400/50">
+                                    <svg class="w-7 h-7 fill-current" viewBox="0 0 24 24">
+                                        <path
+                                            d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" />
+                                    </svg>
+                                </button>
+                            </div>
+                            <p id="rating-status" class="text-[11px] font-semibold mt-0.5"
+                                style="color: var(--text-secondary);">
+                                Жұлдызшаны таңдаңыз ↑</p>
                         </div>
-                        <p id="ui-bonus-text" class="text-xs font-medium leading-snug" style="color: #27272A;"></p>
                     </div>
                 </div>
-            </section>
-
-            <!-- 5-жұлдызды бағалау картасы -->
-            <section id="ui-rating-card" class="bento-card rounded-2xl p-4">
-                <h2 id="ui-rate-title" class="font-display text-sm sm:text-base font-bold leading-snug">Қызмет көрсетуді
-                    бағалаңыз:</h2>
-                <p id="ui-rate-sub" class="text-[11px] sm:text-xs mt-0.5" style="color: var(--text-secondary);">Сіздің
-                    пікіріңіз бізге күн сайын
-                    жақсаруға көмектеседі</p>
-
-                <div class="flex items-center gap-3 mt-3">
-                    <!-- 2GIS эмблемасы -->
-                    <div class="w-11 h-11 rounded-xl bg-[#9AD62B] flex items-center justify-center shrink-0 shadow-sm">
-                        <div class="w-6 h-6 rounded-full bg-white flex items-center justify-center">
-                            <span class="font-extrabold text-[11px] text-[#0F172A]">2G</span>
-                        </div>
-                    </div>
-
-                    <div class="min-w-0 flex-1">
-                        <div id="star-group" class="flex items-center gap-1" role="radiogroup" aria-label="Бағалау">
-                            <button type="button" data-star="1" class="star-btn text-slate-400/50 focus:outline-none">
-                                <svg class="w-7 h-7 fill-current" viewBox="0 0 24 24">
-                                    <path
-                                        d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" />
-                                </svg>
-                            </button>
-                            <button type="button" data-star="2" class="star-btn text-slate-400/50 focus:outline-none">
-                                <svg class="w-7 h-7 fill-current" viewBox="0 0 24 24">
-                                    <path
-                                        d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" />
-                                </svg>
-                            </button>
-                            <button type="button" data-star="3" class="star-btn text-slate-400/50 focus:outline-none">
-                                <svg class="w-7 h-7 fill-current" viewBox="0 0 24 24">
-                                    <path
-                                        d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" />
-                                </svg>
-                            </button>
-                            <button type="button" data-star="4" class="star-btn text-slate-400/50 focus:outline-none">
-                                <svg class="w-7 h-7 fill-current" viewBox="0 0 24 24">
-                                    <path
-                                        d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" />
-                                </svg>
-                            </button>
-                            <button type="button" data-star="5" class="star-btn text-slate-400/50 focus:outline-none">
-                                <svg class="w-7 h-7 fill-current" viewBox="0 0 24 24">
-                                    <path
-                                        d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" />
-                                </svg>
-                            </button>
-                        </div>
-                        <p id="rating-status" class="text-[11px] font-semibold mt-0.5"
-                            style="color: var(--text-secondary);">
-                            Жұлдызшаны таңдаңыз ↑</p>
+                <div id="ui-bonus-card" class="bonus-panel hidden">
+                    <span aria-hidden="true">🎁</span>
+                    <div>
+                        <p id="ui-bonus-badge" class="font-bold text-xs">Арнайы бонус / Сыйлық</p>
+                        <p id="ui-bonus-text" class="text-xs leading-relaxed mt-1"></p>
                     </div>
                 </div>
             </section>
@@ -145,7 +119,7 @@
                     class="bento-card bento-card-interactive w-full p-3.5 rounded-2xl flex items-center justify-between text-left">
                     <div class="flex items-center gap-3 min-w-0">
                         <div class="w-10 h-10 rounded-xl flex items-center justify-center text-lg shrink-0"
-                            style="background-color: #FEF3C7; color: #D97706;">📋</div>
+                            style="background-color: #FEF3C7; color: #D97706;"><img class="service-icon" src="https://cdn-icons-png.flaticon.com/512/1046/1046849.png" alt=""></div>
                         <div class="min-w-0">
                             <div id="ui-menu-title" class="text-sm font-bold truncate">Онлайн-мәзір / Прайс</div>
                             <div id="ui-menu-desc" class="text-[11px] truncate" style="color: var(--text-secondary);">
@@ -163,7 +137,7 @@
                     class="bento-card bento-card-interactive w-full p-3.5 rounded-2xl flex items-center justify-between text-left">
                     <div class="flex items-center gap-3 min-w-0">
                         <div class="w-10 h-10 rounded-xl flex items-center justify-center text-lg shrink-0"
-                            style="background-color: #E0F2FE; color: #0284C7;">📶</div>
+                            style="background-color: #E0F2FE; color: #0284C7;"><img class="service-icon" src="https://cdn.jsdelivr.net/npm/lucide-static@latest/icons/wifi.svg" alt=""></div>
                         <div class="min-w-0">
                             <div id="ui-wifi-title" class="text-sm font-bold truncate">Wi-Fi-ға қосылу</div>
                             <div id="ui-wifi-sub" class="text-[11px] truncate" style="color: var(--text-secondary);">
@@ -181,7 +155,7 @@
                     class="bento-card bento-card-interactive w-full p-3.5 rounded-2xl flex items-center justify-between">
                     <div class="flex items-center gap-3 min-w-0">
                         <div class="w-10 h-10 rounded-xl flex items-center justify-center text-lg shrink-0"
-                            style="background-color: #FCE7F3; color: #DB2777;">📸</div>
+                            style="background-color: #FCE7F3; color: #DB2777;"><img class="service-icon" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQMF26xG5hXb9C8x45HlpeFviZz2_389ZfHCq_FQURtHg&s=10" alt=""></div>
                         <div class="min-w-0">
                             <div id="ui-ig-title" class="text-sm font-bold truncate">Instagram парақшамыз</div>
                             <div id="ui-ig-desc" class="text-[11px] truncate" style="color: var(--text-secondary);">
@@ -199,7 +173,7 @@
                     class="bento-card bento-card-interactive w-full p-3.5 rounded-2xl flex items-center justify-between text-left">
                     <div class="flex items-center gap-3 min-w-0">
                         <div class="w-10 h-10 rounded-xl flex items-center justify-center text-lg shrink-0"
-                            style="background-color: #DCFCE7; color: #16A34A;">💬</div>
+                            style="background-color: #DCFCE7; color: #16A34A;"><img class="service-icon" src="https://cdn.jsdelivr.net/npm/simple-icons@latest/icons/whatsapp.svg" alt=""></div>
                         <div class="min-w-0">
                             <div id="ui-wa-card-title" class="text-sm font-bold truncate">Кері байланыс / WhatsApp</div>
                             <div id="ui-wa-card-desc" class="text-[11px] truncate"
@@ -649,497 +623,6 @@
 
     <!-- ES6 Модульдері -->
     <script type="module" src="js/main.js"></script>
-
-    <!-- ===== TEST PATCH START: 紧凑多端适配 / 立体反光 / 下拉刷新 / 外部图标替换 ===== -->
-    <style id="test-v2-patch-style">
-        #test-ptr-bar {
-            position: fixed;
-            top: 0;
-            left: 50%;
-            transform: translate(-50%, -120%);
-            z-index: 70;
-            padding: 6px 14px;
-            border-radius: 999px;
-            font-size: 12px;
-            font-weight: 700;
-            background: var(--accent);
-            color: var(--accent-contrast);
-            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.32);
-            transition: transform 0.16s ease;
-            pointer-events: none;
-            white-space: nowrap;
-        }
-
-        body {
-            padding-top: 0 !important;
-            padding-bottom: 0 !important;
-        }
-
-        .app-shell {
-            max-width: 440px;
-            min-height: 100dvh;
-            border-radius: 0;
-        }
-
-        .header-backdrop {
-            padding-top: 12px !important;
-            padding-bottom: 18px !important;
-        }
-
-        .header-backdrop>div.flex {
-            margin-bottom: 12px !important;
-        }
-
-        .header-backdrop .relative.w-20.h-20 {
-            width: 64px !important;
-            height: 64px !important;
-            margin-bottom: 10px !important;
-        }
-
-        .curved-sheet {
-            padding: 10px 12px 14px !important;
-            gap: 8px !important;
-        }
-
-        .curved-sheet>*+* {
-            margin-top: 8px !important;
-        }
-
-        .curved-sheet .space-y-2\.5>*+* {
-            margin-top: 7px !important;
-        }
-
-        .curved-sheet .bento-card,
-        #ui-bonus-card {
-            padding: 10px 12px !important;
-            border-radius: 16px !important;
-        }
-
-        /* 16:9 横屏与大屏设备紧凑兼容 */
-        @media (min-width: 720px) {
-            body {
-                align-items: center !important;
-                padding: 12px 16px !important;
-            }
-
-            .app-shell {
-                max-width: 820px !important;
-                min-height: auto !important;
-                border-radius: 26px !important;
-            }
-
-            .curved-sheet .space-y-2\.5 {
-                display: grid;
-                grid-template-columns: repeat(2, minmax(0, 1fr));
-                gap: 8px;
-            }
-
-            .curved-sheet .space-y-2\.5>*+* {
-                margin-top: 0 !important;
-            }
-        }
-
-        @media (max-height: 700px) {
-            .header-backdrop {
-                padding-top: 10px !important;
-                padding-bottom: 14px !important;
-            }
-
-            .header-backdrop .relative.w-20.h-20 {
-                width: 54px !important;
-                height: 54px !important;
-                margin-bottom: 8px !important;
-            }
-
-            .curved-sheet .bento-card,
-            #ui-bonus-card {
-                padding: 8px 10px !important;
-            }
-        }
-
-        /* 功能按键左上 + 右下高光反光与立体浮雕 */
-        .curved-sheet .bento-card-interactive,
-        .curved-sheet #ui-rating-card {
-            position: relative;
-            background-image: linear-gradient(145deg, rgba(255, 255, 255, 0.05), rgba(0, 0, 0, 0.14));
-            box-shadow:
-                inset 1.5px 1.5px 1px rgba(255, 255, 255, 0.22),
-                inset -1.5px -1.5px 1.5px rgba(255, 255, 255, 0.08),
-                0 6px 14px rgba(0, 0, 0, 0.34);
-        }
-
-        :root[data-theme="light"] .curved-sheet .bento-card-interactive,
-        :root[data-theme="light"] .curved-sheet #ui-rating-card {
-            background-image: linear-gradient(145deg, rgba(255, 255, 255, 0.75), rgba(15, 23, 42, 0.02));
-            box-shadow:
-                inset 1.5px 1.5px 1px rgba(255, 255, 255, 0.95),
-                inset -1.5px -1.5px 1.5px rgba(255, 255, 255, 0.55),
-                0 5px 12px rgba(15, 23, 42, 0.08);
-        }
-
-        .curved-sheet .bento-card-interactive:hover {
-            transform: translateY(-1px);
-            box-shadow:
-                inset 1.5px 1.5px 1.2px rgba(255, 255, 255, 0.28),
-                inset -1.5px -1.5px 1.5px rgba(255, 255, 255, 0.11),
-                0 9px 18px rgba(0, 0, 0, 0.4);
-        }
-
-        .curved-sheet .bento-card-interactive:active {
-            transform: translateY(1px) scale(0.992);
-            box-shadow:
-                inset 1.5px 1.5px 2.5px rgba(0, 0, 0, 0.35),
-                0 2px 6px rgba(0, 0, 0, 0.22);
-        }
-
-        .test-external-icon {
-            width: 22px;
-            height: 22px;
-            object-fit: contain;
-            display: block;
-        }
-    </style>
-
-    <script id="test-v2-patch-script">
-        (() => {
-            function upgradeRemainingIconsWithExternalCdn() {
-                const iconMap = [
-                    {
-                        container: document.querySelector("#action-wifi-btn .w-10.h-10"),
-                        src: "https://cdn.jsdelivr.net/npm/lucide-static@latest/icons/wifi.svg",
-                        alt: "Wi-Fi"
-                    },
-                    {
-                        container: document.querySelector("#action-wa-btn .w-10.h-10"),
-                        src: "https://cdn.jsdelivr.net/npm/simple-icons@latest/icons/whatsapp.svg",
-                        alt: "WhatsApp"
-                    }
-                ];
-
-                iconMap.forEach(({ container, src, alt }) => {
-                    if (!container || container.dataset.testIconApplied) return;
-                    const img = document.createElement("img");
-                    img.src = src;
-                    img.alt = alt;
-                    img.className = "test-external-icon";
-                    img.onload = () => {
-                        container.dataset.testIconApplied = "1";
-                        container.innerHTML = "";
-                        container.appendChild(img);
-                    };
-                });
-            }
-
-            function initPullToRefreshPatch() {
-                if (document.getElementById("test-ptr-bar")) return;
-                const bar = document.createElement("div");
-                bar.id = "test-ptr-bar";
-                bar.textContent = "↓ Жаңарту үшін төмен тартыңыз";
-                document.body.prepend(bar);
-
-                let startY = 0;
-                let pulling = false;
-                let pullDistance = 0;
-                const threshold = 72;
-
-                function isAtTop() {
-                    const scroller = document.scrollingElement || document.documentElement;
-                    return (window.scrollY || scroller.scrollTop || 0) <= 0;
-                }
-
-                window.addEventListener("touchstart", (e) => {
-                    if (e.touches.length === 1 && isAtTop()) {
-                        startY = e.touches[0].clientY;
-                        pulling = true;
-                        pullDistance = 0;
-                    }
-                }, { passive: true });
-
-                window.addEventListener("touchmove", (e) => {
-                    if (!pulling) return;
-                    pullDistance = e.touches[0].clientY - startY;
-                    if (pullDistance > 0 && isAtTop()) {
-                        const offset = Math.min(pullDistance * 0.45, 52);
-                        bar.style.transform = `translate(-50%, ${offset}px)`;
-                        bar.textContent = pullDistance >= threshold ? "↑ Жіберіңіз, жаңарады" : "↓ Жаңарту үшін төмен тартыңыз";
-                    } else {
-                        pulling = false;
-                        bar.style.transform = "translate(-50%, -120%)";
-                    }
-                }, { passive: true });
-
-                window.addEventListener("touchend", () => {
-                    if (!pulling) return;
-                    pulling = false;
-                    if (pullDistance >= threshold) {
-                        bar.style.transform = "translate(-50%, 14px)";
-                        bar.textContent = "↻ Жаңартылуда...";
-                        location.reload();
-                    } else {
-                        bar.style.transform = "translate(-50%, -120%)";
-                    }
-                });
-            }
-
-            window.addEventListener("DOMContentLoaded", () => {
-                upgradeRemainingIconsWithExternalCdn();
-                initPullToRefreshPatch();
-            });
-        })();
-    </script>
-    <!-- ===== TEST PATCH END ===== -->
-
-    <!-- ===== USER ICON OVERRIDE PATCH START (2GIS / Menu / Instagram) ===== -->
-    <style id="user-icon-override-style">
-        .user-custom-icon-img {
-            width: 28px;
-            height: 28px;
-            border-radius: 8px;
-            object-fit: cover;
-            display: block;
-        }
-    </style>
-    <script id="user-icon-override-script">
-        (() => {
-            const overrides = [
-                {
-                    selector: "#ui-rating-card .w-11.h-11",
-                    src: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ60UiJvoyaYZX0h69JsNzwnwAi8gT8zFRmqRheAdowj1i7YujuNoMq6_p5&s=10",
-                    alt: "2GIS"
-                },
-                {
-                    selector: "#action-menu-btn .w-10.h-10",
-                    src: "https://cdn-icons-png.flaticon.com/512/1046/1046849.png",
-                    alt: "Menu"
-                },
-                {
-                    selector: "#action-ig-btn .w-10.h-10",
-                    src: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQMF26xG5hXb9C8x45HlpeFviZz2_389ZfHCq_FQURtHg&s=10",
-                    alt: "Instagram"
-                }
-            ];
-
-            function applyUserProvidedIcons() {
-                overrides.forEach(({ selector, src, alt }) => {
-                    const box = document.querySelector(selector);
-                    if (!box) return;
-                    const existingImg = box.querySelector("img.user-custom-icon-img");
-                    if (existingImg && existingImg.src === src) return;
-
-                    const img = document.createElement("img");
-                    img.src = src;
-                    img.alt = alt;
-                    img.className = "user-custom-icon-img";
-                    box.innerHTML = "";
-                    box.appendChild(img);
-                });
-            }
-
-            window.addEventListener("DOMContentLoaded", () => {
-                applyUserProvidedIcons();
-                const observer = new MutationObserver(() => applyUserProvidedIcons());
-                observer.observe(document.body, { childList: true, subtree: true });
-            });
-        })();
-    </script>
-    <!-- ===== USER ICON OVERRIDE PATCH END ===== -->
-
-    <!-- ===== TEST V3 PATCH START: 放大头像防重叠 / 底部留白填充 / 点击外部关弹窗 / 放大语言按钮与切换动画 ===== -->
-    <style id="test-v3-patch-style">
-        /* 1. 放大商家头像并拉开与下方文字的间距，防止重叠 */
-        .header-backdrop .relative.w-20.h-20,
-        #ui-logo-img,
-        #ui-logo-monogram {
-            width: 88px !important;
-            height: 88px !important;
-            border-radius: 22px !important;
-        }
-
-        .header-backdrop .relative.w-20.h-20 {
-            margin-top: 4px !important;
-            margin-bottom: 16px !important;
-        }
-
-        #ui-name {
-            margin-top: 2px !important;
-            position: relative;
-            z-index: 2;
-        }
-
-        #ui-name-sub {
-            margin-top: 6px !important;
-        }
-
-        #ui-subtitle {
-            margin-top: 6px !important;
-            margin-bottom: 4px !important;
-        }
-
-        /* 2. 放大语言切换按钮并加入过渡动画 */
-        #lang-kk-btn,
-        #lang-ru-btn {
-            min-width: 48px !important;
-            padding: 6px 12px !important;
-            font-size: 13px !important;
-            line-height: 1.1 !important;
-            transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.22s ease, color 0.22s ease, opacity 0.2s ease !important;
-        }
-
-        #lang-kk-btn:active,
-        #lang-ru-btn:active {
-            transform: scale(0.92);
-        }
-
-        @keyframes v3LangFadeSlide {
-            0% {
-                opacity: 0.35;
-                transform: translateY(6px);
-            }
-
-            100% {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        .v3-lang-animating {
-            animation: v3LangFadeSlide 0.28s cubic-bezier(0.22, 1, 0.36, 1);
-        }
-
-        /* 3. 填补底部空缺：底部状态补充栏与柔和收尾块 */
-        #v3-bottom-filler {
-            margin-top: 12px;
-            padding: 12px 14px;
-            border-radius: 18px;
-            border: 1px solid var(--card-border);
-            background: var(--card-bg);
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 10px;
-            font-size: 11px;
-            color: var(--text-secondary);
-            box-shadow:
-                inset 1px 1px 0 rgba(255, 255, 255, 0.14),
-                0 4px 12px rgba(0, 0, 0, 0.18);
-        }
-
-        #v3-bottom-filler .v3-dot {
-            width: 7px;
-            height: 7px;
-            border-radius: 999px;
-            background: var(--accent);
-            flex-shrink: 0;
-        }
-
-        #v3-bottom-spacer-accent {
-            margin-top: 10px;
-            height: 28px;
-            border-radius: 16px;
-            background: linear-gradient(180deg, rgba(212, 175, 55, 0.08), rgba(212, 175, 55, 0.01));
-            border: 1px dashed var(--accent-border);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 10px;
-            letter-spacing: 0.08em;
-            text-transform: uppercase;
-            color: var(--text-muted);
-        }
-    </style>
-
-    <script id="test-v3-patch-script">
-        (() => {
-            function enhanceBottomFiller() {
-                const sheet = document.querySelector(".curved-sheet");
-                const footer = sheet?.querySelector("footer");
-                if (!sheet || !footer || document.getElementById("v3-bottom-filler")) return;
-
-                const filler = document.createElement("div");
-                filler.id = "v3-bottom-filler";
-                filler.innerHTML = `
-                    <span class="flex items-center gap-2 min-w-0">
-                        <span class="v3-dot"></span>
-                        <span id="v3-filler-text" class="truncate">NFC Instant Pass • Қолжетімді қызметтер</span>
-                    </span>
-                    <span id="v3-filler-tag" class="font-semibold accent-text shrink-0">24/7</span>
-                `;
-
-                const accentStrip = document.createElement("div");
-                accentStrip.id = "v3-bottom-spacer-accent";
-                accentStrip.textContent = "SMART NFC DIGITAL EXPERIENCE";
-
-                sheet.insertBefore(filler, footer);
-                sheet.appendChild(accentStrip);
-                syncV3FillerLang();
-            }
-
-            function syncV3FillerLang() {
-                const fillerText = document.getElementById("v3-filler-text");
-                if (!fillerText) return;
-                const isRu = document.documentElement.lang === "ru";
-                fillerText.textContent = isRu
-                    ? "NFC Instant Pass • Быстрый доступ к сервисам"
-                    : "NFC Instant Pass • Қолжетімді қызметтер";
-            }
-
-            function triggerLangSwitchAnimation() {
-                const targets = [
-                    document.querySelector(".curved-sheet"),
-                    document.getElementById("ui-name"),
-                    document.getElementById("ui-name-sub"),
-                    document.getElementById("ui-subtitle")
-                ].filter(Boolean);
-
-                targets.forEach((el) => {
-                    el.classList.remove("v3-lang-animating");
-                    void el.offsetWidth;
-                    el.classList.add("v3-lang-animating");
-                });
-
-                setTimeout(syncV3FillerLang, 20);
-            }
-
-            function bindOutsideModalDismiss() {
-                const modalIds = [
-                    "sample-menu-modal",
-                    "wifi-modal",
-                    "pin-security-modal",
-                    "generator-modal"
-                ];
-
-                modalIds.forEach((id) => {
-                    const modalEl = document.getElementById(id);
-                    if (!modalEl || modalEl.dataset.v3OutsideBound) return;
-                    modalEl.dataset.v3OutsideBound = "1";
-                    modalEl.addEventListener("click", (e) => {
-                        if (e.target === modalEl) {
-                            modalEl.classList.add("hidden");
-                            document.body.style.overflow = "";
-                        }
-                    });
-                });
-            }
-
-            function bindLanguageButtons() {
-                ["lang-kk-btn", "lang-ru-btn"].forEach((btnId) => {
-                    const btn = document.getElementById(btnId);
-                    if (!btn || btn.dataset.v3LangBound) return;
-                    btn.dataset.v3LangBound = "1";
-                    btn.addEventListener("click", () => {
-                        triggerLangSwitchAnimation();
-                    });
-                });
-            }
-
-            window.addEventListener("DOMContentLoaded", () => {
-                enhanceBottomFiller();
-                bindOutsideModalDismiss();
-                bindLanguageButtons();
-            });
-        })();
-    </script>
-    <!-- ===== TEST V3 PATCH END ===== -->
 
 </body>
 
