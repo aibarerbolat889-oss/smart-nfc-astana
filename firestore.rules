@@ -6,10 +6,50 @@ service cloud.firestore {
         && exists(/databases/$(database)/documents/admins/$(request.auth.uid));
     }
 
+    function isOwner(businessId) {
+      let binding = /databases/$(database)/documents/businessOwners/$(businessId);
+      return request.auth != null && exists(binding)
+        && get(binding).data.uid == request.auth.uid;
+    }
+
+    function ownerEditsProfile() {
+      let data = request.resource.data;
+      return data.diff(resource.data).affectedKeys().hasOnly([
+        'type', 'theme', 'accent', 'logo', 'name', 'subtitle', 'gisUrl',
+        'whatsapp', 'bonusText', 'menuUrl', 'wifiName', 'wifiPass',
+        'instagramUrl', 'blocks', 'updatedAt'
+      ])
+      && data.type in ['restaurant', 'detailing']
+      && data.theme in ['light', 'dark']
+      && data.accent is string && data.accent.matches('^#[0-9a-fA-F]{6}$')
+      && data.logo is string && data.name is string && data.subtitle is string
+      && data.gisUrl is string && data.whatsapp is string && data.bonusText is string
+      && data.menuUrl is string && data.wifiName is string && data.wifiPass is string
+      && data.instagramUrl is string
+      && data.blocks.keys().hasOnly([
+        'showBonus', 'showRating', 'showMenu', 'showWifi', 'showInstagram', 'showWhatsapp'
+      ])
+      && data.blocks.showBonus is bool && data.blocks.showRating is bool
+      && data.blocks.showMenu is bool && data.blocks.showWifi is bool
+      && data.blocks.showInstagram is bool && data.blocks.showWhatsapp is bool
+      && data.updatedAt == request.time;
+    }
+
     match /businesses/{businessId} {
       allow get: if true;
-      allow list: if isAdmin();
-      allow create, update: if isAdmin();
+      allow list, create: if isAdmin();
+      allow update: if isAdmin() || (isOwner(businessId) && ownerEditsProfile());
+    }
+
+    match /businessOwners/{businessId} {
+      allow get: if isAdmin() || isOwner(businessId);
+      allow create, update: if isAdmin()
+        && exists(/databases/$(database)/documents/businesses/$(businessId))
+        && request.resource.data.keys().hasOnly(['uid'])
+        && request.resource.data.uid is string
+        && request.resource.data.uid.size() > 0
+        && request.resource.data.uid.size() <= 128;
+      allow delete: if isAdmin();
     }
 
     match /admins/{uid} {

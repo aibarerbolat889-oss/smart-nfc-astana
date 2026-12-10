@@ -211,8 +211,8 @@
                 <div class="inline-flex items-center justify-center gap-1.5 text-[11px]"
                     style="color: var(--text-muted);">
                     <span id="footer-brand-tap" class="cursor-pointer">Smart NFC • Астана</span>
-                    <button type="button" id="security-lock-trigger" title="Әкімші панелі"
-                        aria-label="Әкімші панеліне кіру"
+                    <button type="button" id="security-lock-trigger" title="Жеке кабинет"
+                        aria-label="Жеке кабинетке кіру"
                         class="p-1 rounded-lg opacity-60 hover:opacity-100 transition">
                         <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
@@ -390,14 +390,14 @@
                             d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
                     </svg>
                 </div>
-                <h3 class="font-display text-base font-bold">Әкімші панеліне кіру</h3>
+                <h3 class="font-display text-base font-bold">Жеке кабинетке кіру</h3>
                 <form id="pin-verify-form" class="mt-4 space-y-3">
                     <input type="email" id="admin-email" required placeholder="Email" aria-label="Email"
                         autocomplete="username" class="themed-input w-full px-3 py-3 rounded-2xl">
                     <input type="password" id="pin-code-input" required placeholder="Құпиясөз" aria-label="Құпиясөз"
                         autocomplete="current-password" class="themed-input w-full px-3 py-3 rounded-2xl">
                     <p id="pin-error-msg" role="alert" class="hidden text-xs font-semibold text-rose-500">
-                        Кіру сәтсіз аяқталды. Email, құпиясөз және әкімші рұқсатын тексеріңіз.
+                        Email, құпиясөз және осы мекемеге кіру рұқсатын тексеріңіз.
                     </p>
                     <div class="grid grid-cols-2 gap-2 pt-1">
                         <button type="button" data-close="pin-security-modal"
@@ -418,14 +418,14 @@
                 <div class="flex items-center justify-between pb-3 border-b shrink-0"
                     style="border-color: var(--modal-border);">
                     <div>
-                        <h3 class="font-display text-base font-bold accent-text">⚙️ Бизнес баптаулары</h3>
+                        <h3 id="editor-title" class="font-display text-base font-bold accent-text">Бизнес баптаулары</h3>
                         <p class="text-[11px]" style="color: var(--modal-sub);">Әмбебап стиль, логотип және NFC
                             сілтеме</p>
                     </div>
                     <div class="flex items-center gap-1.5">
                         <button type="button" id="lock-admin-btn"
                             class="py-1.5 px-2.5 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 text-rose-500 font-bold text-[11px] transition">🔒
-                            Құлыптау</button>
+                            Шығу</button>
                         <button type="button" data-close="generator-modal"
                             class="w-8 h-8 rounded-full bg-slate-500/15 hover:bg-slate-500/25 flex items-center justify-center text-sm">✕</button>
                     </div>
@@ -595,6 +595,14 @@
 
                     <button type="button" id="new-business-btn" class="themed-input w-full py-2 rounded-xl text-xs font-bold">Жаңа мекеме</button>
                     <p id="editing-business-id" class="text-xs"></p>
+                    <fieldset id="owner-binding" class="hidden space-y-2">
+                        <label for="owner-uid" class="block text-xs font-semibold">Мекеме иесінің Firebase UID мәні</label>
+                        <input id="owner-uid" type="text" maxlength="128" autocomplete="off"
+                            class="themed-input w-full px-3 py-2 rounded-xl text-xs">
+                        <p class="text-xs">Рұқсатты алып тастау үшін өрісті бос қалдырып, сақтаңыз.</p>
+                        <button type="button" id="save-owner-btn" class="themed-input w-full py-2 rounded-xl text-xs font-bold">Иесінің рұқсатын сақтау</button>
+                        <p id="owner-status" role="status" class="text-xs"></p>
+                    </fieldset>
                     <p id="publish-status" role="status" class="text-xs"></p>
 
                     <button type="button" id="apply-and-generate-btn"
@@ -616,12 +624,12 @@
                             NFC сілтемені көшіру</button>
                     </div>
 
-                    <div class="pt-3 border-t space-y-2.5" style="border-color: var(--modal-border);">
+                    <div id="business-list-panel" class="pt-3 border-t space-y-2.5" style="border-color: var(--modal-border);">
                         <div class="flex items-center justify-between">
-                            <h4 class="text-xs font-bold">📋 Сақталған клиенттер тізімі</h4>
+                            <h4 class="text-xs font-bold">Мекемелер</h4>
                             <button type="button" id="save-to-clients-btn"
                                 class="py-1.5 px-3 rounded-xl accent-soft-bg border accent-text font-bold text-[11px] transition">💾
-                                Тізімге қосу</button>
+                                Сақтау</button>
                         </div>
                         <div id="saved-clients-list" class="space-y-2"></div>
                     </div>
@@ -640,7 +648,7 @@
     <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 
     <!-- ES6 Модульдері -->
-    <script type="module" src="js/main.js?v=2"></script>
+    <script type="module" src="js/main.js?v=3"></script>
 
 </body>
 

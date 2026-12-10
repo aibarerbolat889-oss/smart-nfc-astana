@@ -57,7 +57,7 @@ export const state = {
     userTheme: getInitialUserTheme(),
     selectedRating: 0,
     selectedFeedbackTags: new Set(),
-    isAdminUnlocked: false,
+    editorRole: null,
     cloudStatus: "loading",
     uploadedDataUrlLogo: ""
 };
@@ -174,16 +174,15 @@ function cacheConfig(companyId, config) {
 }
 
 export function subscribeToBusinesses(onUpdate, onError) {
-    if (!db || !state.isAdminUnlocked) return null;
+    if (!db || state.editorRole !== "admin") return null;
 
     return db.collection("businesses").onSnapshot({ includeMetadataChanges: true }, (snapshot) => {
-        if (snapshot.metadata.fromCache || !state.isAdminUnlocked) return;
+        if (snapshot.metadata.fromCache || state.editorRole !== "admin") return;
         const businesses = snapshot.docs
             .map((doc) => {
                 const { name, subtitle } = doc.data();
                 return { companyId: doc.id, name: name || doc.id, subtitle };
             })
-            .filter(({ companyId }) => companyId !== "default")
             .sort((first, second) => first.name.localeCompare(second.name));
         onUpdate(businesses);
     }, onError);
@@ -201,20 +200,50 @@ export function initFirebase() {
     }
 }
 
-export async function signInAdmin(email, password) {
+export async function signInEditor(email, password) {
     if (!db) throw new Error("firebase-unavailable");
-    const { user } = await firebase.auth().signInWithEmailAndPassword(email, password);
+    const auth = firebase.auth();
+    await auth.setPersistence(firebase.auth.Auth.Persistence.NONE);
+    const { user } = await auth.signInWithEmailAndPassword(email, password);
     try {
-        const admin = await db.collection("admins").doc(user.uid).get();
-        if (!admin.exists) throw new Error("admin-required");
+        const admin = await db.collection("admins").doc(user.uid).get({ source: "server" });
+        if (admin.exists) return "admin";
+
+        const params = new URLSearchParams(window.location.search);
+        const id = getCompanyId();
+        if (!params.has("id") || !id) throw new Error("owner-required");
+        const binding = await db.collection("businessOwners").doc(id).get({ source: "server" });
+        if (binding.data()?.uid !== user.uid) throw new Error("owner-required");
+        return "owner";
     } catch (err) {
-        await signOutAdmin();
+        await signOutEditor();
         throw err;
     }
 }
 
-export async function signOutAdmin() {
+export async function signOutEditor() {
     if (db) await firebase.auth().signOut();
+}
+
+export async function loadBusinessForEditing(companyId) {
+    const doc = await db.collection("businesses").doc(companyId).get({ source: "server" });
+    return doc.exists ? profileConfig(doc.data()) : null;
+}
+
+function profileConfig(data) {
+    return { ...DEFAULT_CONFIG, ...data, blocks: normalizeBlocks(data.blocks) };
+}
+
+export async function loadOwnerUid(companyId) {
+    const doc = await db.collection("businessOwners").doc(companyId).get({ source: "server" });
+    return doc.data()?.uid || "";
+}
+
+export async function saveOwnerUid(companyId, uid) {
+    if (state.editorRole !== "admin") throw new Error("admin-required");
+    const ref = db.collection("businessOwners").doc(companyId);
+    if (uid) await ref.set({ uid });
+    else await ref.delete();
 }
 
 export function subscribeToCloudConfig(onUpdate) {
@@ -235,11 +264,7 @@ export function subscribeToCloudConfig(onUpdate) {
                 onUpdate("missing");
                 return;
             }
-            state.config = {
-                ...DEFAULT_CONFIG,
-                ...doc.data(),
-                blocks: normalizeBlocks(doc.data().blocks)
-            };
+            state.config = profileConfig(doc.data());
             cacheConfig(companyId, state.config);
             onUpdate("ready");
         }, (err) => {
@@ -249,7 +274,9 @@ export function subscribeToCloudConfig(onUpdate) {
 }
 
 export async function saveActiveConfig(cfg, companyId, create = false) {
-    if (!companyId || !db || !firebase.auth().currentUser || !state.isAdminUnlocked) {
+    const canEdit = state.editorRole === "admin"
+        || (state.editorRole === "owner" && !create && companyId === getCompanyId());
+    if (!companyId || !db || !firebase.auth().currentUser || !canEdit) {
         throw new Error("admin-required");
     }
     const ref = db.collection("businesses").doc(companyId);
@@ -261,7 +288,8 @@ export async function saveActiveConfig(cfg, companyId, create = false) {
     await db.runTransaction(async (transaction) => {
         const existing = await transaction.get(ref);
         if (create && existing.exists) throw new Error("id-exists");
-        transaction.set(ref, data, { merge: !create });
+        if (create) transaction.set(ref, data);
+        else transaction.set(ref, data, { merge: true });
     });
     cacheConfig(companyId, cfg);
 }
