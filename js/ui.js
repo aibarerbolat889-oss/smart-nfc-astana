@@ -211,7 +211,8 @@ export function copyToClipboard(text, onSuccess) {
         const field = document.createElement("textarea");
         field.value = text;
         field.style.cssText = "position:fixed;opacity:0;";
-        document.body.appendChild(field);
+        const activeDialog = document.querySelector("dialog[open]");
+        (activeDialog || document.body).appendChild(field);
         field.select();
         try {
             if (document.execCommand("copy")) success();

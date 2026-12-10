@@ -1,19 +1,17 @@
 import { TEMPLATES } from './config.js';
 import {
     state, DEFAULT_BLOCKS, saveActiveConfig, buildShareableUrl,
-    subscribeToBusinesses, getCompanyId, signInEditor, signOutEditor,
+    getCompanyId, getCabinetRoute, signInEditor, signOutEditor,
     loadBusinessForEditing, loadOwnerUid, saveOwnerUid, deleteBusiness
 } from './state.js';
 import { applyDesignTokens, showToast, copyToClipboard } from './ui.js';
 
+import { initDashboard, initOwnerPassword } from './dashboard.js';
+
 let editingId;
 let draftDesign;
-let creatingBusiness = false;
-let canEditLoadedBusiness = false;
-let unsubscribeBusinesses = null;
 let editRevision = 0;
 let busy = false;
-let lockTaps = 0;
 
 function compressLogoImage(file, callback) {
     const reader = new FileReader();
@@ -125,60 +123,6 @@ function showGeneratedLink(companyId) {
     document.getElementById("generated-link-box").classList.remove("hidden");
 }
 
-function renderSavedClientsList(clients) {
-    const listEl = document.getElementById("saved-clients-list");
-
-    if (clients.length === 0) {
-        listEl.innerHTML = `<p class="text-[11px] text-center py-2" style="color: var(--text-muted);">Әзірге сақталған клиенттер жоқ</p>`;
-        return;
-    }
-
-    listEl.innerHTML = "";
-    clients.forEach((clientCfg) => {
-        const item = document.createElement("div");
-        item.className = "themed-input p-3 rounded-2xl flex flex-wrap items-center justify-between gap-2";
-        const companyId = clientCfg.companyId;
-        const details = document.createElement("div");
-        details.className = "min-w-0";
-        const name = document.createElement("div");
-        name.className = "text-xs font-bold truncate";
-        name.textContent = clientCfg.name;
-        const subtitle = document.createElement("div");
-        subtitle.className = "text-[10px] truncate";
-        subtitle.textContent = clientCfg.subtitle || "Сақталған профиль";
-        const id = document.createElement("div");
-        id.className = "text-[10px] truncate";
-        id.textContent = `ID: ${companyId}`;
-        details.append(name, subtitle, id);
-        item.append(details);
-
-        const actions = document.createElement("div");
-        actions.className = "flex items-center gap-1.5 shrink-0";
-
-        const openBtn = document.createElement("button");
-        openBtn.type = "button";
-        openBtn.className = "py-1.5 px-2.5 rounded-xl accent-soft-bg border accent-text font-bold text-[10px] transition";
-        openBtn.textContent = "Ашу";
-        openBtn.onclick = () => selectBusiness(companyId);
-
-        const linkBtn = document.createElement("button");
-        linkBtn.type = "button";
-        linkBtn.className = "py-1.5 px-2.5 rounded-xl bg-emerald-500/15 text-emerald-500 font-bold text-[10px] transition";
-        linkBtn.textContent = "Сілтеме";
-        linkBtn.onclick = () => copyToClipboard(buildShareableUrl(companyId), () => showToast(`"${clientCfg.name}" сілтемесі көшірілді! ✓`));
-
-        const deleteBtn = document.createElement("button");
-        deleteBtn.type = "button";
-        deleteBtn.className = "py-1.5 px-2.5 rounded-xl bg-rose-500/15 text-rose-500 font-bold text-[10px] transition";
-        deleteBtn.textContent = "Өшіру";
-        deleteBtn.onclick = () => removeBusiness(clientCfg);
-
-        actions.append(openBtn, linkBtn, deleteBtn);
-        item.appendChild(actions);
-        listEl.appendChild(item);
-    });
-}
-
 async function removeBusiness({ companyId, name }) {
     if (busy || state.editorRole !== "admin") return;
     if (!window.confirm(`«${name}» мекемесін (ID: ${companyId}) өшіру керек пе? Оның NFC сілтемесі енді ашылмайды.`)) return;
@@ -188,22 +132,22 @@ async function removeBusiness({ companyId, name }) {
     status.textContent = "Мекеме өшіріліп жатыр…";
     try {
         await deleteBusiness(companyId);
-        if (editingId === companyId) startEditing(null, TEMPLATES.restaurant);
+        if (editingId === companyId) editingId = null;
         status.textContent = "Мекеме өшірілді.";
+        return status.textContent;
     } catch (error) {
         status.textContent = error.code === "permission-denied"
             ? "Өшіруге рұқсат жоқ. Firestore ережелерін жаңартыңыз."
             : "Мекемені өшіру мүмкін болмады.";
+        return status.textContent;
     } finally {
         busy = false;
     }
 }
 
-function startEditing(companyId, config, create = false, exists = false) {
+function startEditing(companyId, config) {
     const revision = ++editRevision;
     editingId = companyId;
-    creatingBusiness = create;
-    canEditLoadedBusiness = create || exists;
     fillFormFromConfig(config);
     document.getElementById("inp-logo-file").value = "";
     document.getElementById("editing-business-id").textContent = `Мекеме ID: ${companyId || "—"}`;
@@ -213,7 +157,9 @@ function startEditing(companyId, config, create = false, exists = false) {
     const binding = document.getElementById("owner-binding");
     const uid = document.getElementById("owner-uid");
     const status = document.getElementById("owner-status");
-    const showBinding = state.editorRole === "admin" && exists;
+    const copyOwnerLink = document.getElementById("copy-owner-link-btn");
+    copyOwnerLink.classList.add("hidden");
+    const showBinding = state.editorRole === "admin";
     binding.classList.toggle("hidden", !showBinding);
     binding.disabled = true;
     uid.value = "";
@@ -224,6 +170,7 @@ function startEditing(companyId, config, create = false, exists = false) {
     loadOwnerUid(companyId).then((value) => {
         if (revision !== editRevision) return;
         uid.value = value;
+        copyOwnerLink.classList.toggle("hidden", !value);
         binding.disabled = false;
         status.textContent = "";
     }).catch(() => {
@@ -231,7 +178,7 @@ function startEditing(companyId, config, create = false, exists = false) {
     });
 }
 
-async function selectBusiness(id) {
+async function selectBusiness(id, focusOwner = false) {
     if (busy || state.editorRole !== "admin") return;
     const status = document.getElementById("publish-status");
     busy = true;
@@ -239,8 +186,11 @@ async function selectBusiness(id) {
     try {
         const config = await loadBusinessForEditing(id);
         if (!config) throw new Error("missing-business");
-        startEditing(id, config, false, true);
-        document.getElementById("inp-name").focus();
+        startEditing(id, config);
+        showEditor();
+        if (focusOwner) document.getElementById("owner-binding").scrollIntoView({ block: "center" });
+        else document.getElementById("inp-name").focus();
+        return true;
     } catch {
         status.textContent = "Мекемені жүктеу мүмкін болмады.";
     } finally {
@@ -248,46 +198,39 @@ async function selectBusiness(id) {
     }
 }
 
-async function openAdminModal() {
-    const id = getCompanyId();
-    const isAdmin = state.editorRole === "admin";
-    const config = id ? await loadBusinessForEditing(id) : null;
-    if (!isAdmin && !config) throw new Error("missing-business");
-    const createDefault = isAdmin && !config && id === "default"
-        && !new URLSearchParams(window.location.search).has("id");
-    startEditing(id, config || state.config, createDefault, Boolean(config));
-    document.getElementById("editor-title").textContent = isAdmin ? "Бас әкімші" : "Мекеме иесінің кабинеті";
-    document.getElementById("apply-and-generate-btn").textContent = isAdmin ? "Сақтау және NFC сілтемесін көрсету" : "Өзгерістерді сақтау";
-    document.getElementById("new-business-btn").classList.toggle("hidden", !isAdmin);
-    document.getElementById("business-list-panel").classList.toggle("hidden", !isAdmin);
-    if (isAdmin && !unsubscribeBusinesses) {
-        const list = document.getElementById("saved-clients-list");
-        list.textContent = "Мекемелер жүктеліп жатыр…";
-        unsubscribeBusinesses = subscribeToBusinesses(renderSavedClientsList, () => {
-            unsubscribeBusinesses = null;
-            list.textContent = "Тізімді жүктеу сәтсіз аяқталды. Панельді қайта ашып көріңіз.";
-        });
-    }
+function showEditor() {
+    const admin = state.editorRole === "admin";
+    document.getElementById("editor-title").textContent = admin ? "Мекеме баптаулары" : "Мекеме иесінің кабинеті";
+    document.getElementById("apply-and-generate-btn").textContent = admin ? "Сақтау және NFC сілтемесін көрсету" : "Өзгерістерді сақтау";
+    document.getElementById("owner-password-open").classList.toggle("hidden", admin);
+    document.querySelector('[data-close="generator-modal"]').classList.toggle("hidden", !admin);
     document.getElementById("generator-modal").classList.remove("hidden");
 }
 
-function requestAdminAccess() {
-    if (busy || ++lockTaps < 5) return;
-    lockTaps = 0;
-    if (state.editorRole) {
-        busy = true;
-        openAdminModal().catch(() => showToast("Кабинетті ашу мүмкін болмады."))
-            .finally(() => { busy = false; });
-        return;
-    }
-    document.getElementById("pin-code-input").value = "";
-    document.getElementById("pin-error-msg").classList.add("hidden");
-    document.getElementById("pin-security-modal").classList.remove("hidden");
-    document.getElementById("admin-email").focus();
+async function openOwnerEditor() {
+    const id = getCompanyId();
+    const config = id ? await loadBusinessForEditing(id) : null;
+    if (!config) throw new Error("missing-business");
+    startEditing(id, config);
+    showEditor();
 }
 
 export function initAdminSystem() {
-    document.getElementById("security-lock-trigger").addEventListener("click", requestAdminAccess);
+    const route = getCabinetRoute();
+    if (!route) return;
+    const loginModal = document.getElementById("pin-security-modal");
+    const dashboard = initDashboard({
+        edit: async (id, focusOwner) => {
+            if (!(await selectBusiness(id, focusOwner))) showToast("Мекемені жүктеу мүмкін болмады.");
+        },
+        remove: removeBusiness,
+        logout: () => document.getElementById("lock-admin-btn").click()
+    });
+    initOwnerPassword();
+    document.getElementById("login-title").textContent = route === "admin"
+        ? "Бас әкімшіге кіру" : "Мекеме иесінің кабинетіне кіру";
+    document.querySelector('[data-close="pin-security-modal"]').classList.add("hidden");
+    loginModal.classList.remove("hidden");
 
     document.getElementById("pin-verify-form").addEventListener("submit", async (event) => {
         event.preventDefault();
@@ -300,7 +243,8 @@ export function initAdminSystem() {
         error.classList.add("hidden");
         try {
             state.editorRole = await signInEditor(document.getElementById("admin-email").value.trim(), input.value);
-            await openAdminModal();
+            if (route === "admin") dashboard.show();
+            else await openOwnerEditor();
             document.getElementById("pin-security-modal").classList.add("hidden");
         } catch (err) {
             if (state.editorRole) await signOutEditor().catch(() => {});
@@ -317,15 +261,14 @@ export function initAdminSystem() {
     document.getElementById("lock-admin-btn").addEventListener("click", async () => {
         if (busy) return;
         busy = true;
+        dashboard.hide();
         ++editRevision;
         state.editorRole = null;
         document.getElementById("admin-email").value = "";
-        unsubscribeBusinesses?.();
-        unsubscribeBusinesses = null;
-        document.getElementById("saved-clients-list").replaceChildren();
         document.getElementById("generator-modal").classList.add("hidden");
         try {
             await signOutEditor();
+            loginModal.classList.remove("hidden");
         } catch {
             showToast("Аккаунттан шығу сәтсіз аяқталды.");
         } finally {
@@ -334,7 +277,7 @@ export function initAdminSystem() {
     });
 
     document.getElementById("save-owner-btn").addEventListener("click", async () => {
-        if (busy || creatingBusiness || !canEditLoadedBusiness || state.editorRole !== "admin") return;
+        if (busy || !editingId || state.editorRole !== "admin") return;
         const fieldset = document.getElementById("owner-binding");
         const status = document.getElementById("owner-status");
         const uid = document.getElementById("owner-uid").value.trim();
@@ -343,6 +286,7 @@ export function initAdminSystem() {
         status.textContent = "Рұқсат сақталып жатыр…";
         try {
             await saveOwnerUid(editingId, uid);
+            document.getElementById("copy-owner-link-btn").classList.toggle("hidden", !uid);
             status.textContent = uid ? "Иесінің рұқсаты сақталды." : "Иесінің рұқсаты алынды.";
         } catch {
             status.textContent = "Рұқсатты сақтау мүмкін болмады.";
@@ -352,15 +296,9 @@ export function initAdminSystem() {
         }
     });
 
-    document.getElementById("new-business-btn").addEventListener("click", () => {
-        if (busy || state.editorRole !== "admin") return;
-        const bytes = crypto.getRandomValues(new Uint8Array(8));
-        const id = Array.from(bytes, (byte) => byte.toString(16).padStart(2, "0")).join("");
-        startEditing(id, {
-            ...TEMPLATES.restaurant, name: "", subtitle: "", whatsapp: "", gisUrl: "",
-            bonusText: "", wifiName: "", wifiPass: "", instagramUrl: ""
-        }, true);
-    });
+    document.getElementById("copy-owner-link-btn").onclick = () => {
+        if (!busy && editingId) copyToClipboard(buildShareableUrl(editingId, true));
+    };
 
     document.getElementById("tpl-restaurant-btn").addEventListener("click", () => {
         fillFormFromConfig({ ...readFormToConfig(), type: "restaurant", accent: TEMPLATES.restaurant.accent });
@@ -412,25 +350,22 @@ export function initAdminSystem() {
 
     const lockBtn = document.getElementById("lock-admin-btn");
     const publishBtn = document.getElementById("apply-and-generate-btn");
-    const saveClientBtn = document.getElementById("save-to-clients-btn");
-    const newBusinessBtn = document.getElementById("new-business-btn");
     async function publish() {
         if (busy || !state.editorRole) return;
         const cfg = readFormToConfig();
         const status = document.getElementById("publish-status");
         const companyId = editingId;
-        if (!canEditLoadedBusiness) {
+        if (!companyId) {
             status.textContent = "Профиль жүктелмеді. NFC сілтемесін қайта ашыңыз немесе жаңа мекеме жасаңыз.";
             return;
         }
         busy = true;
-        const buttons = [publishBtn, saveClientBtn, newBusinessBtn, lockBtn];
+        const buttons = [publishBtn, lockBtn];
         buttons.forEach((button) => { button.disabled = true; });
         document.getElementById("generated-link-box").classList.add("hidden");
         status.textContent = "Firestore-ға сақталып жатыр…";
         try {
-            await saveActiveConfig(cfg, companyId, creatingBusiness);
-            if (creatingBusiness) startEditing(companyId, cfg, false, true);
+            await saveActiveConfig(cfg, companyId);
             if (state.editorRole === "admin") showGeneratedLink(companyId);
             status.textContent = "Өзгерістер сақталды.";
         } catch (err) {
@@ -445,7 +380,6 @@ export function initAdminSystem() {
     }
 
     publishBtn.addEventListener("click", publish);
-    saveClientBtn.addEventListener("click", publish);
 
     document.getElementById("copy-nfc-url-btn").addEventListener("click", function () {
         copyToClipboard(document.getElementById("generated-url-output").value, () => {

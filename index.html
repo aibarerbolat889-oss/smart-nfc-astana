@@ -29,7 +29,7 @@
     <link
         href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
         rel="stylesheet">
-    <link rel="stylesheet" href="css/styles.css?v=4">
+    <link rel="stylesheet" href="css/styles.css?v=6">
 </head>
 
 <body class="min-h-screen flex justify-center items-start sm:py-6 px-0 sm:px-4 font-sans antialiased">
@@ -211,14 +211,6 @@
                 <div class="inline-flex items-center justify-center gap-1.5 text-[11px]"
                     style="color: var(--text-muted);">
                     <span id="footer-brand-tap" class="cursor-pointer">Smart NFC • Астана</span>
-                    <button type="button" id="security-lock-trigger" title="Жеке кабинет"
-                        aria-label="Жеке кабинетке кіру"
-                        class="p-1 rounded-lg opacity-60 hover:opacity-100 transition">
-                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
-                        </svg>
-                    </button>
                 </div>
             </footer>
         </div>
@@ -379,6 +371,48 @@
             </div>
         </div>
 
+        <section id="admin-dashboard" hidden aria-labelledby="dashboard-title">
+            <header class="dashboard-header">
+                <div><p>Smart NFC Astana</p><h1 id="dashboard-title">Клиенттер</h1></div>
+                <button type="button" id="dashboard-logout">Шығу</button>
+            </header>
+            <button type="button" id="create-client" class="dashboard-primary">Жаңа клиент қосу</button>
+            <p id="dashboard-status" role="status"></p>
+            <div id="dashboard-clients"></div>
+        </section>
+
+        <dialog id="client-dialog" class="cabinet-dialog" aria-labelledby="client-dialog-title">
+            <form id="client-form">
+                <h2 id="client-dialog-title">Жаңа клиент қосу</h2>
+                <div id="client-profile-fields">
+                    <label>Мекеме атауы <input name="name" maxlength="120" required></label>
+                    <label>Мекеме түрі <select name="type"><option value="restaurant">Мейрамхана / кафе</option><option value="detailing">Автомойка / детейлинг</option></select></label>
+                    <label>Санаты / қаласы <input name="subtitle" maxlength="120"></label>
+                    <label>WhatsApp <input name="whatsapp" type="tel" maxlength="30"></label>
+                    <label>2GIS сілтемесі <input name="gisUrl" type="url" maxlength="1500"></label>
+                </div>
+                <p id="client-form-status" role="status"></p>
+                <div class="cabinet-actions">
+                    <button type="button" id="client-cancel">Бас тарту</button>
+                    <button type="submit" class="dashboard-primary">Сақтау</button>
+                </div>
+            </form>
+        </dialog>
+
+        <dialog id="owner-password-dialog" class="cabinet-dialog" aria-labelledby="owner-password-title">
+            <form id="owner-password-form">
+                <h2 id="owner-password-title">Құпиясөзді өзгерту</h2>
+                <label>Қазіргі құпиясөз <input name="currentPassword" type="password" autocomplete="current-password" required></label>
+                <label>Жаңа құпиясөз <input name="newPassword" type="password" autocomplete="new-password" minlength="8" required></label>
+                <label>Жаңа құпиясөзді қайталау <input name="repeatPassword" type="password" autocomplete="new-password" minlength="8" required></label>
+                <p id="owner-password-status" role="status"></p>
+                <div class="cabinet-actions">
+                    <button type="button" id="owner-password-cancel">Бас тарту</button>
+                    <button type="submit" class="dashboard-primary">Сақтау</button>
+                </div>
+            </form>
+        </dialog>
+
         <!-- MODAL 3: ҚҰПИЯСӨЗ -->
         <div id="pin-security-modal"
             class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-md flex items-center justify-center p-4">
@@ -390,7 +424,7 @@
                             d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
                     </svg>
                 </div>
-                <h3 class="font-display text-base font-bold">Жеке кабинетке кіру</h3>
+                <h3 id="login-title" class="font-display text-base font-bold">Жеке кабинетке кіру</h3>
                 <form id="pin-verify-form" class="mt-4 space-y-3">
                     <input type="email" id="admin-email" required placeholder="Email" aria-label="Email"
                         autocomplete="username" class="themed-input w-full px-3 py-3 rounded-2xl">
@@ -593,7 +627,7 @@
                         </div>
                     </div>
 
-                    <button type="button" id="new-business-btn" class="themed-input w-full py-2 rounded-xl text-xs font-bold">Жаңа мекеме</button>
+                    <button type="button" id="owner-password-open" class="hidden themed-input w-full py-2 rounded-xl text-xs font-bold">Құпиясөзді өзгерту</button>
                     <p id="editing-business-id" class="text-xs"></p>
                     <fieldset id="owner-binding" class="hidden space-y-2">
                         <label for="owner-uid" class="block text-xs font-semibold">Мекеме иесінің Firebase UID мәні</label>
@@ -601,6 +635,7 @@
                             class="themed-input w-full px-3 py-2 rounded-xl text-xs">
                         <p class="text-xs">Рұқсатты алып тастау үшін өрісті бос қалдырып, сақтаңыз.</p>
                         <button type="button" id="save-owner-btn" class="themed-input w-full py-2 rounded-xl text-xs font-bold">Иесінің рұқсатын сақтау</button>
+                        <button type="button" id="copy-owner-link-btn" class="hidden themed-input w-full py-2 rounded-xl text-xs font-bold">Жеке кабинет сілтемесін көшіру</button>
                         <p id="owner-status" role="status" class="text-xs"></p>
                     </fieldset>
                     <p id="publish-status" role="status" class="text-xs"></p>
@@ -624,15 +659,6 @@
                             NFC сілтемені көшіру</button>
                     </div>
 
-                    <div id="business-list-panel" class="pt-3 border-t space-y-2.5" style="border-color: var(--modal-border);">
-                        <div class="flex items-center justify-between">
-                            <h4 class="text-xs font-bold">Мекемелер</h4>
-                            <button type="button" id="save-to-clients-btn"
-                                class="py-1.5 px-3 rounded-xl accent-soft-bg border accent-text font-bold text-[11px] transition">💾
-                                Сақтау</button>
-                        </div>
-                        <div id="saved-clients-list" class="space-y-2"></div>
-                    </div>
                 </div>
             </div>
         </div>
@@ -647,8 +673,9 @@
     <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 
+
     <!-- ES6 Модульдері -->
-    <script type="module" src="js/main.js?v=4"></script>
+    <script type="module" src="js/main.js?v=6"></script>
 
 </body>
 

@@ -244,3 +244,116 @@ body {
 .animate-shake {
     animation: shake 0.25s ease-in-out 2;
 }
+
+.cabinet-route .header-backdrop,
+.cabinet-route .curved-sheet {
+    display: none;
+}
+
+#admin-dashboard {
+    padding: 1.25rem;
+}
+
+.dashboard-header,
+.cabinet-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: .5rem;
+    flex-wrap: wrap;
+}
+
+.dashboard-header h1, .cabinet-dialog h2 {
+    font-size: 1.25rem;
+    font-weight: 700;
+}
+
+.dashboard-header p {
+    font-size: .875rem;
+    color: var(--text-muted);
+}
+
+#dashboard-status, .cabinet-dialog [role="status"] {
+    font-size: .875rem;
+    margin-block: .75rem;
+}
+
+#dashboard-clients {
+    display: grid;
+    gap: .75rem;
+}
+
+.client-card {
+    border: 1px solid var(--modal-border);
+    border-radius: 1rem;
+    padding: .875rem;
+    overflow-wrap: anywhere;
+}
+
+.client-card h2 {
+    font-weight: 700;
+}
+
+.client-card p, .cabinet-dialog dt {
+    color: var(--text-muted);
+    font-size: .875rem;
+}
+
+.client-card .cabinet-actions {
+    justify-content: flex-start;
+    margin-top: .75rem;
+}
+
+#admin-dashboard button, .cabinet-dialog button {
+    border: 1px solid var(--modal-border);
+    padding: .5rem .75rem;
+    border-radius: .625rem;
+    font-size: .875rem;
+}
+
+#admin-dashboard .dashboard-primary, .cabinet-dialog .dashboard-primary {
+    background: #176863;
+    color: white;
+}
+
+#create-client {
+    margin-top: 1rem;
+}
+
+.cabinet-dialog {
+    margin: auto;
+    width: min(90vw, 28rem);
+    max-height: 90vh;
+    overflow: auto;
+    padding: 1.25rem;
+    border: 1px solid var(--modal-border);
+    border-radius: 1rem;
+    color: #172423;
+    background: #f8fbfa;
+}
+
+.cabinet-dialog::backdrop {
+    background: rgb(0 0 0 / 65%);
+}
+
+.cabinet-dialog label {
+    display: grid;
+    gap: .25rem;
+    margin-top: .75rem;
+    font-size: .875rem;
+}
+
+.cabinet-dialog input, .cabinet-dialog select {
+    min-width: 0;
+    border: 1px solid #879d98;
+    border-radius: .5rem;
+    padding: .5rem;
+    background: white;
+    color: inherit;
+}
+
+.cabinet-dialog dd {
+    margin-bottom: .5rem;
+    overflow-wrap: anywhere;
+    user-select: all;
+}

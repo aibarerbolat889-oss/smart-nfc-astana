@@ -1,3 +1,4 @@
+import { getCabinetRoute } from "./state.js";
 import { webUrl, whatsappNumber } from "./links.js";
 import { state, setUserLang, saveUserThemeOverride, getSystemTheme } from './state.js';
 import { copyToClipboard, renderPage, t } from './ui.js';
@@ -170,7 +171,10 @@ export function initCustomerInteractions() {
     for (const id of ["sample-menu-modal", "wifi-modal", "pin-security-modal", "generator-modal"]) {
         const modal = document.getElementById(id);
         modal.addEventListener("click", (event) => {
-            if (event.target === modal) modal.classList.add("hidden");
+            const route = getCabinetRoute();
+            if (event.target !== modal || (route && id === "pin-security-modal")
+                || (route === "owner" && id === "generator-modal")) return;
+            modal.classList.add("hidden");
         });
     }
 

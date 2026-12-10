@@ -66,8 +66,15 @@ let db = null;
 
 let unsubscribeCloud = null;
 
+export function getCabinetRoute() {
+    const params = new URLSearchParams(window.location.search);
+    if (params.has("id") || params.has("cfg")) return null;
+    return params.has("owner") ? "owner" : "admin";
+}
+
 export function getCompanyId() {
-    const rawId = new URLSearchParams(window.location.search).get("id");
+    const params = new URLSearchParams(window.location.search);
+    const rawId = getCabinetRoute() === "owner" ? params.get("owner") : params.get("id");
     if (rawId === null) return "default";
     return /^[a-z0-9_-]+$/i.test(rawId) ? rawId.toLowerCase() : null;
 }
@@ -126,11 +133,11 @@ export function decodeBase64ToConfig(b64) {
     return unpackCompactConfig(JSON.parse(new TextDecoder().decode(bytes)));
 }
 
-export function buildShareableUrl(companyId) {
+export function buildShareableUrl(companyId, owner = false) {
     const url = new URL(window.location.href);
     url.search = "";
     url.hash = "";
-    url.searchParams.set("id", companyId);
+    url.searchParams.set(owner ? "owner" : "id", companyId);
     return url.href;
 }
 
@@ -206,12 +213,15 @@ export async function signInEditor(email, password) {
     await auth.setPersistence(firebase.auth.Auth.Persistence.NONE);
     const { user } = await auth.signInWithEmailAndPassword(email, password);
     try {
-        const admin = await db.collection("admins").doc(user.uid).get({ source: "server" });
-        if (admin.exists) return "admin";
+        const route = getCabinetRoute();
+        if (route === "admin") {
+            const admin = await db.collection("admins").doc(user.uid).get({ source: "server" });
+            if (!admin.exists) throw new Error("admin-required");
+            return "admin";
+        }
 
-        const params = new URLSearchParams(window.location.search);
         const id = getCompanyId();
-        if (!params.has("id") || !id) throw new Error("owner-required");
+        if (route !== "owner" || !id) throw new Error("owner-required");
         const binding = await db.collection("businessOwners").doc(id).get({ source: "server" });
         if (binding.data()?.uid !== user.uid) throw new Error("owner-required");
         return "owner";

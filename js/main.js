@@ -1,4 +1,4 @@
-import { initFirebase, loadInitialConfig, subscribeToCloudConfig, state } from './state.js';
+import { initFirebase, loadInitialConfig, subscribeToCloudConfig, getCabinetRoute, state } from './state.js';
 import { applyDesignTokens, renderPage } from './ui.js';
 import { initCustomerInteractions } from './customer.js';
 import { initAdminSystem } from './admin.js';
@@ -26,6 +26,13 @@ document.addEventListener("DOMContentLoaded", () => {
     initCustomerInteractions();
     initAdminSystem();
     initFirebase();
+
+    if (getCabinetRoute()) {
+        root.classList.add("cabinet-route");
+        applyDesignTokens(state.userTheme, state.config.accent);
+        root.classList.remove("profile-loading");
+        return;
+    }
 
     if (legacyLink) {
         renderPage();
