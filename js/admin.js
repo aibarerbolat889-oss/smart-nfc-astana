@@ -1,7 +1,7 @@
 import { TEMPLATES } from './config.js';
 import {
     state, DEFAULT_BLOCKS, saveActiveConfig, buildShareableUrl,
-    getSavedClients, setSavedClients, getCompanyId, signInAdmin, signOutAdmin, legacyCompanyId
+    subscribeToBusinesses, getCompanyId, signInAdmin, signOutAdmin
 } from './state.js';
 import { applyDesignTokens, showToast, copyToClipboard } from './ui.js';
 
@@ -9,6 +9,7 @@ let editingId;
 let draftDesign;
 let creatingBusiness = false;
 let canEditLoadedBusiness = false;
+let unsubscribeBusinesses = null;
 
 function compressLogoImage(file, callback) {
     const reader = new FileReader();
@@ -120,8 +121,7 @@ function showGeneratedLink(companyId) {
     document.getElementById("generated-link-box").classList.remove("hidden");
 }
 
-function renderSavedClientsList() {
-    const clients = getSavedClients();
+function renderSavedClientsList(clients) {
     const listEl = document.getElementById("saved-clients-list");
 
     if (clients.length === 0) {
@@ -130,10 +130,10 @@ function renderSavedClientsList() {
     }
 
     listEl.innerHTML = "";
-    clients.forEach((clientCfg, idx) => {
+    clients.forEach((clientCfg) => {
         const item = document.createElement("div");
         item.className = "themed-input p-3 rounded-2xl flex items-center justify-between gap-2";
-        const companyId = clientCfg.companyId || legacyCompanyId(clientCfg.name);
+        const companyId = clientCfg.companyId;
         const details = document.createElement("div");
         details.className = "min-w-0";
         const name = document.createElement("div");
@@ -160,17 +160,7 @@ function renderSavedClientsList() {
         linkBtn.textContent = "Сілтеме";
         linkBtn.onclick = () => copyToClipboard(buildShareableUrl(companyId), () => showToast(`"${clientCfg.name}" сілтемесі көшірілді! ✓`));
 
-        const delBtn = document.createElement("button");
-        delBtn.type = "button";
-        delBtn.className = "py-1.5 px-2 rounded-xl bg-rose-500/15 text-rose-500 font-bold text-[10px] transition";
-        delBtn.textContent = "✕";
-        delBtn.onclick = () => {
-            setSavedClients(getSavedClients().filter((_, i) => i !== idx));
-            renderSavedClientsList();
-            showToast("Өшірілді");
-        };
-
-        actions.append(openBtn, linkBtn, delBtn);
+        actions.append(openBtn, linkBtn);
         item.appendChild(actions);
         listEl.appendChild(item);
     });
@@ -188,7 +178,16 @@ function startEditing(companyId, config, create = false) {
 
 function openAdminModal() {
     startEditing(getCompanyId(), state.config);
-    renderSavedClientsList();
+    if (!unsubscribeBusinesses) {
+        const list = document.getElementById("saved-clients-list");
+        list.textContent = "Мекемелер жүктеліп жатыр…";
+        unsubscribeBusinesses = subscribeToBusinesses(renderSavedClientsList, (err) => {
+            unsubscribeBusinesses = null;
+            list.textContent = err.code === "permission-denied"
+                ? "Тізімді оқуға рұқсат жоқ. Firestore ережелерін тексеріңіз."
+                : "Тізімді жүктеу сәтсіз аяқталды. Панельді қайта ашып көріңіз.";
+        });
+    }
     document.getElementById("generator-modal").classList.remove("hidden");
 }
 
@@ -226,6 +225,9 @@ export function initAdminSystem() {
 
     document.getElementById("lock-admin-btn").addEventListener("click", async () => {
         state.isAdminUnlocked = false;
+        unsubscribeBusinesses?.();
+        unsubscribeBusinesses = null;
+        document.getElementById("saved-clients-list").replaceChildren();
         document.getElementById("generator-modal").classList.add("hidden");
         try {
             await signOutAdmin();
@@ -293,7 +295,7 @@ export function initAdminSystem() {
     const publishBtn = document.getElementById("apply-and-generate-btn");
     const saveClientBtn = document.getElementById("save-to-clients-btn");
     const newBusinessBtn = document.getElementById("new-business-btn");
-    async function publish(saveToList) {
+    async function publish() {
         const cfg = readFormToConfig();
         const status = document.getElementById("publish-status");
         const companyId = editingId;
@@ -308,13 +310,6 @@ export function initAdminSystem() {
         try {
             await saveActiveConfig(cfg, companyId, creatingBusiness);
             creatingBusiness = false;
-            if (saveToList) {
-                const list = getSavedClients().filter((client) =>
-                    (client.companyId || legacyCompanyId(client.name)) !== companyId);
-                list.unshift({ companyId, name: cfg.name, subtitle: cfg.subtitle });
-                setSavedClients(list);
-                renderSavedClientsList();
-            }
             showGeneratedLink(companyId);
             status.textContent = "Firestore сақтауды растады. NFC сілтемесі дайын.";
         } catch (err) {
@@ -327,8 +322,8 @@ export function initAdminSystem() {
         }
     }
 
-    publishBtn.addEventListener("click", () => publish(false));
-    saveClientBtn.addEventListener("click", () => publish(true));
+    publishBtn.addEventListener("click", publish);
+    saveClientBtn.addEventListener("click", publish);
 
     document.getElementById("copy-nfc-url-btn").addEventListener("click", function () {
         copyToClipboard(document.getElementById("generated-url-output").value, () => {
