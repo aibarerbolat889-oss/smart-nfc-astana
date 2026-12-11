@@ -332,12 +332,23 @@
                 class="bento-card w-full max-w-[440px] rounded-t-3xl sm:rounded-3xl p-5 max-h-[85vh] flex flex-col shadow-2xl fade-in">
                 <div class="flex items-center justify-between pb-3 border-b shrink-0"
                     style="border-color: var(--modal-border);">
-                    <h3 id="sample-menu-title" class="font-display text-base font-bold">📋 Онлайн мәзір (Үлгі)</h3>
+                    <h3 id="sample-menu-title" class="font-display text-base font-bold">Мәзір</h3>
                     <button type="button" data-close="sample-menu-modal"
                         class="w-8 h-8 rounded-full bg-slate-500/15 hover:bg-slate-500/25 flex items-center justify-center text-sm">✕</button>
                 </div>
-                <div id="sample-menu-list" class="overflow-y-auto py-2 divide-y"
-                    style="border-color: var(--modal-border);"></div>
+                <div class="overflow-y-auto py-2 space-y-3">
+                    <div id="menu-text" class="hidden whitespace-pre-wrap break-words text-sm"></div>
+                    <a id="menu-external-link" target="_blank" rel="noopener noreferrer"
+                        class="hidden block accent-text underline text-sm"></a>
+                    <div id="menu-gallery" class="hidden space-y-2">
+                        <div id="menu-gallery-controls" class="flex items-center justify-between gap-2">
+                            <button id="menu-prev" type="button" class="themed-input rounded-xl px-3 py-2 text-sm disabled:opacity-40"></button>
+                            <span id="menu-page" aria-live="polite" class="text-sm"></span>
+                            <button id="menu-next" type="button" class="themed-input rounded-xl px-3 py-2 text-sm disabled:opacity-40"></button>
+                        </div>
+                        <img id="menu-image" class="w-full h-auto rounded-xl" alt="">
+                    </div>
+                </div>
             </div>
         </div>
 
@@ -572,11 +583,19 @@
                             class="themed-input w-full rounded-xl px-3 py-2 text-xs"></textarea>
                     </div>
 
-                    <div>
-                        <label class="block text-[11px] mb-1" style="color: var(--modal-sub);">Сыртқы Мәзір/Прайс
-                            сілтемесі</label>
+                    <fieldset class="p-3.5 rounded-2xl themed-input space-y-2">
+                        <legend class="text-xs font-bold px-1">Мәзір / Прайс</legend>
+                        <label for="inp-menu-text" class="block text-xs">Мәзір мәтіні</label>
+                        <textarea id="inp-menu-text" rows="5" maxlength="10000" placeholder="Мысалы: Латте — 1 500 ₸"
+                            class="themed-input w-full rounded-xl px-3 py-2.5 text-xs"></textarea>
+                        <label for="inp-menu-url" class="block text-xs">Мәзір сілтемесі</label>
                         <input type="url" id="inp-menu-url" class="themed-input w-full rounded-xl px-3 py-2.5 text-xs">
-                    </div>
+                        <label for="inp-menu-images" class="block text-xs">Мәзір суреттері (5-ке дейін)</label>
+                        <input type="file" id="inp-menu-images" accept="image/jpeg,image/png,image/webp" multiple
+                            class="themed-input w-full rounded-xl px-3 py-2.5 text-xs">
+                        <p id="menu-upload-status" role="status" class="text-xs"></p>
+                        <ul id="menu-upload-list" class="space-y-2"></ul>
+                    </fieldset>
 
                     <div class="grid grid-cols-2 gap-2.5">
                         <div>
@@ -693,7 +712,7 @@
 
 
     <!-- ES6 Модульдері -->
-    <script type="module" src="js/main.js?v=8"></script>
+    <script type="module" src="js/main.js?v=9"></script>
 
 </body>
 

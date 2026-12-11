@@ -1,3 +1,4 @@
+import { MENU_IMAGE_LIMIT, compressMenuImage, menuImages } from "./menu.js";
 import { TEMPLATES } from './config.js';
 import {
     state, DEFAULT_BLOCKS, saveActiveConfig, buildShareableUrl,
@@ -12,6 +13,30 @@ let editingId;
 let draftDesign;
 let editRevision = 0;
 let busy = false;
+let draftMenuImages = [];
+
+function renderMenuDraft() {
+    const list = document.getElementById("menu-upload-list");
+    list.replaceChildren();
+    draftMenuImages.forEach((source, index) => {
+        const row = document.createElement("li");
+        row.className = "flex items-center gap-3 text-xs";
+        const preview = document.createElement("img");
+        preview.src = source;
+        preview.alt = `Мәзірдің ${index + 1}-беті`;
+        preview.className = "w-16 h-16 object-contain rounded-lg";
+        const remove = document.createElement("button");
+        remove.type = "button";
+        remove.textContent = `${index + 1}-суретті өшіру`;
+        remove.onclick = () => {
+            if (busy) return;
+            draftMenuImages.splice(index, 1);
+            renderMenuDraft();
+        };
+        row.append(preview, remove);
+        list.append(row);
+    });
+}
 
 function compressLogoImage(file, callback) {
     const reader = new FileReader();
@@ -66,6 +91,8 @@ function readFormToConfig() {
         whatsapp: document.getElementById("inp-wa").value.trim(),
         bonusText: document.getElementById("inp-bonus").value.trim(),
         menuUrl: document.getElementById("inp-menu-url").value.trim(),
+        menuText: document.getElementById("inp-menu-text").value.trim(),
+        menuImages: draftMenuImages,
         wifiName: document.getElementById("inp-wifi-name").value.trim(),
         wifiPass: document.getElementById("inp-wifi-pass").value.trim(),
         instagramUrl: document.getElementById("inp-ig").value.trim(),
@@ -110,6 +137,7 @@ function fillFormFromConfig(cfg) {
     document.getElementById("inp-wa").value = cfg.whatsapp || "";
     document.getElementById("inp-bonus").value = cfg.bonusText || "";
     document.getElementById("inp-menu-url").value = cfg.menuUrl || "";
+    document.getElementById("inp-menu-text").value = cfg.menuText || "";
     document.getElementById("inp-wifi-name").value = cfg.wifiName || "";
     document.getElementById("inp-wifi-pass").value = cfg.wifiPass || "";
     document.getElementById("inp-ig").value = cfg.instagramUrl || "";
@@ -154,6 +182,10 @@ async function removeBusiness({ companyId, name }) {
 function startEditing(companyId, config) {
     const revision = ++editRevision;
     editingId = companyId;
+    draftMenuImages = menuImages(config.menuImages);
+    document.getElementById("inp-menu-images").value = "";
+    document.getElementById("menu-upload-status").textContent = "";
+    renderMenuDraft();
     fillFormFromConfig(config);
     document.getElementById("inp-logo-file").value = "";
     document.getElementById("editing-business-id").textContent = `Мекеме ID: ${companyId || "—"}`;
@@ -345,6 +377,38 @@ export function initAdminSystem() {
         document.getElementById("inp-logo-file").value = "";
         showToast("Логотип өшірілді");
     });
+
+    const upload = document.getElementById("inp-menu-images");
+    upload.addEventListener("change", async () => {
+        const files = Array.from(upload.files);
+        upload.value = "";
+        if (busy || !files.length) return;
+        const status = document.getElementById("menu-upload-status");
+        if (files.length + draftMenuImages.length > MENU_IMAGE_LIMIT) {
+            status.textContent = "Барлығы 5 суретке дейін қосуға болады.";
+            return;
+        }
+        busy = true;
+        upload.disabled = true;
+        status.textContent = "Суреттер өңделіп жатыр…";
+        try {
+            const images = await Promise.all(files.map(compressMenuImage));
+            draftMenuImages.push(...images);
+            document.getElementById("blk-menu").checked = true;
+            renderMenuDraft();
+            status.textContent = "Суреттер қосылды. Өзгерістерді сақтаңыз.";
+        } catch {
+            status.textContent = "Сурет ашылмады. 20 МБ-тан кіші JPG, PNG немесе WebP файлын қолданыңыз.";
+        } finally {
+            upload.disabled = false;
+            busy = false;
+        }
+    });
+    for (const id of ["inp-menu-text", "inp-menu-url"]) {
+        document.getElementById(id).addEventListener("input", (event) => {
+            if (event.target.value.trim()) document.getElementById("blk-menu").checked = true;
+        });
+    }
 
     const lockBtn = document.getElementById("lock-admin-btn");
     const publishBtn = document.getElementById("apply-and-generate-btn");

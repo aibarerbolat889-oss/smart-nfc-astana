@@ -1,3 +1,4 @@
+import { menuImages } from "./menu.js";
 import { getCabinetRoute } from "./state.js";
 import { webUrl, whatsappNumber } from "./links.js";
 import { state, setUserLang, saveUserThemeOverride, getSystemTheme } from './state.js';
@@ -128,27 +129,51 @@ export function initCustomerInteractions() {
         window.open(`https://wa.me/${phone}?text=${text}`, "_blank", "noopener,noreferrer");
     });
 
+    const menuModal = document.getElementById("sample-menu-modal");
+    const menuImage = document.getElementById("menu-image");
+    const previous = document.getElementById("menu-prev");
+    const next = document.getElementById("menu-next");
+    let menuPages = [];
+    let menuPage = 0;
+
+    function showMenuPage(index) {
+        if (index < 0 || index >= menuPages.length) return;
+        menuPage = index;
+        menuImage.src = menuPages[index];
+        menuImage.alt = state.lang === "ru" ? `Страница меню ${index + 1}` : `Мәзірдің ${index + 1}-беті`;
+        document.getElementById("menu-page").textContent = `${index + 1} / ${menuPages.length}`;
+        previous.disabled = index === 0;
+        next.disabled = index === menuPages.length - 1;
+    }
+
+    previous.addEventListener("click", () => showMenuPage(menuPage - 1));
+    next.addEventListener("click", () => showMenuPage(menuPage + 1));
     document.getElementById("action-menu-btn").addEventListener("click", () => {
         const menuUrl = webUrl(state.config.menuUrl);
-        if (menuUrl) {
-            window.open(menuUrl, "_blank", "noopener,noreferrer");
+        const text = typeof state.config.menuText === "string" ? state.config.menuText.trim() : "";
+        menuPages = menuImages(state.config.menuImages);
+        if (!text && !menuPages.length) {
+            if (menuUrl) window.open(menuUrl, "_blank", "noopener,noreferrer");
             return;
         }
-        const dict = t();
-        const items = dict.menus[state.config.type] || dict.menus.restaurant;
-        document.getElementById("sample-menu-title").textContent =
-            state.config.type === "detailing" ? dict.sampleMenuTitleDetailing : dict.sampleMenuTitleRestaurant;
 
-        document.getElementById("sample-menu-list").innerHTML = items.map((item) => `
-            <div class="py-3 flex items-start justify-between gap-3">
-                <div>
-                    <div class="text-xs sm:text-sm font-semibold">${item.name}</div>
-                    <div class="text-[11px] mt-0.5" style="color: var(--modal-sub);">${item.desc}</div>
-                </div>
-                <div class="text-xs sm:text-sm font-bold accent-text whitespace-nowrap">${item.price}</div>
-            </div>
-        `).join("");
-        document.getElementById("sample-menu-modal").classList.remove("hidden");
+        const dict = t();
+        const russian = state.lang === "ru";
+        document.getElementById("sample-menu-title").textContent = state.config.type === "detailing"
+            ? dict.menuTitleDetailing : dict.menuTitleRestaurant;
+        const body = document.getElementById("menu-text");
+        body.textContent = text;
+        body.classList.toggle("hidden", !text);
+        const link = document.getElementById("menu-external-link");
+        link.href = menuUrl || "#";
+        link.textContent = russian ? "Открыть ссылку на меню" : "Мәзір сілтемесін ашу";
+        link.classList.toggle("hidden", !menuUrl);
+        document.getElementById("menu-gallery").classList.toggle("hidden", !menuPages.length);
+        document.getElementById("menu-gallery-controls").classList.toggle("hidden", menuPages.length < 2);
+        previous.textContent = russian ? "Назад" : "Алдыңғы";
+        next.textContent = russian ? "Далее" : "Келесі";
+        if (menuPages.length) showMenuPage(0);
+        menuModal.classList.remove("hidden");
     });
 
     document.getElementById("action-wifi-btn").addEventListener("click", () => {

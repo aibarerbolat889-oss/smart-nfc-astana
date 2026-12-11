@@ -1,4 +1,5 @@
 import { webUrl, whatsappNumber, get2GisReviewLinks } from "./links.js";
+import { menuImages } from "./menu.js";
 import { state } from './state.js';
 
 export const UI_TEXT = {
@@ -34,9 +35,7 @@ export const UI_TEXT = {
         menuTitleDetailing: "Қызметтер прайс-парағы",
         menuTitleRestaurant: "Онлайн-мәзір / Прайс",
         menuDescExt: "Электронды мәзірді ашу ↗",
-        menuDescSample: "Толық тізім мен бағаларды көру",
-        sampleMenuTitleDetailing: "📋 Қызметтер прайсы (Үлгі)",
-        sampleMenuTitleRestaurant: "📋 Онлайн-мәзір (Үлгі)",
+        menuDescLocal: "Толық тізім мен бағаларды көру",
         wifiTitle: "Wi-Fi-ға қосылу",
         wifiSub: (ssid) => `Тегін интернет • ${ssid}`,
         wifiNoPass: "Құпиясөзсіз",
@@ -56,20 +55,6 @@ export const UI_TEXT = {
                 "Көлікті өте мұқият әрі таза жуып берді! Күту залы жайлы, қызметкерлері сыпайы ⭐",
                 "Химчистка мен полировка сапасы жоғары деңгейде, көлік жаңа күйіне келді. Рақмет!",
                 "Жұмыстары өте сапалы, ешқандай із қалдырмай тазалайды. Барлығына ұсынамын 👍"
-            ]
-        },
-        menus: {
-            restaurant: [
-                { name: "Капучино / Латте (300 мл)", desc: "Жаңа қуырылған дәндерден дайындалған кофе", price: "1 390 ₸" },
-                { name: "Авторлық Тары-Раф", desc: "Қуырылған тары және кілегей дәмімен", price: "1 650 ₸" },
-                { name: "Фирмалық Бургер", desc: "Мәрмәр сиыр еті, чеддер ірімшігі, картоп фри", price: "3 490 ₸" },
-                { name: "Сан-Себастьян чизкейкі", desc: "Ыстық бельгиялық шоколадпен", price: "2 190 ₸" }
-            ],
-            detailing: [
-                { name: "2-фазалы Комплекс (Седан)", desc: "Кузов, салон, кілемшелер, әйнектер", price: "4 500 ₸" },
-                { name: "2-фазалы Комплекс (Кроссовер)", desc: "Толық кузов және салон тазалау", price: "5 500 ₸" },
-                { name: "Толық салон химчисткасы", desc: "Орындықтар, төбе, еден және багажник", price: "35 000 ₸" },
-                { name: "Кузов полировкасы + Керамика", desc: "Сызаттарды кетіру және қорғаныш қабат", price: "85 000 ₸" }
             ]
         }
     },
@@ -105,9 +90,7 @@ export const UI_TEXT = {
         menuTitleDetailing: "Прайс-лист услуг",
         menuTitleRestaurant: "Онлайн-меню / Прайс",
         menuDescExt: "Открыть электронное меню ↗",
-        menuDescSample: "Посмотреть полный список и цены",
-        sampleMenuTitleDetailing: "📋 Прайс-лист услуг (Пример)",
-        sampleMenuTitleRestaurant: "📋 Онлайн-меню (Пример)",
+        menuDescLocal: "Посмотреть полный список и цены",
         wifiTitle: "Подключиться к Wi-Fi",
         wifiSub: (ssid) => `Бесплатный интернет • ${ssid}`,
         wifiNoPass: "Без пароля",
@@ -127,20 +110,6 @@ export const UI_TEXT = {
                 "Отличная автомойка и детейлинг! Моют очень аккуратно, без разводов, рекомендую ⭐",
                 "Химчистка и полировка на высшем уровне, машина как новая. Спасибо!",
                 "Вежливый персонал, комфортная зона ожидания и быстрая работа. Вернусь снова 👍"
-            ]
-        },
-        menus: {
-            restaurant: [
-                { name: "Капучино / Латте (300 мл)", desc: "Кофе из свежеобжаренных зёрен", price: "1 390 ₸" },
-                { name: "Авторский Тары-Раф", desc: "Со вкусом жареного пшена и сливок", price: "1 650 ₸" },
-                { name: "Фирменный Бургер", desc: "Мраморная говядина, сыр чеддер, картофель фри", price: "3 490 ₸" },
-                { name: "Чизкейк Сан-Себастьян", desc: "С горячим бельгийским шоколадом", price: "2 190 ₸" }
-            ],
-            detailing: [
-                { name: "2-фазный Комплекс (Седан)", desc: "Кузов, салон, коврики, стёкла", price: "4 500 ₸" },
-                { name: "2-фазный Комплекс (Кроссовер)", desc: "Полная мойка кузова и чистка салона", price: "5 500 ₸" },
-                { name: "Полная химчистка салона", desc: "Сиденья, потолок, пол и багажник", price: "35 000 ₸" },
-                { name: "Полировка кузова + Керамика", desc: "Удаление царапин и защитное покрытие", price: "85 000 ₸" }
             ]
         }
     }
@@ -355,9 +324,9 @@ export function renderPage() {
 
     // 3. Онлайн-мәзір / Прайс
     const menuBtn = document.getElementById("action-menu-btn");
-    if (menuBtn) {
-        menuBtn.classList.toggle("hidden", blocks.showMenu === false);
-    }
+    const localMenu = Boolean((typeof cfg.menuText === "string" && cfg.menuText.trim()) || menuImages(cfg.menuImages).length);
+    const menuUrl = webUrl(cfg.menuUrl);
+    menuBtn.classList.toggle("hidden", blocks.showMenu === false || !(localMenu || menuUrl));
     const gisBtn = document.getElementById("ui-gis-btn");
     const { preferredUrl, webReviewUrl } = get2GisReviewLinks(cfg.gisUrl, navigator.userAgent);
     if (preferredUrl) gisBtn.href = preferredUrl;
@@ -370,7 +339,7 @@ export function renderPage() {
     webReviewBtn.textContent = dict.gisWebBtn;
     document.getElementById("send-wa-feedback-btn").disabled = !whatsappNumber(cfg.whatsapp);
     document.getElementById("ui-menu-title").textContent = isDetailing ? dict.menuTitleDetailing : dict.menuTitleRestaurant;
-    document.getElementById("ui-menu-desc").textContent = webUrl(cfg.menuUrl) ? dict.menuDescExt : dict.menuDescSample;
+    document.getElementById("ui-menu-desc").textContent = localMenu ? dict.menuDescLocal : dict.menuDescExt;
 
     // 4. Wi-Fi
     document.getElementById("ui-wifi-title").textContent = dict.wifiTitle;
