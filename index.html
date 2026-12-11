@@ -206,6 +206,12 @@
                 </button>
             </section>
 
+            <section id="business-info" aria-label="Мекеме туралы" class="hidden bento-card rounded-2xl p-4 space-y-2 text-sm break-words">
+                <p id="business-info-address" class="hidden"><span aria-hidden="true">📍</span> <span></span></p>
+                <p id="business-info-hours" class="hidden"><span aria-hidden="true">🕒</span> <span></span></p>
+                <p id="business-info-note" class="hidden whitespace-pre-wrap"></p>
+            </section>
+
             <!-- ФУТЕР -->
             <footer class="pt-3 pb-1 text-center select-none">
                 <div class="inline-flex items-center justify-center gap-1.5 text-[11px]"
@@ -592,6 +598,17 @@
                         <input type="url" id="inp-ig" class="themed-input w-full rounded-xl px-3 py-2.5 text-xs">
                     </div>
 
+                    <fieldset class="p-3.5 rounded-2xl themed-input space-y-2.5">
+                        <legend class="text-xs font-bold px-1">Мекеме туралы қосымша ақпарат</legend>
+                        <p class="text-xs">Тек толтырылған жолдар қонақ бетінде көрінеді.</p>
+                        <label for="inp-address" class="block text-xs">Мекенжай</label>
+                        <input id="inp-address" type="text" maxlength="250" class="themed-input w-full rounded-xl px-3 py-2.5 text-xs">
+                        <label for="inp-hours" class="block text-xs">Жұмыс уақыты</label>
+                        <input id="inp-hours" type="text" maxlength="160" class="themed-input w-full rounded-xl px-3 py-2.5 text-xs">
+                        <label for="inp-info-note" class="block text-xs">Қосымша мәтін</label>
+                        <textarea id="inp-info-note" rows="3" maxlength="500" class="themed-input w-full rounded-xl px-3 py-2.5 text-xs"></textarea>
+                    </fieldset>
+
                     <!-- БАСТЫ БЕТТЕГІ БЛОКТАРДЫ ҚОСУ / АЛЫП ТАСТАУ -->
                     <div class="p-3.5 rounded-2xl themed-input space-y-2.5">
                         <div class="text-xs font-bold">🧩 Басты беттегі блоктар (қосу / алып тастау)</div>
@@ -676,7 +693,7 @@
 
 
     <!-- ES6 Модульдері -->
-    <script type="module" src="js/main.js?v=7"></script>
+    <script type="module" src="js/main.js?v=8"></script>
 
 </body>
 

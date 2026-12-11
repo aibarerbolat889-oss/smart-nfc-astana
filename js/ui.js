@@ -411,6 +411,24 @@ export function renderPage() {
         waBtn.classList.add("hidden");
     }
 
+    const details = [
+        ["business-info-address", cfg.address],
+        ["business-info-hours", cfg.businessHours],
+        ["business-info-note", cfg.infoNote]
+    ];
+    let hasDetails = false;
+    for (const [id, value] of details) {
+        const text = typeof value === "string" ? value.trim() : "";
+        const row = document.getElementById(id);
+        const content = row.lastElementChild || row;
+        content.textContent = text;
+        row.classList.toggle("hidden", !text);
+        hasDetails ||= Boolean(text);
+    }
+    const businessInfo = document.getElementById("business-info");
+    businessInfo.setAttribute("aria-label", state.lang === "ru" ? "О заведении" : "Мекеме туралы");
+    businessInfo.classList.toggle("hidden", !hasDetails);
+
     renderQuickTags();
     renderReviewTemplates(gisBtn);
 }

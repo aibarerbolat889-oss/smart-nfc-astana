@@ -69,6 +69,9 @@ function readFormToConfig() {
         wifiName: document.getElementById("inp-wifi-name").value.trim(),
         wifiPass: document.getElementById("inp-wifi-pass").value.trim(),
         instagramUrl: document.getElementById("inp-ig").value.trim(),
+        address: document.getElementById("inp-address").value.trim(),
+        businessHours: document.getElementById("inp-hours").value.trim(),
+        infoNote: document.getElementById("inp-info-note").value.trim(),
         blocks: readBlocksFromForm()
     };
 }
@@ -110,6 +113,9 @@ function fillFormFromConfig(cfg) {
     document.getElementById("inp-wifi-name").value = cfg.wifiName || "";
     document.getElementById("inp-wifi-pass").value = cfg.wifiPass || "";
     document.getElementById("inp-ig").value = cfg.instagramUrl || "";
+    document.getElementById("inp-address").value = cfg.address || "";
+    document.getElementById("inp-hours").value = cfg.businessHours || "";
+    document.getElementById("inp-info-note").value = cfg.infoNote || "";
     draftDesign = { ...cfg };
     fillBlocksToForm(cfg.blocks);
     updateFormStyleControls(cfg);
