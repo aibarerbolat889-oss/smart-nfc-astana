@@ -305,11 +305,8 @@ export function renderPage() {
     else gisBtn.removeAttribute("href");
     gisBtn.classList.toggle("hidden", !preferredUrl);
     const directGisLink = document.getElementById("gis-direct-link");
-    const directUrl = webReviewUrl || preferredUrl;
-    directGisLink.textContent = state.lang === "ru" ? "Оставить отзыв в 2GIS" : "2GIS-те пікір қалдыру";
-    if (directUrl) directGisLink.href = directUrl;
-    else directGisLink.removeAttribute("href");
-    directGisLink.classList.toggle("hidden", !directUrl);
+    directGisLink.textContent = state.lang === "ru" ? "Оставить отзыв" : "Пікір қалдыру";
+    directGisLink.classList.toggle("hidden", !preferredUrl);
     const webReviewBtn = document.getElementById("ui-gis-web-btn");
     if (webReviewUrl) webReviewBtn.href = webReviewUrl;
     else webReviewBtn.removeAttribute("href");

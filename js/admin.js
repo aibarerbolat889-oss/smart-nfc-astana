@@ -265,7 +265,7 @@ export function initAdminSystem() {
     const loginModal = document.getElementById("pin-security-modal");
     const ownerBusinessId = route === "owner" ? getCompanyId() : null;
     const ownerLoginClose = document.getElementById("close-owner-login");
-    if (ownerBusinessId) {
+    if (ownerBusinessId && ownerLoginClose) {
         ownerLoginClose.classList.remove("hidden");
         ownerLoginClose.onclick = () => {
             if (!busy) window.location.replace(buildShareableUrl(ownerBusinessId));

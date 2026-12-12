@@ -121,7 +121,8 @@
                                 Жұлдызшаны таңдаңыз ↑</p>
                         </div>
                     </div>
-                    <a id="gis-direct-link" class="gis-direct-link hidden" target="_blank" rel="noopener noreferrer"></a>
+                    <button type="button" id="gis-direct-link" class="gis-direct-link hidden w-full"
+                        aria-haspopup="dialog" aria-controls="review-modal"></button>
                 </div>
                 <div id="ui-bonus-card" class="bonus-panel hidden">
                     <span aria-hidden="true">🎁</span>
@@ -239,7 +240,7 @@
         </div>
 
         <!-- MODAL 0: ПІКІР ЖӘНЕ БАҒАЛАУ (REVIEW MODAL) -->
-        <div id="review-modal"
+        <div id="review-modal" role="dialog" aria-labelledby="modal-review-title"
             class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-md flex items-center justify-center p-4">
             <div id="review-modal-card"
                 class="bento-card w-full max-w-[420px] rounded-3xl p-5 sm:p-6 max-h-[90vh] flex flex-col shadow-2xl fade-in">
@@ -758,7 +759,7 @@
 
 
     <!-- ES6 Модульдері -->
-    <script type="module" src="js/main.js?v=9"></script>
+    <script type="module" src="js/main.js?v=10"></script>
 
 </body>
 

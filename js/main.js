@@ -22,6 +22,7 @@ document.addEventListener("DOMContentLoaded", async () => {
         lock.classList.toggle("hidden", !hasBusiness || status !== "ready");
         if (status !== "ready") lockTaps = 0;
         const messages = {
+            cabinetError: "Кіру бетін жүктеу мүмкін болмады. Бетті жаңартып көріңіз.",
             paused: state.lang === "ru" ? "Страница заведения временно недоступна." : "Мекеме беті уақытша қолжетімсіз.",
             missing: "Бұл NFC сілтемесіне тиесілі мекеме табылмады.",
             error: "Мекеме деректерін жүктеу мүмкін болмады. Бетті қайта ашып көріңіз."
@@ -32,16 +33,27 @@ document.addEventListener("DOMContentLoaded", async () => {
         root.classList.remove("profile-loading");
     }
 
-    loadInitialConfig();
-    initCustomerInteractions();
-    initFirebase();
+    const cabinetRoute = getCabinetRoute();
+    try {
+        loadInitialConfig();
+        initCustomerInteractions();
+        const firebaseReady = initFirebase();
 
-    if (getCabinetRoute()) {
-        const { initAdminSystem } = await import("./admin.js");
-        initAdminSystem();
-        root.classList.add("cabinet-route");
-        applyDesignTokens(state.userTheme, state.config.accent);
-        root.classList.remove("profile-loading");
+        if (cabinetRoute) {
+            if (!firebaseReady) {
+                showStatus("cabinetError");
+                return;
+            }
+            const { initAdminSystem } = await import("./admin.js?v=10");
+            initAdminSystem();
+            root.classList.add("cabinet-route");
+            applyDesignTokens(state.userTheme, state.config.accent);
+            root.classList.remove("profile-loading");
+            return;
+        }
+    } catch (error) {
+        console.error("Smart NFC startup:", error);
+        showStatus(cabinetRoute ? "cabinetError" : "error");
         return;
     }
 

@@ -22,6 +22,20 @@ export function initCustomerInteractions() {
     const statusText = document.getElementById("rating-status");
     const modalStatusText = document.getElementById("modal-rating-status");
 
+    function openReviewModal(showPrivate) {
+        publicPanel.classList.toggle("hidden", showPrivate);
+        privatePanel.classList.toggle("hidden", !showPrivate);
+        reviewModal.classList.remove("hidden");
+        document.body.style.overflow = "hidden";
+    }
+
+    document.getElementById("gis-direct-link").addEventListener("click", () => {
+        syncStarsVisual("#modal-star-group", state.selectedRating);
+        if (!state.selectedRating) modalStatusText.textContent = t().pickStar;
+        openReviewModal(false);
+        reviewModal.querySelector('[data-close="review-modal"]').focus({ preventScroll: true });
+    });
+
     document.getElementById("lang-kk-btn")?.addEventListener("click", () => {
         if (state.lang === "kk") return;
         state.selectedFeedbackTags.clear();
@@ -69,11 +83,7 @@ export function initCustomerInteractions() {
             ? dict.modalRatingLow(rating)
             : dict.modalRatingHigh(rating);
 
-        publicPanel.classList.toggle("hidden", isLow);
-        privatePanel.classList.toggle("hidden", !isLow);
-
-        reviewModal.classList.remove("hidden");
-        document.body.style.overflow = "hidden";
+        openReviewModal(isLow);
     }
 
     function closeReviewModal() {
@@ -89,15 +99,11 @@ export function initCustomerInteractions() {
 
     // «Кері байланыс / WhatsApp» батырмасы — тікелей кері байланыс панелін ашады
     document.getElementById("action-wa-btn")?.addEventListener("click", () => {
-        const dict = t();
         state.selectedRating = 0;
         syncStarsVisual("#modal-star-group", state.selectedRating);
         modalStatusText.textContent = "";
         renderPage();
-        publicPanel.classList.add("hidden");
-        privatePanel.classList.remove("hidden");
-        reviewModal.classList.remove("hidden");
-        document.body.style.overflow = "hidden";
+        openReviewModal(true);
     });
 
     reviewModal.addEventListener("click", (e) => {
