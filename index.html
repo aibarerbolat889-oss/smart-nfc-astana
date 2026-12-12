@@ -29,7 +29,7 @@
     <link
         href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
         rel="stylesheet">
-    <link rel="stylesheet" href="css/styles.css?v=9">
+    <link rel="stylesheet" href="css/styles.css?v=10">
 </head>
 
 <body class="min-h-screen flex justify-center items-start sm:py-6 px-0 sm:px-4 font-sans antialiased">
@@ -604,17 +604,23 @@
                     <fieldset class="p-3.5 rounded-2xl themed-input space-y-2">
                         <legend class="text-xs font-bold px-1">Мәзір / Прайс</legend>
                         <div id="menu-categories" class="menu-categories"></div>
-                        <button id="add-menu-category" type="button" class="menu-editor-button">+ Санат қосу</button>
+                        <div class="menu-category-actions">
+                            <button id="add-menu-category" type="button" class="menu-editor-button">+ Санат қосу</button>
+                            <button id="save-menu-categories" type="button" class="menu-editor-button accent-bg">Мәзірді сақтау</button>
+                        </div>
                         <p id="menu-editor-status" class="text-sm" role="status"></p>
                         <template id="menu-category-template">
-                            <section class="menu-category">
-                                <label>Санат атауы<input class="category-name themed-input" maxlength="80" placeholder="Мысалы, Сусындар"></label>
-                                <div class="menu-dishes"></div>
-                                <div class="menu-category-actions">
-                                    <button type="button" class="add-dish menu-editor-button">+ Тағам қосу</button>
-                                    <button type="button" class="delete-category menu-editor-button">Санатты алып тастау</button>
+                            <details class="menu-category" name="menu-editor-category">
+                                <summary class="menu-category-summary"></summary>
+                                <div class="menu-category-content">
+                                    <label>Санат атауы<input class="category-name themed-input" maxlength="80" placeholder="Мысалы, Сусындар"></label>
+                                    <div class="menu-dishes"></div>
+                                    <div class="menu-category-actions">
+                                        <button type="button" class="add-dish menu-editor-button">+ Тағам қосу</button>
+                                        <button type="button" class="delete-category menu-editor-button">Санатты алып тастау</button>
+                                    </div>
                                 </div>
-                            </section>
+                            </details>
                         </template>
                         <template id="menu-dish-template">
                             <div class="menu-dish">

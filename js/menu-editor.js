@@ -21,6 +21,12 @@ function addCategory(category) {
     const title = group.querySelector(".category-name");
     const list = group.querySelector(".menu-dishes");
     title.value = category?.name || "";
+    const summary = group.querySelector("summary");
+    function updateSummary() {
+        summary.textContent = title.value.trim() || "Жаңа санат";
+    }
+    updateSummary();
+    title.addEventListener("input", updateSummary);
     group.querySelector(".add-dish").onclick = () => addDish(list).focus();
     group.querySelector(".delete-category").onclick = () => {
         if (![...list.querySelectorAll(".dish-price, .dish-name")].some(input => input.value.trim())) {
@@ -35,7 +41,11 @@ function addCategory(category) {
 }
 
 export function initMenuEditor() {
-    document.getElementById("add-menu-category").onclick = () => addCategory().focus();
+    document.getElementById("add-menu-category").onclick = () => {
+        const title = addCategory();
+        title.closest("details").open = true;
+        title.focus();
+    };
     categories().addEventListener("input", event => {
         if (event.target.matches(".dish-name, .dish-price") && event.target.value.trim()) {
             document.getElementById("blk-menu").checked = true;
@@ -46,6 +56,10 @@ export function initMenuEditor() {
 export function loadMenuEditor(catalog) {
     categories().replaceChildren();
     for (const category of catalog) addCategory(category);
+}
+
+export function collapseMenuCategories() {
+    for (const group of categories().children) group.open = false;
 }
 
 export function readMenuEditor() {

@@ -19,8 +19,10 @@ export function menuCatalog(value) {
 export function renderMenuCatalog(container, catalog) {
     container.replaceChildren();
     for (const category of catalog) {
-        const section = document.createElement("section");
-        const heading = document.createElement("h4");
+        const section = document.createElement("details");
+        section.name = "guest-menu-category";
+        const heading = document.createElement("summary");
+        heading.className = "menu-category-summary";
         heading.textContent = category.name;
         const dishes = document.createElement("ul");
         for (const dish of category.items) {

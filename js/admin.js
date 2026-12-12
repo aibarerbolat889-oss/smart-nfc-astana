@@ -1,5 +1,5 @@
 import { tiktokLink } from "./links.js";
-import { initMenuEditor, loadMenuEditor, readMenuEditor } from "./menu-editor.js";
+import { initMenuEditor, loadMenuEditor, readMenuEditor, collapseMenuCategories } from "./menu-editor.js";
 import { MENU_IMAGE_LIMIT, compressMenuImage, menuImages, menuCatalog } from "./menu.js";
 import { TEMPLATES } from './config.js';
 import {
@@ -446,7 +446,8 @@ export function initAdminSystem() {
 
     const lockBtn = document.getElementById("lock-admin-btn");
     const publishBtn = document.getElementById("apply-and-generate-btn");
-    async function publish() {
+    const menuSaveBtn = document.getElementById("save-menu-categories");
+    async function publish(fromMenu) {
         if (busy || !state.editorRole) return;
         const tiktokUrl = tiktokInput.value.trim();
         tiktokInput.setCustomValidity(tiktokUrl && !tiktokLink(tiktokUrl)
@@ -456,12 +457,14 @@ export function initAdminSystem() {
         const menuStatus = document.getElementById("menu-editor-status");
         menuStatus.textContent = catalog.error || "";
         if (catalog.error) {
-            if (catalog.input) catalog.input.focus();
-            else menuStatus.scrollIntoView({ block: "nearest" });
+            if (catalog.input) {
+                catalog.input.closest("details").open = true;
+                catalog.input.focus();
+            } else menuStatus.scrollIntoView({ block: "nearest" });
             return;
         }
         const cfg = { ...readFormToConfig(), menuCatalog: catalog.value };
-        const status = document.getElementById("publish-status");
+        const status = fromMenu ? menuStatus : document.getElementById("publish-status");
         const companyId = editingId;
         if (!companyId) {
             status.textContent = "Профиль жүктелмеді. NFC сілтемесін қайта ашыңыз немесе жаңа мекеме жасаңыз.";
@@ -472,13 +475,14 @@ export function initAdminSystem() {
             return;
         }
         busy = true;
-        const buttons = [publishBtn, lockBtn];
+        const buttons = [publishBtn, menuSaveBtn, lockBtn];
         buttons.forEach((button) => { button.disabled = true; });
         document.getElementById("generated-link-box").classList.add("hidden");
         status.textContent = "Firestore-ға сақталып жатыр…";
         try {
             await saveActiveConfig(cfg, companyId, false, editVersion);
             editVersion++;
+            collapseMenuCategories();
             if (state.editorRole === "admin") showGeneratedLink(companyId);
             status.textContent = "Өзгерістер сақталды.";
         } catch (err) {
@@ -492,7 +496,8 @@ export function initAdminSystem() {
         }
     }
 
-    publishBtn.addEventListener("click", publish);
+    publishBtn.addEventListener("click", () => publish(false));
+    menuSaveBtn.addEventListener("click", () => publish(true));
 
     document.getElementById("copy-nfc-url-btn").addEventListener("click", function () {
         copyToClipboard(document.getElementById("generated-url-output").value, () => {
