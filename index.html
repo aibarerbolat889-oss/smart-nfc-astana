@@ -448,7 +448,10 @@
         <!-- MODAL 3: ҚҰПИЯСӨЗ -->
         <div id="pin-security-modal"
             class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-md flex items-center justify-center p-4">
-            <div id="pin-card-box" class="bento-card w-full max-w-xs rounded-3xl p-6 text-center shadow-2xl fade-in">
+            <div id="pin-card-box" class="bento-card relative w-full max-w-xs rounded-3xl p-6 text-center shadow-2xl fade-in">
+                <button type="button" id="close-owner-login" aria-label="Қонақ бетіне қайту"
+                    class="hidden absolute w-9 h-9 rounded-full bg-slate-500/15 text-base font-bold"
+                    style="top: .75rem; right: .75rem;">×</button>
                 <div id="pin-modal-lock-icon"
                     class="w-12 h-12 mx-auto mb-3 rounded-2xl accent-soft-bg border flex items-center justify-center accent-text cursor-pointer select-none active:scale-90 transition">
                     <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -465,13 +468,8 @@
                     <p id="pin-error-msg" role="alert" class="hidden text-xs font-semibold text-rose-500">
                         Email, құпиясөз және осы мекемеге кіру рұқсатын тексеріңіз.
                     </p>
-                    <div class="grid grid-cols-2 gap-2 pt-1">
-                        <button type="button" data-close="pin-security-modal"
-                            class="py-2.5 px-3 rounded-xl border text-xs font-semibold"
-                            style="border-color: var(--modal-border); color: var(--modal-sub);">Бас тарту</button>
-                        <button type="submit"
-                            class="py-2.5 px-3 rounded-xl accent-bg font-bold text-xs shadow-md">Ашу</button>
-                    </div>
+                    <button type="submit"
+                        class="w-full py-2.5 px-3 rounded-xl accent-bg font-bold text-xs shadow-md">Ашу</button>
                 </form>
             </div>
         </div>

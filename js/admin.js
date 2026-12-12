@@ -263,6 +263,14 @@ export function initAdminSystem() {
     const route = getCabinetRoute();
     if (!route) return;
     const loginModal = document.getElementById("pin-security-modal");
+    const ownerBusinessId = route === "owner" ? getCompanyId() : null;
+    const ownerLoginClose = document.getElementById("close-owner-login");
+    if (ownerBusinessId) {
+        ownerLoginClose.classList.remove("hidden");
+        ownerLoginClose.onclick = () => {
+            if (!busy) window.location.replace(buildShareableUrl(ownerBusinessId));
+        };
+    }
     const dashboard = initDashboard({
         edit: async (id, focusOwner) => {
             if (!(await selectBusiness(id, focusOwner))) showToast("Мекемені жүктеу мүмкін болмады.");
@@ -291,7 +299,6 @@ export function initAdminSystem() {
     };
     document.getElementById("login-title").textContent = route === "admin"
         ? "Бас әкімшіге кіру" : "Мекеме иесінің кабинетіне кіру";
-    document.querySelector('[data-close="pin-security-modal"]').classList.add("hidden");
     loginModal.classList.remove("hidden");
 
     document.getElementById("pin-verify-form").addEventListener("submit", async (event) => {
@@ -323,13 +330,17 @@ export function initAdminSystem() {
     document.getElementById("lock-admin-btn").addEventListener("click", async () => {
         if (busy) return;
         busy = true;
-        dashboard.hide();
-        ++editRevision;
-        state.editorRole = null;
-        document.getElementById("admin-email").value = "";
-        document.getElementById("generator-modal").classList.add("hidden");
         try {
             await signOutEditor();
+            dashboard.hide();
+            ++editRevision;
+            state.editorRole = null;
+            document.getElementById("admin-email").value = "";
+            document.getElementById("generator-modal").classList.add("hidden");
+            if (ownerBusinessId) {
+                window.location.replace(buildShareableUrl(ownerBusinessId));
+                return;
+            }
             loginModal.classList.remove("hidden");
         } catch {
             showToast("Аккаунттан шығу сәтсіз аяқталды.");
