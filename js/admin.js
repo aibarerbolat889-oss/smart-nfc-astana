@@ -1,7 +1,7 @@
 import { tiktokLink } from "./links.js";
 import { initMenuEditor, loadMenuEditor, readMenuEditor, collapseMenuCategories } from "./menu-editor.js";
 import { MENU_IMAGE_LIMIT, compressMenuImage, menuImages, menuCatalog } from "./menu.js";
-import { TEMPLATES } from './config.js';
+import { BUSINESS_TYPES, fillBusinessTypes } from "./business-types.js";
 import {
     state, DEFAULT_BLOCKS, saveActiveConfig, buildShareableUrl,
     getCompanyId, getCabinetRoute, signInEditor, signOutEditor,
@@ -86,7 +86,7 @@ function fillBlocksToForm(blocks) {
 function readFormToConfig() {
     const urlLogo = document.getElementById("inp-logo-url").value.trim();
     return {
-        type: draftDesign.type || "restaurant",
+        type: document.getElementById("inp-business-type").value || "universal",
         theme: draftDesign.theme || "dark",
         accent: document.getElementById("inp-accent-picker").value || "#D4AF37",
         logo: urlLogo || state.uploadedDataUrlLogo,
@@ -110,13 +110,7 @@ function readFormToConfig() {
 }
 
 function updateFormStyleControls(cfg) {
-    const isDet = cfg.type === "detailing";
-    document.getElementById("tpl-detailing-btn").className = isDet
-        ? "py-2.5 px-3 rounded-xl border accent-soft-bg accent-text text-xs font-bold transition flex items-center justify-center gap-1.5"
-        : "py-2.5 px-3 rounded-xl themed-input text-xs font-bold transition flex items-center justify-center gap-1.5 opacity-70";
-    document.getElementById("tpl-restaurant-btn").className = !isDet
-        ? "py-2.5 px-3 rounded-xl border accent-soft-bg accent-text text-xs font-bold transition flex items-center justify-center gap-1.5"
-        : "py-2.5 px-3 rounded-xl themed-input text-xs font-bold transition flex items-center justify-center gap-1.5 opacity-70";
+    document.getElementById("inp-business-type").value = Object.hasOwn(BUSINESS_TYPES, cfg.type) ? cfg.type : "universal";
 
     const isLight = cfg.theme === "light";
     document.getElementById("theme-light-btn").className = isLight
@@ -278,6 +272,8 @@ export function initAdminSystem() {
     });
     initOwnerPassword();
     initMenuEditor();
+    const industry = document.getElementById("inp-business-type");
+    fillBusinessTypes(industry);
     document.getElementById("previous-profile").onclick = async () => {
         if (busy || state.editorRole !== "admin" || !editingId || !confirm("Алдыңғы нұсқаны ашасыз ба? Сақталмаған өзгерістер ауыстырылады.")) return;
         busy = true;
@@ -361,12 +357,8 @@ export function initAdminSystem() {
         }
     });
 
-    document.getElementById("tpl-restaurant-btn").addEventListener("click", () => {
-        fillFormFromConfig({ ...readFormToConfig(), type: "restaurant", accent: TEMPLATES.restaurant.accent }, false);
-    });
-
-    document.getElementById("tpl-detailing-btn").addEventListener("click", () => {
-        fillFormFromConfig({ ...readFormToConfig(), type: "detailing", accent: TEMPLATES.detailing.accent }, false);
+    industry.addEventListener("change", () => {
+        draftDesign.type = industry.value;
     });
 
     ["dark", "light"].forEach(theme => {

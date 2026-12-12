@@ -160,8 +160,8 @@ export function initCustomerInteractions() {
 
         const dict = t();
         const russian = state.lang === "ru";
-        document.getElementById("sample-menu-title").textContent = state.config.type === "detailing"
-            ? dict.menuTitleDetailing : dict.menuTitleRestaurant;
+        document.getElementById("sample-menu-title").textContent = state.config.type === "restaurant"
+            ? dict.menuTitleRestaurant : dict.menuTitleDetailing;
         renderMenuCatalog(document.getElementById("menu-catalog"), catalog);
         const body = document.getElementById("menu-text");
         body.textContent = text;

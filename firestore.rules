@@ -41,7 +41,7 @@ service cloud.firestore {
         'whatsapp', 'bonusText', 'menuUrl', 'menuText', 'menuCatalog', 'menuImages', 'wifiName', 'wifiPass',
         'instagramUrl', 'tiktokUrl', 'address', 'businessHours', 'infoNote', 'blocks', 'updatedAt', 'version'
       ])
-      && data.type in ['restaurant', 'detailing']
+      && data.type in ['restaurant', 'detailing', 'hotel', 'beauty', 'retail', 'fitness', 'clinic', 'universal']
       && data.theme in ['light', 'dark']
       && data.accent is string && data.accent.matches('^#[0-9a-fA-F]{6}$')
       && data.logo is string && data.name is string && data.subtitle is string

@@ -29,7 +29,7 @@
     <link
         href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
         rel="stylesheet">
-    <link rel="stylesheet" href="css/styles.css?v=10">
+    <link rel="stylesheet" href="css/styles.css?v=11">
 </head>
 
 <body class="min-h-screen flex justify-center items-start sm:py-6 px-0 sm:px-4 font-sans antialiased">
@@ -325,10 +325,13 @@
                             <p id="ui-high-title" class="text-xs sm:text-sm font-bold accent-text">Жоғары бағаңызға
                                 рақмет! ⭐</p>
                             <p id="ui-high-sub" class="text-[11px] sm:text-xs mt-0.5" style="color: var(--modal-sub);">
-                                Дайын пікірді
-                                1 батырмамен көшіріп, 2GIS-ке қойыңыз:</p>
+                                Өз тәжірибеңіз туралы жазуға көмектесетін сұрақты таңдаңыз.</p>
                         </div>
                         <div id="templates-container" class="space-y-2 mb-4"></div>
+                        <label id="review-draft-label" for="review-draft" class="block text-sm font-bold mb-1">Сіздің пікіріңіз</label>
+                        <textarea id="review-draft" rows="3" maxlength="2000" class="themed-input w-full rounded-xl p-3 text-sm"></textarea>
+                        <button type="button" id="copy-review-draft" disabled
+                            class="menu-editor-button mb-3 disabled:opacity-40">Мәтінді көшіру</button>
                         <a id="ui-gis-btn"
                             class="w-full py-3.5 px-4 rounded-2xl bg-[#26B34B] hover:bg-[#209e41] active:scale-[0.99] transition text-white font-bold text-sm flex items-center justify-center gap-2 shadow-lg shadow-[#26B34B]/25">
                             <span id="ui-gis-btn-text">⭐ 2GIS-те пікір қалдыру</span>
@@ -422,7 +425,7 @@
                 <h2 id="client-dialog-title">Жаңа клиент қосу</h2>
                 <div id="client-profile-fields">
                     <label>Мекеме атауы <input name="name" maxlength="120" required></label>
-                    <label>Мекеме түрі <select name="type"><option value="restaurant">Мейрамхана / кафе</option><option value="detailing">Автомойка / детейлинг</option></select></label>
+                    <label>Мекеме түрі <select id="new-business-type" name="type"></select></label>
                     <label>Санаты / қаласы <input name="subtitle" maxlength="120"></label>
                     <label>WhatsApp <input name="whatsapp" type="tel" maxlength="30"></label>
                     <label>2GIS сілтемесі <input name="gisUrl" type="url" maxlength="1500"></label>
@@ -504,15 +507,8 @@
                 <div class="overflow-y-auto py-3.5 space-y-4 pr-1">
 
                     <div>
-                        <label class="block text-xs font-semibold mb-1.5">1. Дайын сала шаблоны:</label>
-                        <div class="grid grid-cols-2 gap-2">
-                            <button type="button" id="tpl-restaurant-btn"
-                                class="py-2.5 px-3 rounded-xl border text-xs font-bold transition flex items-center justify-center gap-1.5"><span>☕</span>
-                                Мейрамхана / Кафе</button>
-                            <button type="button" id="tpl-detailing-btn"
-                                class="py-2.5 px-3 rounded-xl border text-xs font-bold transition flex items-center justify-center gap-1.5"><span>🚗</span>
-                                Автомойка / Детейлинг</button>
-                        </div>
+                        <label for="inp-business-type" class="block text-xs font-semibold mb-1.5">Мекеме түрі</label>
+                        <select id="inp-business-type" class="themed-input w-full rounded-xl px-3 py-2.5 text-sm"></select>
                     </div>
 
                     <div class="p-3.5 rounded-2xl themed-input space-y-3">

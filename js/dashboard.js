@@ -1,3 +1,4 @@
+import { BUSINESS_TYPES, fillBusinessTypes } from "./business-types.js";
 import { DEFAULT_BLOCKS, buildShareableUrl, saveActiveConfig, subscribeToBusinesses, setSitePaused } from './state.js';
 import { copyToClipboard, showToast } from './ui.js';
 
@@ -9,6 +10,7 @@ export function initDashboard({ edit, remove, logout }) {
     const status = element("dashboard-status");
     const dialog = element("client-dialog");
     const form = element("client-form");
+    fillBusinessTypes(element("new-business-type"));
     const formStatus = element("client-form-status");
     const submit = form.querySelector('button[type="submit"]');
     const cancel = element("client-cancel");
@@ -92,7 +94,7 @@ export function initDashboard({ edit, remove, logout }) {
             await saveActiveConfig({
                 name, gisUrl, whatsapp,
                 subtitle: fields.subtitle.trim(),
-                type: fields.type, theme: "dark", accent: "#D4AF37", logo: "",
+                type: fields.type, theme: "dark", accent: BUSINESS_TYPES[fields.type].accent, logo: "",
                 bonusText: "", menuUrl: "", wifiName: "", wifiPass: "", instagramUrl: "",
                 blocks: {
                     ...DEFAULT_BLOCKS,

@@ -1,3 +1,4 @@
+import { chooseReviewPromptIndices, reviewPrompts } from "./review-prompts.js";
 import { webUrl, tiktokLink, whatsappNumber, get2GisReviewLinks } from "./links.js";
 import { menuImages, menuCatalog } from "./menu.js";
 import { state } from './state.js';
@@ -25,13 +26,13 @@ export const UI_TEXT = {
         waCategory: "Санаты",
         waDefaultMsg: "Қызмет көрсету бойынша ескертуім бар.",
         highTitle: "Жоғары бағаңызға рақмет! ⭐",
-        highSub: "Дайын пікірді 1 батырмамен көшіріп, 2GIS-ке қойыңыз:",
+        highSub: "Өз тәжірибеңіз туралы жазуға көмектесетін сұрақты таңдаңыз.",
+        reviewDraftLabel: "Сіздің пікіріңіз",
+        copyDraft: "Мәтінді көшіру",
         gisBtn: "⭐ 2GIS-те пікір қалдыру",
         gisWebBtn: "Браузерде ашу",
-        copyBtn: "Көшіру",
         copiedBtn: "Көшірілді! ✓",
         copiedToast: "Көшірілді! ✓",
-        copiedGisToast: "Мәтін көшірілді. Пікір өрісіне қойыңыз.",
         menuTitleDetailing: "Қызметтер прайс-парағы",
         menuTitleRestaurant: "Онлайн-мәзір / Прайс",
         menuDescExt: "Электронды мәзірді ашу ↗",
@@ -45,18 +46,6 @@ export const UI_TEXT = {
         wifiCopyBtn: "Құпиясөзді көшіру",
         igTitle: "Instagram парақшамыз",
         igDesc: "Жаңалықтар, акциялар және фотолар",
-        reviews: {
-            restaurant: [
-                "Тағамдары өте дәмді, қызмет көрсету деңгейі жоғары! Міндетті түрде тағы келеміз ⭐",
-                "Өте жайлы атмосфера, кофесі мен десерттері керемет. Барлығына ұсынамын!",
-                "Қызмет көрсету өте жылдам, даяшылар сыпайы әрі ұқыпты. Барлығы көңілден шықты 👍"
-            ],
-            detailing: [
-                "Көлікті өте мұқият әрі таза жуып берді! Күту залы жайлы, қызметкерлері сыпайы ⭐",
-                "Химчистка мен полировка сапасы жоғары деңгейде, көлік жаңа күйіне келді. Рақмет!",
-                "Жұмыстары өте сапалы, ешқандай із қалдырмай тазалайды. Барлығына ұсынамын 👍"
-            ]
-        }
     },
     ru: {
         bonusBadge: "Специальный бонус / Подарок",
@@ -80,13 +69,13 @@ export const UI_TEXT = {
         waCategory: "Категория",
         waDefaultMsg: "Есть замечание по качеству обслуживания.",
         highTitle: "Спасибо за высокую оценку! ⭐",
-        highSub: "Скопируйте готовый отзыв в 1 клик и вставьте в 2GIS:",
+        highSub: "Выберите вопрос, который поможет описать ваш опыт.",
+        reviewDraftLabel: "Ваш отзыв",
+        copyDraft: "Копировать текст",
         gisBtn: "⭐ Оставить отзыв в 2GIS",
         gisWebBtn: "Открыть в браузере",
-        copyBtn: "Копировать",
         copiedBtn: "Скопировано! ✓",
         copiedToast: "Көшірілді! ✓",
-        copiedGisToast: "Текст скопирован. Вставьте его в поле отзыва.",
         menuTitleDetailing: "Прайс-лист услуг",
         menuTitleRestaurant: "Онлайн-меню / Прайс",
         menuDescExt: "Открыть электронное меню ↗",
@@ -100,18 +89,6 @@ export const UI_TEXT = {
         wifiCopyBtn: "Скопировать пароль",
         igTitle: "Наш Instagram",
         igDesc: "Новости, акции и фотографии",
-        reviews: {
-            restaurant: [
-                "Очень вкусная кухня и вежливый персонал! Быстрая подача, обязательно вернемся ⭐",
-                "Уютная атмосфера, отличный кофе и десерты. Всем рекомендую!",
-                "Прекрасное обслуживание и приятные цены. Всё очень понравилось 👍"
-            ],
-            detailing: [
-                "Отличная автомойка и детейлинг! Моют очень аккуратно, без разводов, рекомендую ⭐",
-                "Химчистка и полировка на высшем уровне, машина как новая. Спасибо!",
-                "Вежливый персонал, комфортная зона ожидания и быстрая работа. Вернусь снова 👍"
-            ]
-        }
     }
 };
 
@@ -250,7 +227,7 @@ export function renderPage() {
     applyDesignTokens(activeTheme, cfg.accent);
     renderLangControls();
 
-    const isDetailing = cfg.type === "detailing";
+    const isRestaurant = cfg.type === "restaurant";
     document.title = `${cfg.name} — Smart NFC`;
 
     const logoImg = document.getElementById("ui-logo-img");
@@ -344,7 +321,7 @@ export function renderPage() {
     webReviewBtn.classList.toggle("hidden", !webReviewUrl || !/Android|iPhone|iPad|iPod/i.test(navigator.userAgent));
     webReviewBtn.textContent = dict.gisWebBtn;
     document.getElementById("send-wa-feedback-btn").disabled = !whatsappNumber(cfg.whatsapp);
-    document.getElementById("ui-menu-title").textContent = isDetailing ? dict.menuTitleDetailing : dict.menuTitleRestaurant;
+    document.getElementById("ui-menu-title").textContent = isRestaurant ? dict.menuTitleRestaurant : dict.menuTitleDetailing;
     document.getElementById("ui-menu-desc").textContent = localMenu ? dict.menuDescLocal : dict.menuDescExt;
 
     // 4. Wi-Fi
@@ -412,39 +389,40 @@ export function renderPage() {
     businessInfo.classList.toggle("hidden", !hasDetails);
 
     renderQuickTags();
-    renderReviewTemplates(gisBtn);
+    renderReviewPrompts();
 }
 
-function renderReviewTemplates(gisBtn) {
+const selectedReviewPrompts = chooseReviewPromptIndices();
+
+function renderReviewPrompts() {
     const container = document.getElementById("templates-container");
-    container.innerHTML = "";
+    const draft = document.getElementById("review-draft");
+    const copy = document.getElementById("copy-review-draft");
     const dict = t();
-    const list = dict.reviews[state.config.type] || dict.reviews.restaurant;
 
-    list.forEach((txt) => {
-        const row = document.createElement("div");
-        row.className = "themed-input p-3 rounded-2xl flex items-center justify-between gap-2.5";
-
-        const p = document.createElement("p");
-        p.className = "text-xs leading-relaxed";
-        p.textContent = txt;
-
-        const copyBtn = document.createElement("button");
-        copyBtn.type = "button";
-        copyBtn.className = "shrink-0 py-2 px-3 rounded-xl accent-soft-bg border accent-text text-[11px] font-bold transition whitespace-nowrap";
-        copyBtn.textContent = dict.copyBtn;
-        copyBtn.addEventListener("click", () => {
-            copyToClipboard(txt, () => {
-                copyBtn.textContent = dict.copiedBtn;
-                if (gisBtn.hasAttribute("href")) {
-                    showToast(dict.copiedGisToast);
-                    gisBtn.click();
-                }
-                setTimeout(() => { copyBtn.textContent = t().copyBtn; }, 2500);
-            });
-        });
-
-        row.append(p, copyBtn);
-        container.appendChild(row);
-    });
+    document.getElementById("review-draft-label").textContent = dict.reviewDraftLabel;
+    draft.removeAttribute("placeholder");
+    copy.textContent = dict.copyDraft;
+    copy.disabled = !draft.value.trim();
+    draft.oninput = () => { copy.disabled = !draft.value.trim(); };
+    copy.onclick = () => {
+        const text = draft.value.trim();
+        if (text) copyToClipboard(text);
+    };
+    container.replaceChildren();
+    for (const text of reviewPrompts(state.config.type, state.lang, selectedReviewPrompts)) {
+        const choice = document.createElement("button");
+        choice.type = "button";
+        choice.className = "review-prompt themed-input";
+        choice.textContent = text;
+        choice.setAttribute("aria-pressed", "false");
+        choice.onclick = () => {
+            for (const button of container.children) {
+                button.setAttribute("aria-pressed", String(button === choice));
+            }
+            draft.placeholder = text;
+            draft.focus();
+        };
+        container.append(choice);
+    }
 }
