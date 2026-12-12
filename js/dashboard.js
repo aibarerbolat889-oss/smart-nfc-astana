@@ -46,16 +46,26 @@ export function initDashboard({ edit, remove, logout }) {
     function render() {
         status.textContent = clients.length ? "" : "Клиенттер әлі қосылмаған.";
         list.replaceChildren();
-        for (const { companyId, name, address, subtitle, sitePaused } of clients) {
+        for (const [index, { companyId, name, address, subtitle, sitePaused }] of clients.entries()) {
             const plan = plans.get(companyId);
+            const number = String(index + 1).padStart(3, "0");
             if (due.checked && !(plan?.expiresAt?.toMillis() <= Date.now() + 7 * 86400000)) continue;
-            if (![name, address, subtitle, companyId].join(" ").toLocaleLowerCase().includes(search.value.trim().toLocaleLowerCase())) continue;
+            if (![number, name, address, subtitle, companyId].join(" ").toLocaleLowerCase().includes(search.value.trim().toLocaleLowerCase())) continue;
             const card = document.createElement("article");
             card.className = "client-card";
             const title = document.createElement("h2");
-            title.textContent = name;
-            const id = document.createElement("p");
-            id.textContent = [address || subtitle, `ID: ${companyId}`, sitePaused && "Сайт тоқтатылған", plansReady && planLabel(plan)].filter(Boolean).join(" · ");
+            title.textContent = `${number} · ${name}`;
+            const metadata = document.createElement("p");
+            metadata.textContent = [address || subtitle, sitePaused && "Сайт тоқтатылған",
+                plansReady && planLabel(plan)].filter(Boolean).join(" · ");
+            card.append(title, metadata);
+            const details = document.createElement("details");
+            const summary = document.createElement("summary");
+            summary.textContent = "Толық ID";
+            const fullId = document.createElement("p");
+            fullId.textContent = companyId;
+            details.append(summary, fullId, button("ID көшіру", () => copyToClipboard(companyId)));
+            card.append(details);
             const actions = document.createElement("div");
             actions.className = "cabinet-actions";
             actions.append(
@@ -82,7 +92,7 @@ export function initDashboard({ edit, remove, logout }) {
                 actions.append(button("1 айға ұзарту", () => manage(companyId, name, plan, true)),
                     button(plan?.paused ? "Өңдеуді қосу" : "Өңдеуді тоқтату", () => manage(companyId, name, plan, false)));
             }
-            card.append(title, id, actions);
+            card.append(actions);
             list.append(card);
         }
     }
