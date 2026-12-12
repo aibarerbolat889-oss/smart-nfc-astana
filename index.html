@@ -191,7 +191,10 @@
                 <a id="action-tiktok-btn" target="_blank" rel="noopener noreferrer"
                     class="hidden bento-card bento-card-interactive w-full p-3.5 rounded-2xl flex items-center justify-between">
                     <div class="flex items-center gap-3 min-w-0">
-                        <span class="w-10 h-10 rounded-xl flex items-center justify-center text-xl shrink-0 bg-black text-white" aria-hidden="true">♪</span>
+                        <span class="w-10 h-10 rounded-xl flex items-center justify-center shrink-0">
+                            <img class="service-icon service-icon-local" src="assets/icons/tiktok.png"
+                                width="32" height="32" alt="" decoding="async">
+                        </span>
                         <div id="ui-tiktok-title" class="text-sm font-bold">TikTok парақшамыз</div>
                     </div>
                     <span aria-hidden="true">›</span>
@@ -657,10 +660,6 @@
                         <label for="inp-tiktok" class="block text-xs">TikTok сілтемесі</label>
                         <input type="url" id="inp-tiktok" maxlength="512" placeholder="https://www.tiktok.com/@..."
                             class="themed-input w-full rounded-xl px-3 py-2.5 text-xs">
-                        <label class="flex items-center gap-2 text-xs">
-                            <input type="checkbox" id="blk-tiktok">
-                            <span>Қонақ бетінде TikTok-ты көрсету</span>
-                        </label>
                     </div>
 
                     <fieldset class="p-3.5 rounded-2xl themed-input space-y-2.5">
@@ -702,6 +701,11 @@
                                 style="border-color: var(--modal-border);">
                                 <input type="checkbox" id="blk-instagram" class="accent-amber-500 rounded" checked>
                                 <span>📸 Instagram</span>
+                            </label>
+                            <label class="flex items-center gap-2 p-2 rounded-xl border cursor-pointer"
+                                style="border-color: var(--modal-border);">
+                                <input type="checkbox" id="blk-tiktok" class="accent-amber-500 rounded">
+                                <span>♪ TikTok</span>
                             </label>
                             <label class="flex items-center gap-2 p-2 rounded-xl border cursor-pointer"
                                 style="border-color: var(--modal-border);">
