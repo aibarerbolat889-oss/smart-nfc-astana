@@ -281,26 +281,6 @@ export function previousProfile(id) {
     return db.collection("previousProfiles").doc(id).get({ source: "server" });
 }
 
-export function watchPlans(render, onError) {
-    return db.collection("subscriptions").onSnapshot(snap => {
-        render(new Map(snap.docs.map(doc => [doc.id, doc.data()])));
-    }, onError);
-}
-
-export async function changePlan(id, expectedVersion, changes, receiptId) {
-    const ref = db.collection("subscriptions").doc(id);
-    await db.runTransaction(async tx => {
-        const business = await tx.get(db.collection("businesses").doc(id));
-        const plan = await tx.get(ref);
-        if (!business.exists || (plan.data()?.version || 0) !== expectedVersion) throw new Error("stale");
-        tx.set(ref, { paused: false, ...plan.data(), ...changes, version: expectedVersion + 1 });
-        if (receiptId) tx.set(db.collection("renewals").doc(receiptId), {
-            businessId: id, previous: plan.data()?.expiresAt || null, expiresAt: changes.expiresAt,
-            at: firebase.firestore.FieldValue.serverTimestamp(), admin: firebase.auth().currentUser.uid
-        });
-    });
-}
-
 export async function saveActiveConfig(cfg, companyId, create = false, version = 0) {
     const canEdit = state.editorRole === "admin"
         || (state.editorRole === "owner" && !create && companyId === getCompanyId());
@@ -332,7 +312,7 @@ export async function deleteBusiness(companyId) {
     const batch = db.batch();
     batch.delete(db.collection("businesses").doc(companyId));
     batch.delete(db.collection("businessOwners").doc(companyId));
-    for (const group of ["previousProfiles", "subscriptions"]) batch.delete(db.collection(group).doc(companyId));
+    batch.delete(db.collection("previousProfiles").doc(companyId));
     await batch.commit();
     try {
         localStorage.removeItem(`${STORAGE_KEYS.ACTIVE}_${companyId}`);

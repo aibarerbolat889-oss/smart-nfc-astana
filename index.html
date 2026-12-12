@@ -29,7 +29,7 @@
     <link
         href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
         rel="stylesheet">
-    <link rel="stylesheet" href="css/styles.css?v=6">
+    <link rel="stylesheet" href="css/styles.css?v=8">
 </head>
 
 <body class="min-h-screen flex justify-center items-start sm:py-6 px-0 sm:px-4 font-sans antialiased">
@@ -72,6 +72,65 @@
         <!-- 2. ШЕТІ ИІЛГЕН БӨЛЕК НЕГІЗГІ БЛОК -->
         <p id="cloud-status" role="status" class="hidden px-4 pt-4 text-center text-xs">Мекеме деректері жүктеліп жатыр…</p>
         <div class="curved-sheet px-4 pt-4 pb-6 space-y-3">
+
+            <section id="ui-feedback-card" class="bento-card rounded-2xl p-4">
+                <div id="ui-rating-card">
+                    <h2 id="ui-rate-title" class="font-display text-sm sm:text-base font-bold leading-snug">Қызмет көрсетуді
+                        бағалаңыз:</h2>
+                    <p id="ui-rate-sub" class="text-[11px] sm:text-xs mt-0.5" style="color: var(--text-secondary);">Сіздің
+                        пікіріңіз бізге күн сайын
+                        жақсаруға көмектеседі</p>
+
+                    <div class="rating-controls mt-3">
+                        <img class="gis-mark" src="assets/icons/2gis.webp" width="48" height="48" alt="2GIS" decoding="async">
+                        <div class="min-w-0 flex-1">
+                            <div id="star-group" class="rating-stars" role="group" aria-label="Бағалау">
+                                <button type="button" data-star="1" aria-label="1" aria-pressed="false" class="star-btn text-slate-400/50">
+                                    <svg class="w-7 h-7 fill-current" viewBox="0 0 24 24">
+                                        <path
+                                            d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" />
+                                    </svg>
+                                </button>
+                                <button type="button" data-star="2" aria-label="2" aria-pressed="false" class="star-btn text-slate-400/50">
+                                    <svg class="w-7 h-7 fill-current" viewBox="0 0 24 24">
+                                        <path
+                                            d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" />
+                                    </svg>
+                                </button>
+                                <button type="button" data-star="3" aria-label="3" aria-pressed="false" class="star-btn text-slate-400/50">
+                                    <svg class="w-7 h-7 fill-current" viewBox="0 0 24 24">
+                                        <path
+                                            d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" />
+                                    </svg>
+                                </button>
+                                <button type="button" data-star="4" aria-label="4" aria-pressed="false" class="star-btn text-slate-400/50">
+                                    <svg class="w-7 h-7 fill-current" viewBox="0 0 24 24">
+                                        <path
+                                            d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" />
+                                    </svg>
+                                </button>
+                                <button type="button" data-star="5" aria-label="5" aria-pressed="false" class="star-btn text-slate-400/50">
+                                    <svg class="w-7 h-7 fill-current" viewBox="0 0 24 24">
+                                        <path
+                                            d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" />
+                                    </svg>
+                                </button>
+                            </div>
+                            <p id="rating-status" class="text-[11px] font-semibold mt-0.5"
+                                style="color: var(--text-secondary);">
+                                Жұлдызшаны таңдаңыз ↑</p>
+                        </div>
+                    </div>
+                    <a id="gis-direct-link" class="gis-direct-link hidden" target="_blank" rel="noopener noreferrer"></a>
+                </div>
+                <div id="ui-bonus-card" class="bonus-panel hidden">
+                    <span aria-hidden="true">🎁</span>
+                    <div>
+                        <p id="ui-bonus-badge" class="font-bold text-xs">Арнайы бонус / Сыйлық</p>
+                        <p id="ui-bonus-text" class="text-xs leading-relaxed mt-1"></p>
+                    </div>
+                </div>
+            </section>
 
             <!-- Негізгі әрекет батырмалары -->
             <section class="space-y-2.5">
@@ -146,64 +205,6 @@
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
                     </svg>
                 </button>
-            </section>
-
-            <section id="ui-feedback-card" class="bento-card rounded-2xl p-4">
-                <div id="ui-rating-card">
-                    <h2 id="ui-rate-title" class="font-display text-sm sm:text-base font-bold leading-snug">Қызмет көрсетуді
-                        бағалаңыз:</h2>
-                    <p id="ui-rate-sub" class="text-[11px] sm:text-xs mt-0.5" style="color: var(--text-secondary);">Сіздің
-                        пікіріңіз бізге күн сайын
-                        жақсаруға көмектеседі</p>
-
-                    <div class="rating-controls mt-3">
-                        <img class="gis-mark" src="assets/icons/2gis.webp" width="48" height="48" alt="2GIS" decoding="async">
-                        <div class="min-w-0 flex-1">
-                            <div id="star-group" class="rating-stars" role="group" aria-label="Бағалау">
-                                <button type="button" data-star="1" aria-label="1" aria-pressed="false" class="star-btn text-slate-400/50">
-                                    <svg class="w-7 h-7 fill-current" viewBox="0 0 24 24">
-                                        <path
-                                            d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" />
-                                    </svg>
-                                </button>
-                                <button type="button" data-star="2" aria-label="2" aria-pressed="false" class="star-btn text-slate-400/50">
-                                    <svg class="w-7 h-7 fill-current" viewBox="0 0 24 24">
-                                        <path
-                                            d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" />
-                                    </svg>
-                                </button>
-                                <button type="button" data-star="3" aria-label="3" aria-pressed="false" class="star-btn text-slate-400/50">
-                                    <svg class="w-7 h-7 fill-current" viewBox="0 0 24 24">
-                                        <path
-                                            d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" />
-                                    </svg>
-                                </button>
-                                <button type="button" data-star="4" aria-label="4" aria-pressed="false" class="star-btn text-slate-400/50">
-                                    <svg class="w-7 h-7 fill-current" viewBox="0 0 24 24">
-                                        <path
-                                            d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" />
-                                    </svg>
-                                </button>
-                                <button type="button" data-star="5" aria-label="5" aria-pressed="false" class="star-btn text-slate-400/50">
-                                    <svg class="w-7 h-7 fill-current" viewBox="0 0 24 24">
-                                        <path
-                                            d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" />
-                                    </svg>
-                                </button>
-                            </div>
-                            <p id="rating-status" class="text-[11px] font-semibold mt-0.5"
-                                style="color: var(--text-secondary);">
-                                Жұлдызшаны таңдаңыз ↑</p>
-                        </div>
-                    </div>
-                </div>
-                <div id="ui-bonus-card" class="bonus-panel hidden">
-                    <span aria-hidden="true">🎁</span>
-                    <div>
-                        <p id="ui-bonus-badge" class="font-bold text-xs">Арнайы бонус / Сыйлық</p>
-                        <p id="ui-bonus-text" class="text-xs leading-relaxed mt-1"></p>
-                    </div>
-                </div>
             </section>
 
             <section id="business-info" aria-label="Мекеме туралы" class="hidden bento-card rounded-2xl p-4 space-y-2 text-sm break-words">
@@ -397,7 +398,6 @@
             </header>
             <button type="button" id="create-client" class="dashboard-primary">Жаңа клиент қосу</button>
             <label class="pilot-control">Мекемені іздеу<input id="client-search" type="search" placeholder="Атауы, мекенжайы немесе ID"></label>
-            <label><input id="due-only" type="checkbox"> Мерзімі жақындаған немесе аяқталған</label>
             <p id="dashboard-status" role="status"></p>
             <div id="dashboard-clients"></div>
         </section>
@@ -487,14 +487,8 @@
                 </div>
 
                 <div class="overflow-y-auto py-3.5 space-y-4 pr-1">
-                    <nav id="owner-shortcuts" hidden aria-label="Кабинет">
-                        <button type="button" data-section="menu">Мәзір мен бағаны өзгерту</button>
-                        <button type="button" data-section="profile">Мекеме деректерін өзгерту</button>
-                        <a id="view-public" target="_blank" rel="noopener">Қонақ бетін ашу ↗</a>
-                    </nav>
-                    <p id="owner-plan" hidden role="status"></p>
 
-                    <div data-editor-group="design">
+                    <div>
                         <label class="block text-xs font-semibold mb-1.5">1. Дайын сала шаблоны:</label>
                         <div class="grid grid-cols-2 gap-2">
                             <button type="button" id="tpl-restaurant-btn"
@@ -506,7 +500,7 @@
                         </div>
                     </div>
 
-                    <div data-editor-group="design" class="p-3.5 rounded-2xl themed-input space-y-3">
+                    <div class="p-3.5 rounded-2xl themed-input space-y-3">
                         <div class="flex items-center justify-between">
                             <span class="text-xs font-bold">🎨 Дизайн және бренд түсі</span>
                             <div class="inline-flex rounded-xl p-0.5 border" style="border-color: var(--modal-border);">
@@ -542,7 +536,7 @@
                         </div>
                     </div>
 
-                    <div data-editor-group="design" class="p-3.5 rounded-2xl themed-input space-y-2.5">
+                    <div class="p-3.5 rounded-2xl themed-input space-y-2.5">
                         <div class="flex items-center justify-between">
                             <span class="text-xs font-bold">🖼️ Компания логотипі</span>
                             <button type="button" id="clear-logo-btn"
@@ -558,7 +552,7 @@
                         </label>
                     </div>
 
-                    <div data-editor-group="profile" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                         <div>
                             <label class="block text-[11px] mb-1" style="color: var(--modal-sub);">Мекеме атауы
                                 *</label>
@@ -572,7 +566,7 @@
                         </div>
                     </div>
 
-                    <div data-editor-group="profile" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                         <div>
                             <label class="block text-[11px] mb-1" style="color: var(--modal-sub);">2GIS сілтемесі
                                 *</label>
@@ -585,14 +579,14 @@
                         </div>
                     </div>
 
-                    <div data-editor-group="profile">
+                    <div>
                         <label class="block text-[11px] mb-1" style="color: var(--modal-sub);">Сыйлық / Бонус
                             баннері</label>
                         <textarea id="inp-bonus" rows="2"
                             class="themed-input w-full rounded-xl px-3 py-2 text-xs"></textarea>
                     </div>
 
-                    <fieldset data-editor-group="menu" class="p-3.5 rounded-2xl themed-input space-y-2">
+                    <fieldset class="p-3.5 rounded-2xl themed-input space-y-2">
                         <legend class="text-xs font-bold px-1">Мәзір / Прайс</legend>
                         <label for="inp-menu-text" class="block text-xs">Мәзір мәтіні</label>
                         <textarea id="inp-menu-text" rows="5" maxlength="10000" placeholder="Мысалы: Латте — 1 500 ₸"
@@ -606,7 +600,7 @@
                         <ul id="menu-upload-list" class="space-y-2"></ul>
                     </fieldset>
 
-                    <div data-editor-group="profile" class="grid grid-cols-2 gap-2.5">
+                    <div class="grid grid-cols-2 gap-2.5">
                         <div>
                             <label class="block text-[11px] mb-1" style="color: var(--modal-sub);">Wi-Fi атауы</label>
                             <input type="text" id="inp-wifi-name"
@@ -620,13 +614,13 @@
                         </div>
                     </div>
 
-                    <div data-editor-group="profile">
+                    <div>
                         <label class="block text-[11px] mb-1" style="color: var(--modal-sub);">Instagram
                             сілтемесі</label>
                         <input type="url" id="inp-ig" class="themed-input w-full rounded-xl px-3 py-2.5 text-xs">
                     </div>
 
-                    <fieldset data-editor-group="profile" class="p-3.5 rounded-2xl themed-input space-y-2.5">
+                    <fieldset class="p-3.5 rounded-2xl themed-input space-y-2.5">
                         <legend class="text-xs font-bold px-1">Мекеме туралы қосымша ақпарат</legend>
                         <p class="text-xs">Тек толтырылған жолдар қонақ бетінде көрінеді.</p>
                         <label for="inp-address" class="block text-xs">Мекенжай</label>
@@ -638,7 +632,7 @@
                     </fieldset>
 
                     <!-- БАСТЫ БЕТТЕГІ БЛОКТАРДЫ ҚОСУ / АЛЫП ТАСТАУ -->
-                    <div data-editor-group="design" class="p-3.5 rounded-2xl themed-input space-y-2.5">
+                    <div class="p-3.5 rounded-2xl themed-input space-y-2.5">
                         <div class="text-xs font-bold">🧩 Басты беттегі блоктар (қосу / алып тастау)</div>
                         <div class="grid grid-cols-2 gap-2 text-xs">
                             <label class="flex items-center gap-2 p-2 rounded-xl border cursor-pointer"
@@ -674,7 +668,6 @@
                         </div>
                     </div>
 
-                    <details id="owner-options" hidden><summary>Аккаунт және бұрынғы нұсқа</summary></details>
                     <button type="button" id="owner-password-open" class="hidden themed-input w-full py-2 rounded-xl text-xs font-bold">Құпиясөзді өзгерту</button>
                     <p id="editing-business-id" class="text-xs"></p>
                     <fieldset id="owner-binding" class="hidden space-y-2">
@@ -685,7 +678,7 @@
                         <button type="button" id="save-owner-btn" class="themed-input w-full py-2 rounded-xl text-xs font-bold">Иесінің рұқсатын сақтау</button>
                         <p id="owner-status" role="status" class="text-xs"></p>
                     </fieldset>
-                    <button type="button" id="previous-profile" class="themed-input w-full rounded-xl py-2">Алдыңғы нұсқаны жүктеу</button>
+                    <button type="button" id="previous-profile" class="hidden themed-input w-full rounded-xl py-2">Алдыңғы нұсқаны жүктеу</button>
                     <p id="publish-status" role="status" class="text-xs"></p>
 
                     <button type="button" id="apply-and-generate-btn"

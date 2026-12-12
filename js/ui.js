@@ -332,6 +332,12 @@ export function renderPage() {
     if (preferredUrl) gisBtn.href = preferredUrl;
     else gisBtn.removeAttribute("href");
     gisBtn.classList.toggle("hidden", !preferredUrl);
+    const directGisLink = document.getElementById("gis-direct-link");
+    const directUrl = webReviewUrl || preferredUrl;
+    directGisLink.textContent = state.lang === "ru" ? "Оставить отзыв в 2GIS" : "2GIS-те пікір қалдыру";
+    if (directUrl) directGisLink.href = directUrl;
+    else directGisLink.removeAttribute("href");
+    directGisLink.classList.toggle("hidden", !directUrl);
     const webReviewBtn = document.getElementById("ui-gis-web-btn");
     if (webReviewUrl) webReviewBtn.href = webReviewUrl;
     else webReviewBtn.removeAttribute("href");
@@ -374,8 +380,6 @@ export function renderPage() {
 
     // 6. Кері байланыс / WhatsApp
     const waBtn = document.getElementById("action-wa-btn");
-    const primary = cfg.type === "detailing" && blocks.showWhatsapp && whatsappNumber(cfg.whatsapp) ? waBtn : menuBtn;
-    primary.parentElement.prepend(primary);
     if (blocks.showWhatsapp !== false && whatsappNumber(cfg.whatsapp)) {
         waBtn.classList.remove("hidden");
     } else {

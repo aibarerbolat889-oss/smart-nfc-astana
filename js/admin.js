@@ -1,4 +1,3 @@
-import { planLabel } from "./subscription.js";
 import { MENU_IMAGE_LIMIT, compressMenuImage, menuImages } from "./menu.js";
 import { TEMPLATES } from './config.js';
 import {
@@ -12,14 +11,6 @@ import { initDashboard, initOwnerPassword } from './dashboard.js';
 
 let editingId;
 let editVersion = 0;
-function ownerSection(section) {
-    document.getElementById("apply-and-generate-btn").hidden = state.editorRole === "owner" && !section;
-    document.querySelectorAll("[data-editor-group]").forEach(group => {
-        group.hidden = state.editorRole === "owner" && group.dataset.editorGroup !== section;
-    });
-    document.querySelectorAll("[data-section]").forEach(button =>
-        button.setAttribute("aria-pressed", String(button.dataset.section === section)));
-}
 let draftDesign;
 let editRevision = 0;
 let busy = false;
@@ -193,18 +184,7 @@ function startEditing(companyId, config) {
     const revision = ++editRevision;
     editingId = companyId;
     editVersion = config.version || 0;
-    const owner = state.editorRole === "owner";
-    document.getElementById("generator-modal").classList.toggle("owner-workspace", owner);
     document.getElementById("editor-subtitle").textContent = config.name || companyId;
-    document.getElementById("owner-options").hidden = !owner;
-    if (owner) {
-        document.getElementById("owner-options").append(document.getElementById("owner-password-open"), document.getElementById("previous-profile"));
-        document.getElementById("owner-options").open = false;
-    }
-    document.getElementById("editing-business-id").hidden = owner;
-    ownerSection(null);
-    document.getElementById("owner-shortcuts").hidden = state.editorRole !== "owner";
-    document.getElementById("view-public").href = buildShareableUrl(companyId);
     draftMenuImages = menuImages(config.menuImages);
     document.getElementById("inp-menu-images").value = "";
     document.getElementById("menu-upload-status").textContent = "";
@@ -261,6 +241,7 @@ function showEditor() {
     document.getElementById("editor-title").textContent = admin ? "Мекеме баптаулары" : "Мекеме иесінің кабинеті";
     document.getElementById("apply-and-generate-btn").textContent = admin ? "Сақтау және NFC сілтемесін көрсету" : "Өзгерістерді сақтау";
     document.getElementById("owner-password-open").classList.toggle("hidden", admin);
+    document.getElementById("previous-profile").classList.toggle("hidden", !admin);
     document.querySelector('[data-close="generator-modal"]').classList.toggle("hidden", !admin);
     document.getElementById("generator-modal").classList.remove("hidden");
 }
@@ -269,18 +250,8 @@ async function openOwnerEditor() {
     const id = getCompanyId();
     const config = id ? await loadBusinessForEditing(id) : null;
     if (!config) throw new Error("missing-business");
-    const plan = await firebase.firestore().collection("subscriptions").doc(id).get({ source: "server" });
-    const note = document.getElementById("owner-plan");
-    note.textContent = planLabel(plan.data());
-    note.hidden = false;
     startEditing(id, config);
     showEditor();
-    const access = plan.data();
-    const end = access?.expiresAt?.toMillis();
-    const restricted = access?.paused || (end && Date.now() >= end + 7 * 86400000);
-    for (const control of document.querySelectorAll("[data-section], #previous-profile, #apply-and-generate-btn")) {
-        control.disabled = Boolean(restricted);
-    }
 }
 
 export function initAdminSystem() {
@@ -295,10 +266,8 @@ export function initAdminSystem() {
         logout: () => document.getElementById("lock-admin-btn").click()
     });
     initOwnerPassword();
-    document.querySelectorAll("[data-section]").forEach(button =>
-        button.onclick = () => ownerSection(button.dataset.section));
     document.getElementById("previous-profile").onclick = async () => {
-        if (busy || !editingId || !confirm("Алдыңғы нұсқаны ашасыз ба? Сақталмаған өзгерістер ауыстырылады.")) return;
+        if (busy || state.editorRole !== "admin" || !editingId || !confirm("Алдыңғы нұсқаны ашасыз ба? Сақталмаған өзгерістер ауыстырылады.")) return;
         busy = true;
         const status = document.getElementById("publish-status");
         try {
@@ -308,7 +277,6 @@ export function initAdminSystem() {
             fillFormFromConfig(data);
             draftMenuImages = menuImages(data.menuImages);
             renderMenuDraft();
-            ownerSection("profile");
             status.textContent = "Алдыңғы нұсқа ашылды. Тексеріп, сақтаңыз.";
         } catch { status.textContent = "Нұсқа жүктелмеді. Қайталап көріңіз."; }
         finally { busy = false; }
