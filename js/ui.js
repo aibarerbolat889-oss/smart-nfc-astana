@@ -12,7 +12,7 @@ export const UI_TEXT = {
         yourRatingLow: (r) => `Сіздің бағаңыз: ${r} ★ (Пікір жазу үшін басыңыз)`,
         yourRatingHigh: (r) => `Керемет! Сіздің бағаңыз: ${r} ★`,
         modalRatingLow: (r) => `Таңдалған баға: ${r} ★`,
-        modalRatingHigh: (r) => `Керемет! Таңдалған баға: ${r} ★`,
+        modalRatingHigh: (r) => `Бағаңыз: ${r} ★`,
         modalReviewTitle: "Қызметті бағалау",
         modalReviewSub: "Пікіріңіз біз үшін өте маңызды",
         lowTitle: "Қызметімізді жақсартуға көмектесіңіз",
@@ -25,8 +25,7 @@ export const UI_TEXT = {
         waGreeting: (name, r) => `Сәлеметсіз бе! "${name}" мекемесіне кері байланыс${r ? ` (${r}★)` : ""}:`,
         waCategory: "Санаты",
         waDefaultMsg: "Қызмет көрсету бойынша ескертуім бар.",
-        highTitle: "Жоғары бағаңызға рақмет! ⭐",
-        highSub: "Тәжірибеңізге сай мәтінді таңдаңыз. Көшірген соң оны 2GIS-те қойып, баға беріңіз.",
+        highSub: "Тәжірибеңізге сай мәтінді таңдаңыз.",
         copyReview: "Көшіру",
         gisBtn: "⭐ 2GIS-те пікір қалдыру",
         gisWebBtn: "Браузерде ашу",
@@ -54,7 +53,7 @@ export const UI_TEXT = {
         yourRatingLow: (r) => `Ваша оценка: ${r} ★ (Нажмите, чтобы написать отзыв)`,
         yourRatingHigh: (r) => `Отлично! Ваша оценка: ${r} ★`,
         modalRatingLow: (r) => `Выбранная оценка: ${r} ★`,
-        modalRatingHigh: (r) => `Отлично! Выбранная оценка: ${r} ★`,
+        modalRatingHigh: (r) => `Ваша оценка: ${r} ★`,
         modalReviewTitle: "Оценка качества",
         modalReviewSub: "Ваше мнение очень важно для нас",
         lowTitle: "Помогите нам улучшить сервис",
@@ -67,8 +66,7 @@ export const UI_TEXT = {
         waGreeting: (name, r) => `Здравствуйте! Обратная связь по заведению "${name}"${r ? ` (${r}★)` : ""}:`,
         waCategory: "Категория",
         waDefaultMsg: "Есть замечание по качеству обслуживания.",
-        highTitle: "Спасибо за высокую оценку! ⭐",
-        highSub: "Выберите текст, который соответствует вашему опыту. В 2GIS вставьте его и поставьте оценку.",
+        highSub: "Выберите текст, который подходит вам.",
         copyReview: "Копировать",
         gisBtn: "⭐ Оставить отзыв в 2GIS",
         gisWebBtn: "Открыть в браузере",
@@ -293,7 +291,6 @@ export function renderPage() {
     document.getElementById("ui-wa-btn-text").textContent = dict.waBtn;
     document.getElementById("ui-wa-card-title").textContent = dict.waCardTitle;
     document.getElementById("ui-wa-card-desc").textContent = dict.waCardDesc;
-    document.getElementById("ui-high-title").textContent = dict.highTitle;
     document.getElementById("ui-high-sub").textContent = dict.highSub;
     document.getElementById("ui-gis-btn-text").textContent = dict.gisBtn;
 
@@ -413,9 +410,13 @@ function renderReviewTemplates(gisBtn) {
         const copy = document.createElement("button");
         copy.type = "button";
         copy.className = "menu-editor-button";
-        copy.textContent = dict.copyReview;
+        const label = document.createElement("span");
+        label.textContent = dict.copyReview;
+        copy.title = dict.copyReview;
+        copy.append(label);
         copy.onclick = () => copyToClipboard(text, () => {
-            copy.textContent = dict.copiedBtn;
+            label.textContent = dict.copiedBtn;
+            copy.title = dict.copiedBtn;
             if (gisBtn.hasAttribute("href")) gisBtn.click();
         });
         row.append(message, copy);

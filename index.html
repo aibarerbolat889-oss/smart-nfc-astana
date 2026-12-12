@@ -29,7 +29,7 @@
     <link
         href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
         rel="stylesheet">
-    <link rel="stylesheet" href="css/styles.css?v=12">
+    <link rel="stylesheet" href="css/styles.css?v=13">
 </head>
 
 <body class="min-h-screen flex justify-center items-start sm:py-6 px-0 sm:px-4 font-sans antialiased">
@@ -243,7 +243,7 @@
             class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-md flex items-center justify-center p-4">
             <div id="review-modal-card"
                 class="bento-card w-full max-w-[420px] rounded-3xl p-5 sm:p-6 max-h-[90vh] flex flex-col shadow-2xl fade-in">
-                <div class="flex items-center justify-between pb-3 border-b shrink-0"
+                <div class="review-modal-header flex items-center justify-between pb-3 border-b shrink-0"
                     style="border-color: var(--modal-border);">
                     <div>
                         <h3 id="modal-review-title" class="font-display text-base sm:text-lg font-bold">Қызметті бағалау
@@ -255,7 +255,7 @@
                         class="w-9 h-9 rounded-full bg-slate-500/15 hover:bg-slate-500/25 active:scale-90 flex items-center justify-center text-base font-bold transition shrink-0">✕</button>
                 </div>
 
-                <div class="overflow-y-auto pt-4 space-y-4">
+                <div class="review-modal-content overflow-y-auto pt-4 space-y-4">
                     <div class="text-center">
                         <div id="modal-star-group" class="flex justify-center items-center gap-2 my-1"
                             role="radiogroup">
@@ -321,20 +321,17 @@
                     <!-- 4–5 ЖҰЛДЫЗ ПАНЕЛІ -->
                     <div id="public-feedback-panel" class="hidden pt-3 border-t fade-in"
                         style="border-color: var(--modal-border);">
-                        <div class="rounded-2xl accent-soft-bg border p-3.5 mb-3 text-center">
-                            <p id="ui-high-title" class="text-xs sm:text-sm font-bold accent-text">Жоғары бағаңызға
-                                рақмет! ⭐</p>
-                            <p id="ui-high-sub" class="text-[11px] sm:text-xs mt-0.5" style="color: var(--modal-sub);">
-                                Тәжірибеңізге сай мәтінді таңдаңыз. Көшірген соң оны 2GIS-те қойып, баға беріңіз.</p>
-                        </div>
-                        <div id="templates-container" class="space-y-2 mb-4"></div>
-                        <a id="ui-gis-btn"
-                            class="w-full py-3.5 px-4 rounded-2xl bg-[#26B34B] hover:bg-[#209e41] active:scale-[0.99] transition text-white font-bold text-sm flex items-center justify-center gap-2 shadow-lg shadow-[#26B34B]/25">
-                            <span id="ui-gis-btn-text">⭐ 2GIS-те пікір қалдыру</span>
-                        </a>
-                        <a id="ui-gis-web-btn" target="_blank" rel="noopener noreferrer"
-                            class="hidden block text-center text-xs underline mt-3">Браузерде ашу</a>
+                        <p id="ui-high-sub">Тәжірибеңізге сай мәтінді таңдаңыз.</p>
+                        <div id="templates-container"></div>
                     </div>
+                </div>
+                <div id="review-public-actions">
+                    <a id="ui-gis-btn"
+                        class="w-full py-3.5 px-4 rounded-2xl bg-[#26B34B] hover:bg-[#209e41] active:scale-[0.99] transition text-white font-bold text-sm flex items-center justify-center gap-2 shadow-lg shadow-[#26B34B]/25">
+                        <span id="ui-gis-btn-text">⭐ 2GIS-те пікір қалдыру</span>
+                    </a>
+                    <a id="ui-gis-web-btn" target="_blank" rel="noopener noreferrer"
+                        class="hidden block text-center text-xs underline">Браузерде ашу</a>
                 </div>
             </div>
         </div>
