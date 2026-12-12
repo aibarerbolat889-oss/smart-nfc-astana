@@ -1,4 +1,4 @@
-import { chooseReviewPromptIndices, reviewPrompts } from "./review-prompts.js";
+import { chooseReviewTemplateIndices, reviewTemplates } from "./review-templates.js";
 import { webUrl, tiktokLink, whatsappNumber, get2GisReviewLinks } from "./links.js";
 import { menuImages, menuCatalog } from "./menu.js";
 import { state } from './state.js';
@@ -26,9 +26,8 @@ export const UI_TEXT = {
         waCategory: "Санаты",
         waDefaultMsg: "Қызмет көрсету бойынша ескертуім бар.",
         highTitle: "Жоғары бағаңызға рақмет! ⭐",
-        highSub: "Өз тәжірибеңіз туралы жазуға көмектесетін сұрақты таңдаңыз.",
-        reviewDraftLabel: "Сіздің пікіріңіз",
-        copyDraft: "Мәтінді көшіру",
+        highSub: "Тәжірибеңізге сай мәтінді таңдаңыз. Көшірген соң оны 2GIS-те қойып, баға беріңіз.",
+        copyReview: "Көшіру",
         gisBtn: "⭐ 2GIS-те пікір қалдыру",
         gisWebBtn: "Браузерде ашу",
         copiedBtn: "Көшірілді! ✓",
@@ -69,9 +68,8 @@ export const UI_TEXT = {
         waCategory: "Категория",
         waDefaultMsg: "Есть замечание по качеству обслуживания.",
         highTitle: "Спасибо за высокую оценку! ⭐",
-        highSub: "Выберите вопрос, который поможет описать ваш опыт.",
-        reviewDraftLabel: "Ваш отзыв",
-        copyDraft: "Копировать текст",
+        highSub: "Выберите текст, который соответствует вашему опыту. В 2GIS вставьте его и поставьте оценку.",
+        copyReview: "Копировать",
         gisBtn: "⭐ Оставить отзыв в 2GIS",
         gisWebBtn: "Открыть в браузере",
         copiedBtn: "Скопировано! ✓",
@@ -389,40 +387,38 @@ export function renderPage() {
     businessInfo.classList.toggle("hidden", !hasDetails);
 
     renderQuickTags();
-    renderReviewPrompts();
+    renderReviewTemplates(gisBtn);
 }
 
-const selectedReviewPrompts = chooseReviewPromptIndices();
+const selectedReviewTemplates = chooseReviewTemplateIndices();
+try {
+    const key = "smart-nfc-review-templates:" + location.search;
+    if (sessionStorage.getItem(key) === JSON.stringify(selectedReviewTemplates)) {
+        selectedReviewTemplates[0][1] = (selectedReviewTemplates[0][1] + 1) % 10;
+    }
+    sessionStorage.setItem(key, JSON.stringify(selectedReviewTemplates));
+} catch {
+    // Random sampling also works when session storage is unavailable.
+}
 
-function renderReviewPrompts() {
+function renderReviewTemplates(gisBtn) {
     const container = document.getElementById("templates-container");
-    const draft = document.getElementById("review-draft");
-    const copy = document.getElementById("copy-review-draft");
     const dict = t();
-
-    document.getElementById("review-draft-label").textContent = dict.reviewDraftLabel;
-    draft.removeAttribute("placeholder");
-    copy.textContent = dict.copyDraft;
-    copy.disabled = !draft.value.trim();
-    draft.oninput = () => { copy.disabled = !draft.value.trim(); };
-    copy.onclick = () => {
-        const text = draft.value.trim();
-        if (text) copyToClipboard(text);
-    };
     container.replaceChildren();
-    for (const text of reviewPrompts(state.config.type, state.lang, selectedReviewPrompts)) {
-        const choice = document.createElement("button");
-        choice.type = "button";
-        choice.className = "review-prompt themed-input";
-        choice.textContent = text;
-        choice.setAttribute("aria-pressed", "false");
-        choice.onclick = () => {
-            for (const button of container.children) {
-                button.setAttribute("aria-pressed", String(button === choice));
-            }
-            draft.placeholder = text;
-            draft.focus();
-        };
-        container.append(choice);
+    for (const text of reviewTemplates(state.config.type, state.lang, selectedReviewTemplates)) {
+        const row = document.createElement("div");
+        row.className = "review-template themed-input";
+        const message = document.createElement("p");
+        message.textContent = text;
+        const copy = document.createElement("button");
+        copy.type = "button";
+        copy.className = "menu-editor-button";
+        copy.textContent = dict.copyReview;
+        copy.onclick = () => copyToClipboard(text, () => {
+            copy.textContent = dict.copiedBtn;
+            if (gisBtn.hasAttribute("href")) gisBtn.click();
+        });
+        row.append(message, copy);
+        container.append(row);
     }
 }

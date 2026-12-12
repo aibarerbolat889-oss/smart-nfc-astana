@@ -484,16 +484,21 @@ body {
     font-weight: 600;
 }
 
-.review-prompt {
-    display: block;
-    width: 100%;
-    min-height: 44px;
+.review-template {
+    display: flex;
+    align-items: center;
+    gap: .65rem;
     border-radius: .75rem;
     padding: .65rem .75rem;
-    text-align: left;
     font-size: .875rem;
 }
 
-.review-prompt[aria-pressed="true"] {
-    border-color: var(--accent);
+.review-template p {
+    flex: 1;
+    min-width: 0;
+}
+
+.review-template button {
+    flex: none;
+    font-weight: 700;
 }
