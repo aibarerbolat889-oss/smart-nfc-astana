@@ -1,3 +1,44 @@
+export const MENU_CATALOG_BYTES = 60000;
+
+export function menuCatalog(value) {
+    if (typeof value !== "string" || !value || value.length > MENU_CATALOG_BYTES) return [];
+    try {
+        const catalog = JSON.parse(value);
+        if (!Array.isArray(catalog)) return [];
+        return catalog.flatMap(category => {
+            if (typeof category?.name !== "string" || !category.name.trim() || !Array.isArray(category.items)) return [];
+            const items = category.items.filter(item => typeof item?.name === "string" && item.name.trim()
+                && Number.isSafeInteger(item.price) && item.price >= 0 && item.price <= 999999999);
+            return items.length ? [{ name: category.name, items }] : [];
+        });
+    } catch {
+        return [];
+    }
+}
+
+export function renderMenuCatalog(container, catalog) {
+    container.replaceChildren();
+    for (const category of catalog) {
+        const section = document.createElement("section");
+        const heading = document.createElement("h4");
+        heading.textContent = category.name;
+        const dishes = document.createElement("ul");
+        for (const dish of category.items) {
+            const row = document.createElement("li");
+            const name = document.createElement("span");
+            const price = document.createElement("span");
+            name.textContent = dish.name;
+            const amount = String(dish.price).replace(/\B(?=(\d{3})+(?!\d))/g, "\u00a0");
+            price.textContent = `${amount} ₸`;
+            row.append(name, price);
+            dishes.append(row);
+        }
+        section.append(heading, dishes);
+        container.append(section);
+    }
+    container.classList.toggle("hidden", !catalog.length);
+}
+
 export const MENU_IMAGE_LIMIT = 5;
 const MAX_IMAGE_LENGTH = 120000;
 const MENU_IMAGE_PATTERN = /^data:image\/jpeg;base64,[a-z0-9+/]+=*$/i;

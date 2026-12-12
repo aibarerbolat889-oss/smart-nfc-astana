@@ -1,4 +1,4 @@
-import { menuImages } from "./menu.js";
+import { menuImages, menuCatalog, renderMenuCatalog } from "./menu.js";
 import { getCabinetRoute } from "./state.js";
 import { webUrl, whatsappNumber } from "./links.js";
 import { state, setUserLang, saveUserThemeOverride, getSystemTheme } from './state.js';
@@ -152,7 +152,8 @@ export function initCustomerInteractions() {
         const menuUrl = webUrl(state.config.menuUrl);
         const text = typeof state.config.menuText === "string" ? state.config.menuText.trim() : "";
         menuPages = menuImages(state.config.menuImages);
-        if (!text && !menuPages.length) {
+        const catalog = menuCatalog(state.config.menuCatalog);
+        if (!text && !menuPages.length && !catalog.length) {
             if (menuUrl) window.open(menuUrl, "_blank", "noopener,noreferrer");
             return;
         }
@@ -161,6 +162,7 @@ export function initCustomerInteractions() {
         const russian = state.lang === "ru";
         document.getElementById("sample-menu-title").textContent = state.config.type === "detailing"
             ? dict.menuTitleDetailing : dict.menuTitleRestaurant;
+        renderMenuCatalog(document.getElementById("menu-catalog"), catalog);
         const body = document.getElementById("menu-text");
         body.textContent = text;
         body.classList.toggle("hidden", !text);

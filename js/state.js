@@ -11,6 +11,7 @@ export const DEFAULT_BLOCKS = {
     showMenu: true,
     showWifi: true,
     showInstagram: true,
+    showTikTok: true,
     showWhatsapp: true
 };
 

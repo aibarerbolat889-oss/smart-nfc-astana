@@ -1,4 +1,6 @@
-import { MENU_IMAGE_LIMIT, compressMenuImage, menuImages } from "./menu.js";
+import { tiktokLink } from "./links.js";
+import { initMenuEditor, loadMenuEditor, readMenuEditor } from "./menu-editor.js";
+import { MENU_IMAGE_LIMIT, compressMenuImage, menuImages, menuCatalog } from "./menu.js";
 import { TEMPLATES } from './config.js';
 import {
     state, DEFAULT_BLOCKS, saveActiveConfig, buildShareableUrl,
@@ -65,6 +67,7 @@ function readBlocksFromForm() {
         showMenu: Boolean(document.getElementById("blk-menu")?.checked),
         showWifi: Boolean(document.getElementById("blk-wifi")?.checked),
         showInstagram: Boolean(document.getElementById("blk-instagram")?.checked),
+        showTikTok: document.getElementById("blk-tiktok").checked,
         showWhatsapp: Boolean(document.getElementById("blk-whatsapp")?.checked)
     };
 }
@@ -76,6 +79,7 @@ function fillBlocksToForm(blocks) {
     if (document.getElementById("blk-menu")) document.getElementById("blk-menu").checked = b.showMenu;
     if (document.getElementById("blk-wifi")) document.getElementById("blk-wifi").checked = b.showWifi;
     if (document.getElementById("blk-instagram")) document.getElementById("blk-instagram").checked = b.showInstagram;
+    document.getElementById("blk-tiktok").checked = b.showTikTok;
     if (document.getElementById("blk-whatsapp")) document.getElementById("blk-whatsapp").checked = b.showWhatsapp;
 }
 
@@ -97,6 +101,7 @@ function readFormToConfig() {
         wifiName: document.getElementById("inp-wifi-name").value.trim(),
         wifiPass: document.getElementById("inp-wifi-pass").value.trim(),
         instagramUrl: document.getElementById("inp-ig").value.trim(),
+        tiktokUrl: document.getElementById("inp-tiktok").value.trim(),
         address: document.getElementById("inp-address").value.trim(),
         businessHours: document.getElementById("inp-hours").value.trim(),
         infoNote: document.getElementById("inp-info-note").value.trim(),
@@ -129,7 +134,12 @@ function updateFormStyleControls(cfg) {
     });
 }
 
-function fillFormFromConfig(cfg) {
+function fillFormFromConfig(cfg, loadCatalog = true) {
+    if (loadCatalog) {
+        loadMenuEditor(menuCatalog(cfg.menuCatalog));
+        document.getElementById("legacy-menu-text").open = false;
+        document.getElementById("menu-editor-status").textContent = "";
+    }
     state.uploadedDataUrlLogo = cfg.logo?.startsWith("data:") ? cfg.logo : "";
     document.getElementById("inp-logo-url").value = (cfg.logo && !cfg.logo.startsWith("data:")) ? cfg.logo : "";
     document.getElementById("inp-name").value = cfg.name || "";
@@ -142,6 +152,7 @@ function fillFormFromConfig(cfg) {
     document.getElementById("inp-wifi-name").value = cfg.wifiName || "";
     document.getElementById("inp-wifi-pass").value = cfg.wifiPass || "";
     document.getElementById("inp-ig").value = cfg.instagramUrl || "";
+    document.getElementById("inp-tiktok").value = cfg.tiktokUrl || "";
     document.getElementById("inp-address").value = cfg.address || "";
     document.getElementById("inp-hours").value = cfg.businessHours || "";
     document.getElementById("inp-info-note").value = cfg.infoNote || "";
@@ -266,6 +277,7 @@ export function initAdminSystem() {
         logout: () => document.getElementById("lock-admin-btn").click()
     });
     initOwnerPassword();
+    initMenuEditor();
     document.getElementById("previous-profile").onclick = async () => {
         if (busy || state.editorRole !== "admin" || !editingId || !confirm("Алдыңғы нұсқаны ашасыз ба? Сақталмаған өзгерістер ауыстырылады.")) return;
         busy = true;
@@ -350,11 +362,11 @@ export function initAdminSystem() {
     });
 
     document.getElementById("tpl-restaurant-btn").addEventListener("click", () => {
-        fillFormFromConfig({ ...readFormToConfig(), type: "restaurant", accent: TEMPLATES.restaurant.accent });
+        fillFormFromConfig({ ...readFormToConfig(), type: "restaurant", accent: TEMPLATES.restaurant.accent }, false);
     });
 
     document.getElementById("tpl-detailing-btn").addEventListener("click", () => {
-        fillFormFromConfig({ ...readFormToConfig(), type: "detailing", accent: TEMPLATES.detailing.accent });
+        fillFormFromConfig({ ...readFormToConfig(), type: "detailing", accent: TEMPLATES.detailing.accent }, false);
     });
 
     ["dark", "light"].forEach(theme => {
@@ -429,11 +441,26 @@ export function initAdminSystem() {
         });
     }
 
+    const tiktokInput = document.getElementById("inp-tiktok");
+    tiktokInput.addEventListener("input", () => tiktokInput.setCustomValidity(""));
+
     const lockBtn = document.getElementById("lock-admin-btn");
     const publishBtn = document.getElementById("apply-and-generate-btn");
     async function publish() {
         if (busy || !state.editorRole) return;
-        const cfg = readFormToConfig();
+        const tiktokUrl = tiktokInput.value.trim();
+        tiktokInput.setCustomValidity(tiktokUrl && !tiktokLink(tiktokUrl)
+            ? "https:// арқылы басталатын TikTok сілтемесін енгізіңіз." : "");
+        if (!tiktokInput.reportValidity()) return;
+        const catalog = readMenuEditor();
+        const menuStatus = document.getElementById("menu-editor-status");
+        menuStatus.textContent = catalog.error || "";
+        if (catalog.error) {
+            if (catalog.input) catalog.input.focus();
+            else menuStatus.scrollIntoView({ block: "nearest" });
+            return;
+        }
+        const cfg = { ...readFormToConfig(), menuCatalog: catalog.value };
         const status = document.getElementById("publish-status");
         const companyId = editingId;
         if (!companyId) {

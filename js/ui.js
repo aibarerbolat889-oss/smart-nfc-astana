@@ -1,5 +1,5 @@
-import { webUrl, whatsappNumber, get2GisReviewLinks } from "./links.js";
-import { menuImages } from "./menu.js";
+import { webUrl, tiktokLink, whatsappNumber, get2GisReviewLinks } from "./links.js";
+import { menuImages, menuCatalog } from "./menu.js";
 import { state } from './state.js';
 
 export const UI_TEXT = {
@@ -324,7 +324,7 @@ export function renderPage() {
 
     // 3. Онлайн-мәзір / Прайс
     const menuBtn = document.getElementById("action-menu-btn");
-    const localMenu = Boolean((typeof cfg.menuText === "string" && cfg.menuText.trim()) || menuImages(cfg.menuImages).length);
+    const localMenu = Boolean((typeof cfg.menuText === "string" && cfg.menuText.trim()) || menuImages(cfg.menuImages).length || menuCatalog(cfg.menuCatalog).length);
     const menuUrl = webUrl(cfg.menuUrl);
     menuBtn.classList.toggle("hidden", blocks.showMenu === false || !(localMenu || menuUrl));
     const gisBtn = document.getElementById("ui-gis-btn");
@@ -377,6 +377,13 @@ export function renderPage() {
     } else {
         igBtn.classList.add("hidden");
     }
+
+    const tiktokButton = document.getElementById("action-tiktok-btn");
+    const tiktokUrl = blocks.showTikTok !== false ? tiktokLink(cfg.tiktokUrl) : "";
+    tiktokButton.classList.toggle("hidden", !tiktokUrl);
+    if (tiktokUrl) tiktokButton.href = tiktokUrl;
+    else tiktokButton.removeAttribute("href");
+    document.getElementById("ui-tiktok-title").textContent = state.lang === "ru" ? "Наш TikTok" : "TikTok парақшамыз";
 
     // 6. Кері байланыс / WhatsApp
     const waBtn = document.getElementById("action-wa-btn");

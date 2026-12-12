@@ -8,6 +8,13 @@ export function webUrl(value) {
     }
 }
 
+export function tiktokLink(value) {
+    const clean = webUrl(value);
+    if (!clean) return "";
+    const url = new URL(clean);
+    return url.protocol === "https:" && /(^|\.)tiktok\.com$/.test(url.hostname) ? clean : "";
+}
+
 export function whatsappNumber(value) {
     const digits = (value || "").replace(/\D/g, "");
     return /^[1-9]\d{7,14}$/.test(digits) ? digits : "";

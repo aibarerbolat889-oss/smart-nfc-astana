@@ -38,8 +38,8 @@ service cloud.firestore {
       let data = request.resource.data;
       return data.diff(resource.data).affectedKeys().hasOnly([
         'type', 'theme', 'accent', 'logo', 'name', 'subtitle', 'gisUrl',
-        'whatsapp', 'bonusText', 'menuUrl', 'menuText', 'menuImages', 'wifiName', 'wifiPass',
-        'instagramUrl', 'address', 'businessHours', 'infoNote', 'blocks', 'updatedAt', 'version'
+        'whatsapp', 'bonusText', 'menuUrl', 'menuText', 'menuCatalog', 'menuImages', 'wifiName', 'wifiPass',
+        'instagramUrl', 'tiktokUrl', 'address', 'businessHours', 'infoNote', 'blocks', 'updatedAt', 'version'
       ])
       && data.type in ['restaurant', 'detailing']
       && data.theme in ['light', 'dark']
@@ -48,16 +48,19 @@ service cloud.firestore {
       && data.gisUrl is string && data.whatsapp is string && data.bonusText is string
       && data.menuUrl is string && data.wifiName is string && data.wifiPass is string
       && data.get('menuText', '') is string && data.get('menuText', '').size() <= 10000
+      && data.get('menuCatalog', '') is string && data.get('menuCatalog', '').size() <= 60000
       && validMenuImages(data.get('menuImages', []))
       && data.instagramUrl is string
+      && data.get('tiktokUrl', '') is string && data.get('tiktokUrl', '').size() <= 512
       && data.get('address', '') is string && data.get('address', '').size() <= 250
       && data.get('businessHours', '') is string && data.get('businessHours', '').size() <= 160
       && data.get('infoNote', '') is string && data.get('infoNote', '').size() <= 500
       && data.blocks.keys().hasOnly([
-        'showBonus', 'showRating', 'showMenu', 'showWifi', 'showInstagram', 'showWhatsapp'
+        'showBonus', 'showRating', 'showMenu', 'showWifi', 'showInstagram', 'showTikTok', 'showWhatsapp'
       ])
       && data.blocks.showBonus is bool && data.blocks.showRating is bool
       && data.blocks.showMenu is bool && data.blocks.showWifi is bool
+      && data.blocks.get('showTikTok', true) is bool
       && data.blocks.showInstagram is bool && data.blocks.showWhatsapp is bool
       && data.updatedAt == request.time;
     }
