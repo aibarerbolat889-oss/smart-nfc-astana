@@ -64,7 +64,7 @@ export const state = {
 
 let db = null;
 
-let unsubscribeCloud = null;
+
 
 export function getCabinetRoute() {
     const params = new URLSearchParams(window.location.search);
@@ -187,8 +187,8 @@ export function subscribeToBusinesses(onUpdate, onError) {
         if (snapshot.metadata.fromCache || state.editorRole !== "admin") return;
         const businesses = snapshot.docs
             .map((doc) => {
-                const { name, subtitle } = doc.data();
-                return { companyId: doc.id, name: name || doc.id, subtitle };
+                const { name, subtitle, address, sitePaused } = doc.data();
+                return { companyId: doc.id, name: name || doc.id, subtitle, address, sitePaused: sitePaused === true };
             })
             .sort((first, second) => first.name.localeCompare(second.name));
         onUpdate(businesses);
@@ -261,29 +261,47 @@ export function subscribeToCloudConfig(onUpdate) {
         onUpdate("error");
         return;
     }
-    unsubscribeCloud?.();
     const companyId = getCompanyId();
-    if (!companyId) {
-        onUpdate("missing");
-        return;
-    }
-    unsubscribeCloud = db.collection("businesses").doc(companyId)
-        .onSnapshot({ includeMetadataChanges: true }, (doc) => {
-            if (doc.metadata.fromCache) return;
-            if (!doc.exists) {
-                onUpdate("missing");
-                return;
-            }
-            state.config = profileConfig(doc.data());
-            cacheConfig(companyId, state.config);
-            onUpdate("ready");
-        }, (err) => {
-            console.error("Firestore оқу қатесі:", err.code);
-            onUpdate("error");
-        });
+    if (!companyId) return onUpdate("missing");
+    db.collection("businesses").doc(companyId).get({ source: "server" }).then((doc) => {
+        if (!doc.exists) return onUpdate("missing");
+        if (doc.data().sitePaused === true) return onUpdate("paused");
+        state.config = profileConfig(doc.data());
+        cacheConfig(companyId, state.config);
+        onUpdate("ready");
+    }).catch(error => onUpdate(error.code === "permission-denied" ? "paused" : "error"));
 }
 
-export async function saveActiveConfig(cfg, companyId, create = false) {
+export async function setSitePaused(id, paused) {
+    if (state.editorRole !== "admin") throw new Error("admin-required");
+    await db.collection("businesses").doc(id).update({ sitePaused: paused });
+}
+
+export function previousProfile(id) {
+    return db.collection("previousProfiles").doc(id).get({ source: "server" });
+}
+
+export function watchPlans(render, onError) {
+    return db.collection("subscriptions").onSnapshot(snap => {
+        render(new Map(snap.docs.map(doc => [doc.id, doc.data()])));
+    }, onError);
+}
+
+export async function changePlan(id, expectedVersion, changes, receiptId) {
+    const ref = db.collection("subscriptions").doc(id);
+    await db.runTransaction(async tx => {
+        const business = await tx.get(db.collection("businesses").doc(id));
+        const plan = await tx.get(ref);
+        if (!business.exists || (plan.data()?.version || 0) !== expectedVersion) throw new Error("stale");
+        tx.set(ref, { paused: false, ...plan.data(), ...changes, version: expectedVersion + 1 });
+        if (receiptId) tx.set(db.collection("renewals").doc(receiptId), {
+            businessId: id, previous: plan.data()?.expiresAt || null, expiresAt: changes.expiresAt,
+            at: firebase.firestore.FieldValue.serverTimestamp(), admin: firebase.auth().currentUser.uid
+        });
+    });
+}
+
+export async function saveActiveConfig(cfg, companyId, create = false, version = 0) {
     const canEdit = state.editorRole === "admin"
         || (state.editorRole === "owner" && !create && companyId === getCompanyId());
     if (!companyId || !db || !firebase.auth().currentUser || !canEdit) {
@@ -300,7 +318,11 @@ export async function saveActiveConfig(cfg, companyId, create = false) {
         if (create && existing.exists) throw new Error("id-exists");
         if (!create && !existing.exists) throw new Error("missing-business");
         if (create) transaction.set(ref, data);
-        else transaction.set(ref, data, { merge: true });
+        else {
+            if ((existing.data().version || 0) !== version) throw new Error("stale");
+            transaction.set(db.collection("previousProfiles").doc(companyId), existing.data());
+            transaction.set(ref, { ...data, version: version + 1 }, { merge: true });
+        }
     });
     cacheConfig(companyId, cfg);
 }
@@ -310,6 +332,7 @@ export async function deleteBusiness(companyId) {
     const batch = db.batch();
     batch.delete(db.collection("businesses").doc(companyId));
     batch.delete(db.collection("businessOwners").doc(companyId));
+    for (const group of ["previousProfiles", "subscriptions"]) batch.delete(db.collection(group).doc(companyId));
     await batch.commit();
     try {
         localStorage.removeItem(`${STORAGE_KEYS.ACTIVE}_${companyId}`);

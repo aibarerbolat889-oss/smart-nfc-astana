@@ -357,3 +357,19 @@ body {
     overflow-wrap: anywhere;
     user-select: all;
 }
+
+[data-editor-group][hidden], #owner-shortcuts[hidden] { display:none !important }
+#owner-shortcuts { display:grid; gap:.55rem }
+#owner-shortcuts > *, .pilot-control input { padding:.75rem; min-height:44px; border:1px solid var(--modal-border); border-radius:12px; text-align:left; color:inherit; background:var(--card-bg,transparent) }
+#owner-shortcuts [aria-pressed="true"] { border-color:var(--accent) }
+.pilot-control { display:grid; gap:.3rem; margin:1rem 0 }
+[data-editor-group] input:not([type=checkbox]), [data-editor-group] textarea { font-size:16px }
+
+.owner-workspace { align-items:stretch !important; background:var(--bg-body,#141519) }
+.owner-workspace > div { height:100dvh; max-height:100dvh; border-radius:0; padding-top:max(1.25rem,env(safe-area-inset-top)) }
+.owner-workspace #editor-title { color:var(--text-primary); font-size:1.25rem }
+.owner-workspace #editor-subtitle, .owner-workspace #publish-status { font-size:1rem }
+.owner-workspace #owner-shortcuts > * { padding:1rem; font-weight:600; min-height:52px }
+.owner-workspace #owner-options summary { cursor:pointer; padding:.75rem 0 }
+.owner-workspace #owner-options button { margin-top:.5rem; min-height:44px; font-size:1rem }
+.owner-workspace [hidden] { display:none !important }

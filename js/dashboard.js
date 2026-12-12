@@ -1,4 +1,5 @@
-import { DEFAULT_BLOCKS, buildShareableUrl, saveActiveConfig, subscribeToBusinesses } from './state.js';
+import { nextExpiry, expiryLabel, planLabel } from "./subscription.js";
+import { DEFAULT_BLOCKS, buildShareableUrl, saveActiveConfig, subscribeToBusinesses, watchPlans, changePlan, setSitePaused } from './state.js';
 import { copyToClipboard, showToast } from './ui.js';
 
 const element = (id) => document.getElementById(id);
@@ -12,7 +13,27 @@ export function initDashboard({ edit, remove, logout }) {
     const formStatus = element("client-form-status");
     const submit = form.querySelector('button[type="submit"]');
     const cancel = element("client-cancel");
-    let unsubscribe;
+    let unsubscribe, unsubscribePlans;
+    let clients = [], plans = new Map(), plansReady = false, processing = false;
+    const search = element("client-search"), due = element("due-only");
+    search.oninput = due.onchange = () => render();
+
+    async function manage(id, name, plan, renew) {
+        if (processing || !plansReady) return;
+        const end = plan?.expiresAt?.toMillis();
+        const next = nextExpiry(end);
+        const action = renew ? `${end ? expiryLabel(end) : "Сынақ"} → ${expiryLabel(next)}`
+            : plan?.paused ? "Өңдеуді қайта қосу" : "Өңдеуді тоқтату";
+        if (!confirm(`${name} · ${id}\n${action}?`)) return;
+        processing = true;
+        try {
+            const changes = renew ? { expiresAt: firebase.firestore.Timestamp.fromMillis(next), paused: false }
+                : { paused: !plan?.paused };
+            await changePlan(id, plan?.version || 0, changes, renew ? crypto.randomUUID() : null);
+            status.textContent = "Қызмет күйі сақталды.";
+        } catch { status.textContent = "Өзгеріс сақталмады. Тізімді тексеріп, қайталаңыз."; }
+        finally { processing = false; }
+    }
 
     function button(label, action) {
         const control = document.createElement("button");
@@ -22,26 +43,45 @@ export function initDashboard({ edit, remove, logout }) {
         return control;
     }
 
-    function render(clients) {
+    function render() {
         status.textContent = clients.length ? "" : "Клиенттер әлі қосылмаған.";
         list.replaceChildren();
-        for (const { companyId, name } of clients) {
+        for (const { companyId, name, address, subtitle, sitePaused } of clients) {
+            const plan = plans.get(companyId);
+            if (due.checked && !(plan?.expiresAt?.toMillis() <= Date.now() + 7 * 86400000)) continue;
+            if (![name, address, subtitle, companyId].join(" ").toLocaleLowerCase().includes(search.value.trim().toLocaleLowerCase())) continue;
             const card = document.createElement("article");
             card.className = "client-card";
             const title = document.createElement("h2");
             title.textContent = name;
             const id = document.createElement("p");
-            id.textContent = `ID: ${companyId}`;
+            id.textContent = [address || subtitle, `ID: ${companyId}`, sitePaused && "Сайт тоқтатылған", plansReady && planLabel(plan)].filter(Boolean).join(" · ");
             const actions = document.createElement("div");
             actions.className = "cabinet-actions";
             actions.append(
                 button("Ашу", () => edit(companyId)),
                 button("NFC сілтемесі", () => copyToClipboard(buildShareableUrl(companyId))),
+                button(sitePaused ? "Сайтты қайта қосу" : "Сайтты уақытша тоқтату", async () => {
+                    if (processing) return;
+                    const prompt = sitePaused ? "Қонақтарға сайтты қайта ашасыз ба?" : "Қонақтар үшін сайтты уақытша тоқтатасыз ба?";
+                    if (!confirm(`${name} · ${companyId}\n${prompt}`)) return;
+                    processing = true;
+                    try {
+                        await setSitePaused(companyId, !sitePaused);
+                        status.textContent = sitePaused ? "Сайт қайта қосылды." : "Сайт уақытша тоқтатылды.";
+                    } catch {
+                        status.textContent = "Сайт күйін өзгерту мүмкін болмады. Байланыс пен рұқсатты тексеріңіз.";
+                    } finally { processing = false; }
+                }),
                 button("Өшіру", async () => {
                     const message = await remove({ companyId, name });
                     if (message) status.textContent = message;
                 })
             );
+            if (plansReady) {
+                actions.append(button("1 айға ұзарту", () => manage(companyId, name, plan, true)),
+                    button(plan?.paused ? "Өңдеуді қосу" : "Өңдеуді тоқтату", () => manage(companyId, name, plan, false)));
+            }
             card.append(title, id, actions);
             list.append(card);
         }
@@ -96,11 +136,15 @@ export function initDashboard({ edit, remove, logout }) {
         show() {
             dashboard.hidden = false;
             status.textContent = "Клиенттер жүктеліп жатыр…";
-            unsubscribe = subscribeToBusinesses(render, () => {
+            unsubscribePlans = watchPlans(data => { plans = data; plansReady = true; render(); },
+                () => { plansReady = false; render(); status.textContent = "Қызмет мерзімдерін жүктеу мүмкін болмады."; });
+            unsubscribe = subscribeToBusinesses(data => { clients = data; render(); }, () => {
                 status.textContent = "Клиенттер тізімі жүктелмеді.";
             });
         },
         hide() {
+            unsubscribePlans?.();
+            plansReady = false; plans.clear(); clients = [];
             unsubscribe?.();
             unsubscribe = null;
             list.replaceChildren();

@@ -1,9 +1,8 @@
 import { initFirebase, loadInitialConfig, subscribeToCloudConfig, getCabinetRoute, getCompanyId, buildShareableUrl, state } from './state.js';
 import { applyDesignTokens, renderPage } from './ui.js';
 import { initCustomerInteractions } from './customer.js';
-import { initAdminSystem } from './admin.js';
 
-document.addEventListener("DOMContentLoaded", () => {
+document.addEventListener("DOMContentLoaded", async () => {
     const params = new URLSearchParams(window.location.search);
     const hasBusiness = params.has("id");
     const legacyLink = params.has("cfg") && !hasBusiness;
@@ -23,6 +22,7 @@ document.addEventListener("DOMContentLoaded", () => {
         lock.classList.toggle("hidden", !hasBusiness || status !== "ready");
         if (status !== "ready") lockTaps = 0;
         const messages = {
+            paused: state.lang === "ru" ? "Страница заведения временно недоступна." : "Мекеме беті уақытша қолжетімсіз.",
             missing: "Бұл NFC сілтемесіне тиесілі мекеме табылмады.",
             error: "Мекеме деректерін жүктеу мүмкін болмады. Бетті қайта ашып көріңіз."
         };
@@ -34,10 +34,11 @@ document.addEventListener("DOMContentLoaded", () => {
 
     loadInitialConfig();
     initCustomerInteractions();
-    initAdminSystem();
     initFirebase();
 
     if (getCabinetRoute()) {
+        const { initAdminSystem } = await import("./admin.js");
+        initAdminSystem();
         root.classList.add("cabinet-route");
         applyDesignTokens(state.userTheme, state.config.accent);
         root.classList.remove("profile-loading");

@@ -1,15 +1,25 @@
+import { planLabel } from "./subscription.js";
 import { MENU_IMAGE_LIMIT, compressMenuImage, menuImages } from "./menu.js";
 import { TEMPLATES } from './config.js';
 import {
     state, DEFAULT_BLOCKS, saveActiveConfig, buildShareableUrl,
     getCompanyId, getCabinetRoute, signInEditor, signOutEditor,
-    loadBusinessForEditing, loadOwnerUid, saveOwnerUid, deleteBusiness
+    previousProfile, loadBusinessForEditing, loadOwnerUid, saveOwnerUid, deleteBusiness
 } from './state.js';
 import { applyDesignTokens, showToast, copyToClipboard } from './ui.js';
 
 import { initDashboard, initOwnerPassword } from './dashboard.js';
 
 let editingId;
+let editVersion = 0;
+function ownerSection(section) {
+    document.getElementById("apply-and-generate-btn").hidden = state.editorRole === "owner" && !section;
+    document.querySelectorAll("[data-editor-group]").forEach(group => {
+        group.hidden = state.editorRole === "owner" && group.dataset.editorGroup !== section;
+    });
+    document.querySelectorAll("[data-section]").forEach(button =>
+        button.setAttribute("aria-pressed", String(button.dataset.section === section)));
+}
 let draftDesign;
 let editRevision = 0;
 let busy = false;
@@ -182,6 +192,19 @@ async function removeBusiness({ companyId, name }) {
 function startEditing(companyId, config) {
     const revision = ++editRevision;
     editingId = companyId;
+    editVersion = config.version || 0;
+    const owner = state.editorRole === "owner";
+    document.getElementById("generator-modal").classList.toggle("owner-workspace", owner);
+    document.getElementById("editor-subtitle").textContent = config.name || companyId;
+    document.getElementById("owner-options").hidden = !owner;
+    if (owner) {
+        document.getElementById("owner-options").append(document.getElementById("owner-password-open"), document.getElementById("previous-profile"));
+        document.getElementById("owner-options").open = false;
+    }
+    document.getElementById("editing-business-id").hidden = owner;
+    ownerSection(null);
+    document.getElementById("owner-shortcuts").hidden = state.editorRole !== "owner";
+    document.getElementById("view-public").href = buildShareableUrl(companyId);
     draftMenuImages = menuImages(config.menuImages);
     document.getElementById("inp-menu-images").value = "";
     document.getElementById("menu-upload-status").textContent = "";
@@ -246,8 +269,18 @@ async function openOwnerEditor() {
     const id = getCompanyId();
     const config = id ? await loadBusinessForEditing(id) : null;
     if (!config) throw new Error("missing-business");
+    const plan = await firebase.firestore().collection("subscriptions").doc(id).get({ source: "server" });
+    const note = document.getElementById("owner-plan");
+    note.textContent = planLabel(plan.data());
+    note.hidden = false;
     startEditing(id, config);
     showEditor();
+    const access = plan.data();
+    const end = access?.expiresAt?.toMillis();
+    const restricted = access?.paused || (end && Date.now() >= end + 7 * 86400000);
+    for (const control of document.querySelectorAll("[data-section], #previous-profile, #apply-and-generate-btn")) {
+        control.disabled = Boolean(restricted);
+    }
 }
 
 export function initAdminSystem() {
@@ -262,6 +295,24 @@ export function initAdminSystem() {
         logout: () => document.getElementById("lock-admin-btn").click()
     });
     initOwnerPassword();
+    document.querySelectorAll("[data-section]").forEach(button =>
+        button.onclick = () => ownerSection(button.dataset.section));
+    document.getElementById("previous-profile").onclick = async () => {
+        if (busy || !editingId || !confirm("Алдыңғы нұсқаны ашасыз ба? Сақталмаған өзгерістер ауыстырылады.")) return;
+        busy = true;
+        const status = document.getElementById("publish-status");
+        try {
+            const snap = await previousProfile(editingId);
+            if (!snap.exists) { status.textContent = "Алдыңғы нұсқа әлі жоқ."; return; }
+            const data = snap.data();
+            fillFormFromConfig(data);
+            draftMenuImages = menuImages(data.menuImages);
+            renderMenuDraft();
+            ownerSection("profile");
+            status.textContent = "Алдыңғы нұсқа ашылды. Тексеріп, сақтаңыз.";
+        } catch { status.textContent = "Нұсқа жүктелмеді. Қайталап көріңіз."; }
+        finally { busy = false; }
+    };
     document.getElementById("login-title").textContent = route === "admin"
         ? "Бас әкімшіге кіру" : "Мекеме иесінің кабинетіне кіру";
     document.querySelector('[data-close="pin-security-modal"]').classList.add("hidden");
@@ -421,18 +472,23 @@ export function initAdminSystem() {
             status.textContent = "Профиль жүктелмеді. NFC сілтемесін қайта ашыңыз немесе жаңа мекеме жасаңыз.";
             return;
         }
+        if (!navigator.onLine) {
+            status.textContent = "Интернет жоқ. Өзгерістер сақталмады. Байланыс қосылғанда қайта басыңыз.";
+            return;
+        }
         busy = true;
         const buttons = [publishBtn, lockBtn];
         buttons.forEach((button) => { button.disabled = true; });
         document.getElementById("generated-link-box").classList.add("hidden");
         status.textContent = "Firestore-ға сақталып жатыр…";
         try {
-            await saveActiveConfig(cfg, companyId);
+            await saveActiveConfig(cfg, companyId, false, editVersion);
+            editVersion++;
             if (state.editorRole === "admin") showGeneratedLink(companyId);
             status.textContent = "Өзгерістер сақталды.";
         } catch (err) {
             console.error("Firestore сақтау қатесі:", err.code || err.message);
-            status.textContent = err.code === "permission-denied"
+            status.textContent = err.message === "stale" ? "Деректер басқа терезеде өзгерді. Мәтінді көшіріп, кабинетті қайта ашыңыз." : err.code === "permission-denied"
                 ? "Жазуға рұқсат берілмеді. Аккаунттың осы мекемеге рұқсатын тексеріңіз."
                 : "Сақтау сәтсіз аяқталды. Байланысты тексеріп, қайталаңыз.";
         } finally {

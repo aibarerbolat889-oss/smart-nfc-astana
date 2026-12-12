@@ -374,6 +374,8 @@ export function renderPage() {
 
     // 6. Кері байланыс / WhatsApp
     const waBtn = document.getElementById("action-wa-btn");
+    const primary = cfg.type === "detailing" && blocks.showWhatsapp && whatsappNumber(cfg.whatsapp) ? waBtn : menuBtn;
+    primary.parentElement.prepend(primary);
     if (blocks.showWhatsapp !== false && whatsappNumber(cfg.whatsapp)) {
         waBtn.classList.remove("hidden");
     } else {
