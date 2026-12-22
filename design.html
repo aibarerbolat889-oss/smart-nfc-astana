@@ -55,10 +55,10 @@ footer span{font-size:13px;color:var(--text-secondary)}
 <footer><span id="note"></span><a id="demo" href="./index.html?demo=1"></a></footer>
 </main>
 <script type="module">
-import {designer} from "./designer.js?v=60fe1198853b";
-import {AUTO,palette,paint,bindLogo} from "./brand.js?v=08ebfa3d8e6e";
+import {designer} from "./designer.js?v=f7d3fbb63725";
+import {AUTO,palette,paint,bindLogo} from "./brand.js?v=34ad4894d01c";
 const el=id=>document.getElementById(id);
-let ru=false,light=true,accent=AUTO,local="",src="",revision=0;
+let ru=false,light=true,accent=AUTO,local="",cover="",revision=0;
 const examples=[
  ["restaurant","Кофехана","Кофейня","TAU COFFEE","#10362f","#d9b872","M40 60H98V75Q98 103 69 103T40 75ZM98 64Q124 64 111 80L98 84M39 112H110M60 50q-7-6 0-14M77 50q-7-6 0-14"],
  ["detailing","Детейлинг","Детейлинг","DRIVE STUDIO","#a42234","#fff","M24 90l10-23 16-19h50l16 19 10 23v12H24ZM34 67h82M38 82h15m44 0h15M32 102v8m86-8v8"],
@@ -70,7 +70,7 @@ const examples=[
  ["universal","Басқа сала","Другая сфера","ASTANA","","",""]
 ];
 const read=(kk,rus)=>ru?rus:kk;
-const update=designer(el("sample"),color=>{accent=color;render()});
+const update=designer(el("sample"),color=>{accent=color;render()},photo=>{if(photo!==undefined){cover=photo;render()}});
 const paintImage=new Image();
 function render(reset=false){
  const [type,,,title,bg,stroke,path]=examples[el("category").selectedIndex];
@@ -90,14 +90,14 @@ function render(reset=false){
  el("picker").parentElement.hidden=accent===AUTO;
  if(accent!==AUTO)el("picker").value=accent;
  bindLogo(paintImage,logo,(_,detected)=>paint(document.documentElement,palette(type,accent,detected,light)));
- update({name:local?read("Сіздің брендіңіз","Ваш бренд"):title,logo,type,light,accent,ru},reset);
+ update({cover,name:local?read("Сіздің брендіңіз","Ваш бренд"):title,logo,type,light,accent,ru},reset);
 }
 examples.forEach(([type,name])=>el("category").add(new Option(name,type)));
 el("category").onchange=()=>{if(!local)accent=AUTO;render(true)};
 el("lang").onclick=()=>{ru=!ru;render()};
 el("theme").onclick=()=>{light=!light;render()};
 el("picker").oninput=e=>{accent=e.target.value;render()};
-el("reset").onclick=()=>{revision++;local="";accent=AUTO;el("status").textContent="";render(true)};
+el("reset").onclick=()=>{revision++;local="";cover="";accent=AUTO;el("status").textContent="";render(true)};
 el("file").onchange=async e=>{
  const file=e.target.files[0];if(!file)return;
  e.target.value="";const id=++revision;

@@ -124,3 +124,26 @@ export function bindLogo(img,src,onChange){
   };
   img.src=src;
 }
+
+// The public profile currently has one Firestore image string. Upgrade only
+// profiles with an optional cover, retaining raw legacy logos on removal.
+const mediaTag="nfc-media-v1:";
+const validCover=photo=>typeof photo==="string"&&photo.length<=82000&&/^data:image\/(?:webp|jpeg);base64,[A-Za-z0-9+/]+={0,2}$/.test(photo);
+export function unpackImages(value){
+  const raw=typeof value==="string"?value:"";
+  if(!raw.startsWith(mediaTag))return {logo:raw,cover:""};
+  try{
+    const {logo,cover}=JSON.parse(raw.slice(mediaTag.length));
+    return {logo:typeof logo==="string"?logo:"",cover:validCover(cover)?cover:""};
+  }catch{return {logo:"",cover:""}}
+}
+export function packImages(logo,cover){
+  if(!cover)return logo;
+  if(!validCover(cover))throw new Error("invalid-cover");
+  return mediaTag+JSON.stringify({logo,cover});
+}
+export function applyCover(target,photo){
+  const active=validCover(photo);
+  target.classList.toggle("photo-cover",active);
+  target.style.setProperty("--cover",active?'url("'+photo+'")':"none");
+}
