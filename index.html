@@ -34,6 +34,23 @@ html.profile-loading .app-shell{border:0}
 #admin-dashboard .client-card{background:var(--card-bg);padding:18px}
 #admin-dashboard button,.cabinet-dialog button{min-height:44px;border-radius:12px}
 @media(prefers-reduced-motion:reduce){html.profile-loading #cloud-status:before{animation:none}}
+/* Wi-Fi details use the full line, including on narrow screens. */
+#wifi-modal>.bento-card{min-width:0;max-height:calc(100vh - 2rem);max-height:calc(100dvh - 2rem);overscroll-behavior:contain}
+#wifi-modal .themed-input.flex{display:grid;grid-template-columns:minmax(0,1fr);align-items:stretch;gap:12px}
+#wifi-modal .themed-input,#modal-wifi-title{min-width:0}
+#modal-wifi-pwd,#modal-wifi-ssid,#ui-wifi-sub{
+  white-space:pre-wrap;overflow-wrap:anywhere;word-break:normal;hyphens:none;
+  overflow:visible;text-overflow:clip;min-width:0;max-width:100%
+}
+#modal-wifi-pwd,#modal-wifi-ssid{line-height:1.45;user-select:all;-webkit-user-select:all;unicode-bidi:plaintext}
+#modal-wifi-pwd{font-variant-ligatures:none}
+#wifi-modal #copy-wifi-pwd-btn{width:100%;min-height:46px;font-size:14px;line-height:1.35;white-space:normal}
+#action-wifi-btn>div{grid-template-columns:minmax(0,1fr)}
+@media(max-width:380px){
+  #wifi-modal{padding:12px}
+  #wifi-modal>.bento-card{padding:16px}
+  #wifi-modal .my-4{margin-bottom:0}
+}
 </style>
 </head>
 
