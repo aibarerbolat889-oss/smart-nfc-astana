@@ -13,7 +13,7 @@ export function collapse(header, sheet, {logo, controls, lines, overlap=26, brea
  if(!active||!geometry)return
  const {inset,compact,expanded,delta,rows,mark,scale,top}=geometry
  const p=clamp((scrollY-top)/120)
- const opacity=clamp(1-p*1.8)
+ const opacity=clamp(1-p*2.4)
  controls.style.opacity=opacity
  controls.style.pointerEvents=opacity===0?'none':''
  controls.inert=opacity===0
@@ -22,7 +22,7 @@ export function collapse(header, sheet, {logo, controls, lines, overlap=26, brea
  const left=1-(1-p)**3
  const z=1+(44/mark.w-1)*p
  pos(logo,(18-mark.x)*left,(inset+(compact-inset-44)/2-mark.y)*p,z)
- const textProgress=p*p
+ const textProgress=p*(.52+.48*p)
  for(const r of rows){
  pos(r.el,(74-r.x)*p,(r.to-r.y)*textProgress,1+(scale-1)*p)
  }
@@ -83,3 +83,4 @@ export function classicHeader(){
  if(header&&!q('.profile-unavailable'))return collapse(header,q('.curved-sheet'),{
  logo:q('#ui-logo-img').parentElement,controls:q('.header-controls'),lines:['#ui-name','#ui-name-sub','#ui-subtitle'].map(q)})
 }
+

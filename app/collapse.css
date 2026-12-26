@@ -1,5 +1,5 @@
 /* The pin and 120px of travel stay in flow at all times. */
-.fold-root{overflow:visible!important;overflow-anchor:none}
+.fold-root{min-height:calc(100svh + 120px)!important;overflow:visible!important;overflow-anchor:none}
 .fold-pin{position:sticky;top:0;z-index:20;pointer-events:none;isolation:isolate;padding-top:env(safe-area-inset-top);box-sizing:border-box}
 .fold-pin .fold-head{position:absolute;inset:0 0 auto;pointer-events:auto;padding-top:calc(14px + env(safe-area-inset-top));overflow:visible}
 .fold-head :is(#ui-name,#ui-name-sub,#ui-subtitle,.identity h1,.identity p){width:fit-content;max-width:100%;margin-inline:auto;overflow-wrap:anywhere}
@@ -13,3 +13,4 @@
 .fold-head .identity{display:flex;flex-direction:column;align-items:center}
 .fold-head .identity .seal{flex:none}
 html:has(.fold-root){scroll-padding-top:88px}
+
