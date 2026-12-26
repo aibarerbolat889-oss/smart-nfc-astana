@@ -24,8 +24,8 @@ service cloud.firestore {
     }
     function validMenuImage(images, index) {
       return images.size() <= index || (images[index] is string
-        && (images[index].matches('^menu-[a-f0-9]{32}$') || (images[index].size() <= 120000
-        && images[index].matches('^data:image/jpeg;base64,[A-Za-z0-9+/]+=*$'))));
+        && images[index].size() <= 120000
+        && images[index].matches('^data:image/jpeg;base64,[A-Za-z0-9+/]+=*$'));
     }
 
     function validMenuImages(images) {
@@ -34,31 +34,13 @@ service cloud.firestore {
         && validMenuImage(images, 2) && validMenuImage(images, 3) && validMenuImage(images, 4);
     }
 
-    function photo(a,i) {
-      return a.size() <= i || (a[i] is string && a[i].size() <= 1500 && a[i].matches('^https://.+'));
-    }
-    function validPhotos(a) {
-      return a is list && a.size() <= 8 && photo(a,0) && photo(a,1) && photo(a,2) && photo(a,3)
-        && photo(a,4) && photo(a,5) && photo(a,6) && photo(a,7);
-    }
     function ownerEditsProfile() {
       let data = request.resource.data;
-      let links = data.get('photos', []);
-      let pages = data.get('menuImages', []);
       return data.diff(resource.data).affectedKeys().hasOnly([
-        'gisColor','design', 'order', 'photos', 'phone', 'offer', 'offerStart', 'offerEnd', 'type', 'theme', 'accent', 'logo', 'name', 'subtitle', 'gisUrl',
+        'type', 'theme', 'accent', 'logo', 'name', 'subtitle', 'gisUrl',
         'whatsapp', 'bonusText', 'menuUrl', 'menuText', 'menuCatalog', 'menuImages', 'wifiName', 'wifiPass',
         'instagramUrl', 'tiktokUrl', 'address', 'businessHours', 'infoNote', 'blocks', 'updatedAt', 'version'
       ])
-      && data.get('gisColor','#26b34b') is string && data.get('gisColor','#26b34b').matches('^#[0-9a-fA-F]{6}$')
-      && data.get('design','') is string && data.get('design','').size() <= 40
-      && data.get('phone','') is string && data.get('phone','').size() <= 30
-      && data.get('offer','') is string && data.get('offer','').size() <= 320
-      && data.get('offerStart','') is string && data.get('offerStart','').size() <= 10
-      && data.get('offerEnd','') is string && data.get('offerEnd','').size() <= 10
-      && data.get('order',[]) is list && data.get('order',[]).size() <= 6
-      && data.get('order',[]).hasOnly(['promo','review','services','social','info','gallery'])
-      && validPhotos(links)
       && data.type in ['restaurant', 'detailing', 'hotel', 'beauty', 'retail', 'fitness', 'clinic', 'universal']
       && data.theme in ['light', 'dark']
       && data.accent is string && data.accent.matches('^#[0-9a-fA-F]{6}$')
@@ -67,17 +49,15 @@ service cloud.firestore {
       && data.menuUrl is string && data.wifiName is string && data.wifiPass is string
       && data.get('menuText', '') is string && data.get('menuText', '').size() <= 10000
       && data.get('menuCatalog', '') is string && data.get('menuCatalog', '').size() <= 60000
-      && validMenuImages(pages)
+      && validMenuImages(data.get('menuImages', []))
       && data.instagramUrl is string
       && data.get('tiktokUrl', '') is string && data.get('tiktokUrl', '').size() <= 512
       && data.get('address', '') is string && data.get('address', '').size() <= 250
       && data.get('businessHours', '') is string && data.get('businessHours', '').size() <= 160
       && data.get('infoNote', '') is string && data.get('infoNote', '').size() <= 500
       && data.blocks.keys().hasOnly([
-        'showGallery','showInfo','showPromo','showPhone','showBonus', 'showRating', 'showMenu', 'showWifi', 'showInstagram', 'showTikTok', 'showWhatsapp'
+        'showBonus', 'showRating', 'showMenu', 'showWifi', 'showInstagram', 'showTikTok', 'showWhatsapp'
       ])
-      && data.blocks.get('showGallery',true) is bool && data.blocks.get('showPhone',true) is bool
-      && data.blocks.get('showInfo',true) is bool && data.blocks.get('showPromo',true) is bool
       && data.blocks.showBonus is bool && data.blocks.showRating is bool
       && data.blocks.showMenu is bool && data.blocks.showWifi is bool
       && data.blocks.get('showTikTok', true) is bool
@@ -89,36 +69,7 @@ service cloud.firestore {
       allow get: if resource == null || resource.data.get('sitePaused', false) != true
         || isAdmin() || isOwner(businessId);
       allow list, create, delete: if isAdmin();
-      allow update: if isAdmin() || (
-        (isOwner(businessId) && nextVersion()
-          && !request.resource.data.diff(resource.data).affectedKeys().hasAny(['statsEnabled','sitePaused']))
-        ? ownerEditsProfile() : false);
-    }
-
-    match /businesses/{id}/menuPages/{page} {
-      function business() { return /databases/$(database)/documents/businesses/$(id); }
-      function prior() { return /databases/$(database)/documents/previousProfiles/$(id); }
-      allow get: if isAdmin() || isOwner(id) ||
-        (get(business()).data.get('sitePaused',false) != true && page in get(business()).data.get('menuImages',[]));
-      allow create: if (isAdmin() || isOwner(id)) && page.matches('^menu-[a-f0-9]{32}$')
-        && page in getAfter(business()).data.menuImages
-        && request.resource.data.keys().hasOnly(['image']) && request.resource.data.image is string
-        && request.resource.data.image.size() <= 900000
-        && request.resource.data.image.matches('^data:image/(jpeg|webp);base64,[A-Za-z0-9+/]+=*$');
-      allow delete: if isAdmin() || (isOwner(id) && page in get(prior()).data.get('menuImages',[])
-        && !(page in getAfter(business()).data.get('menuImages',[]))
-        && !(page in getAfter(prior()).data.get('menuImages',[])));
-    }
-    match /businesses/{id}/metrics/{event} {
-      function enabled() {
-        return get(/databases/$(database)/documents/businesses/$(id)).data.get('statsEnabled',false) == true;
-      }
-      allow read: if (isAdmin() || isOwner(id)) && enabled();
-      allow create: if enabled() && get(/databases/$(database)/documents/businesses/$(id)).data.get('sitePaused',false) != true
-        && event.matches('^[0-9a-f]{32}$')
-        && request.resource.data.keys().size() == 1
-        && request.resource.data.keys().hasOnly(['view','menu','wifi','gis','wa','ig','tt','call'])
-        && request.resource.data.values()[0] == request.time;
+      allow update: if isAdmin() || (isOwner(businessId) && nextVersion() && ownerEditsProfile());
     }
 
     match /businessOwners/{businessId} {
