@@ -51,4 +51,5 @@ await writeFile(
     .replace('start.js"', "start.js?v=" + rev + '"')
     .replace('collapse.css"', "collapse.css?v=" + rev + '"'),
 );
-await cp("404.html", dir + "/404.html");
+await cp("error.html", dir + "/error.html");
+

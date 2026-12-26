@@ -295,15 +295,16 @@ async function open(id, duplicate = false) {
   }
 }
 export async function showLinks(id) {
+  const guestUrl = "https://smartnfc.pages.dev/" + encodeURIComponent(id);
   const d = modal(
     "NFC / QR",
-    `<small>ID · ${esc(id)}</small>${btn("id", tr("ID көшіру", "Копировать ID", "Copy ID"))}<label>NFC<input readonly value="${esc(link(id))}"></label>${btn("guest", tr("Сілтемені көшіру", "Копировать ссылку", "Copy link"), "primary")}<div class="qr"></div>${btn("owner", tr("Кабинет сілтемесін көшіру", "Копировать ссылку на кабинет", "Copy login link"))}`,
+    `<small>ID · ${esc(id)}</small>${btn("id", tr("ID көшіру", "Копировать ID", "Copy ID"))}<label>NFC<input readonly value="${esc(guestUrl)}"></label>${btn("guest", tr("Сілтемені көшіру", "Копировать ссылку", "Copy link"), "primary")}<div class="qr"></div>${btn("owner", tr("Кабинет сілтемесін көшіру", "Копировать ссылку на кабинет", "Copy login link"))}`,
   );
   for (const k of ["id", "guest", "owner"])
-    action(k, () => copy(k === "id" ? id : link(id, k === "owner")), d);
+    action(k, () => copy(k === "id" ? id : k === "owner" ? link(id, true) : guestUrl), d);
   try {
     const { renderLink } = await import("../wifi-qr.js");
-    $(".qr", d).innerHTML = qr(renderLink(link(id)), id);
+    $(".qr", d).innerHTML = qr(renderLink(guestUrl), id);
   } catch {
     $(".qr", d).textContent = failed();
   }
