@@ -1,0 +1,17 @@
+{
+  "name": "smart-nfc-astana",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node tests/wifi-qr.mjs",
+    "test:header": "node tests/header.cjs classic long preset",
+    "test:access": "node tests/access.cjs"
+  },
+  "devDependencies": {
+    "@firebase/rules-unit-testing": "3.0.4",
+    "firebase": "10.12.2",
+    "esbuild": "0.28.2",
+    "playwright-core": "1.66.1"
+  }
+}

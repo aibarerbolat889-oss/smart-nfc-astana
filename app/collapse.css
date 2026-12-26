@@ -1,16 +1,87 @@
 /* The pin and 120px of travel stay in flow at all times. */
-.fold-root{min-height:calc(100svh + 120px)!important;overflow:visible!important;overflow-anchor:none}
-.fold-pin{position:sticky;top:0;z-index:20;pointer-events:none;isolation:isolate;padding-top:env(safe-area-inset-top);box-sizing:border-box}
-.fold-pin .fold-head{position:absolute;inset:0 0 auto;pointer-events:auto;padding-top:calc(14px + env(safe-area-inset-top));overflow:visible}
-.fold-head :is(#ui-name,#ui-name-sub,#ui-subtitle,.identity h1,.identity p){width:fit-content;max-width:100%;margin-inline:auto;overflow-wrap:anywhere}
-.fold-head :is(#ui-name,#ui-name-sub,#ui-subtitle,.relative,.seal,.identity h1,.identity p){transform-origin:0 0;will-change:transform;transition:none}
-.fold-root>.fold-sheet{margin-top:120px;position:relative;isolation:isolate;will-change:transform}
-.fold-sheet:before{content:"";position:absolute;z-index:-1;inset:auto 0 100%;height:var(--head-height);background:var(--head-bg);transform:translateY(var(--lip));clip-path:inset(calc(100% - var(--lip) - 1px) 0 0);pointer-events:none}
-.fold-root .fold-head .waves{width:100%;left:0}
-.fold-root .fold-head .header-controls{will-change:opacity,transform}
-.fold-root .fold-head>.relative{width:96px;height:96px}
-.fold-root .fold-head #ui-logo-img,.fold-root .fold-head #ui-logo-monogram{width:100%;height:100%}
-.fold-head .identity{display:flex;flex-direction:column;align-items:center}
-.fold-head .identity .seal{flex:none}
-html:has(.fold-root){scroll-padding-top:88px}
-
+.fold-root {
+  min-height: calc(100svh + 120px) !important;
+  overflow: visible !important;
+  overflow-anchor: none;
+}
+.fold-pin {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  pointer-events: none;
+  isolation: isolate;
+  padding-top: env(safe-area-inset-top);
+  box-sizing: border-box;
+}
+.fold-pin .fold-head {
+  position: absolute;
+  inset: 0 0 auto;
+  pointer-events: auto;
+  padding-top: calc(14px + env(safe-area-inset-top));
+  overflow: visible;
+}
+.fold-head
+  :is(#ui-name, #ui-name-sub, #ui-subtitle, .identity h1, .identity p) {
+  width: fit-content;
+  max-width: 100%;
+  margin-inline: auto;
+  overflow-wrap: anywhere;
+}
+.fold-head
+  :is(
+    #ui-name,
+    #ui-name-sub,
+    #ui-subtitle,
+    .relative,
+    .seal,
+    .identity h1,
+    .identity p
+  ) {
+  transform-origin: 0 0;
+  will-change: transform;
+  transition: none;
+}
+.fold-root > .fold-sheet {
+  margin-top: 120px;
+  position: relative;
+  isolation: isolate;
+  will-change: transform;
+}
+.fold-sheet:before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: auto 0 100%;
+  height: var(--head-height);
+  background: var(--head-bg);
+  transform: translateY(var(--lip));
+  clip-path: inset(calc(100% - var(--lip) - 1px) 0 0);
+  pointer-events: none;
+}
+.fold-root .fold-head .waves {
+  width: 100%;
+  left: 0;
+}
+.fold-root .fold-head .header-controls {
+  will-change: opacity, transform;
+}
+.fold-root .fold-head > .relative {
+  width: 96px;
+  height: 96px;
+}
+.fold-root .fold-head #ui-logo-img,
+.fold-root .fold-head #ui-logo-monogram {
+  width: 100%;
+  height: 100%;
+}
+.fold-head .identity {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.fold-head .identity .seal {
+  flex: none;
+}
+html:has(.fold-root) {
+  scroll-padding-top: 88px;
+}

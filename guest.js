@@ -1,4 +1,11 @@
-import{bindLogo as Se,paint as Ie,palette as Te,unpackImages as Be,applyCover as je}from"./brand.js?v=34ad4894d01c";/*! Icons from Microsoft Fluent UI.
+import {
+  bindLogo as Se,
+  paint as Ie,
+  palette as Te,
+  unpackImages as Be,
+  applyCover as je,
+} from "./brand.js?v=34ad4894d01c";
+/*! Icons from Microsoft Fluent UI.
     MIT License
 
     Copyright (c) Microsoft Corporation.
@@ -20,7 +27,1505 @@ import{bindLogo as Se,paint as Ie,palette as Te,unpackImages as Be,applyCover as
     LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
     OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
     SOFTWARE
-WhatsApp icon from Simple Icons. */function ze(e,n=null){let t,i;function a(){clearTimeout(t),history.state?.nfcGuard||history.pushState({nfcGuard:!0},"")}function o(){!n||!window.CloseWatcher||(n.classList.contains("hidden")?(i?.destroy(),i=null):!i&&!document.querySelector("dialog[open]")&&(i=new CloseWatcher,i.onclose=()=>{i=null,document.querySelector("dialog[open]")||e(),setTimeout(o,0)}))}n&&(new MutationObserver(o).observe(n,{attributes:!0,attributeFilter:["class"]}),document.addEventListener("close",o,!0));for(let m of["pointerup","keydown","click","input"])document.addEventListener(m,g=>{g.isTrusted&&a()},!0);window.addEventListener("pagehide",()=>clearTimeout(t)),window.addEventListener("popstate",m=>{m.state?.nfcGuard||(e()?history.forward():t=setTimeout(a,2400))})}var ce={restaurant:["🍽️","Мәзір және баға","Тағамдар мен сусындар","Меню и цены","Блюда и напитки"],detailing:["🚘","Қызметтер мен бағалар","Автожуу және күтім түрлері","Услуги и цены","Мойка и уход за авто"],hotel:["🛏️","Бөлмелер мен бағалар","Бөлме түрлері және тұру шарттары","Номера и цены","Типы номеров и условия проживания"],beauty:["✂️","Қызметтер мен бағалар","Қызмет түрлері мен портфолио","Услуги и цены","Виды услуг и портфолио"],retail:["🛍️","Тауарлар каталогы","Тауарлар мен бағалар","Каталог товаров","Ассортимент и цены"],fitness:["🏋️","Жаттығу кестесі","Жаттығулар, бағалар және портфолио","Расписание тренировок","Занятия, цены и портфолио"],clinic:["🩺","Қабылдау және бағалар","Дәрігерлер мен қызметтер","Приём и цены","Специалисты и услуги"],universal:["📋","Қызметтер мен бағалар","Ұсыныстар мен ақпарат","Услуги и цены","Предложения и информация"]};function De(e,n="kk"){let[t,i,a,o,m]=Object.hasOwn(ce,e)?ce[e]:ce.universal;return n==="ru"?{icon:t,title:o,description:m}:{icon:t,title:i,description:a}}var ue={restaurant:[["Тапсырыс берген тағамның дәмі ұнады.","Мне понравился вкус заказанного блюда."],["Мәзірден өзіме ұнайтын тағамды оңай таптым.","В меню легко нашлось блюдо по моему вкусу."],["Тапсырысты көп күтпедім.","Заказ принесли быстро."],["Қызметкерлер мәзірден таңдауға көмектесті.","Сотрудники помогли выбрать блюдо из меню."],["Залда отыру жайлы болды.","В зале было приятно посидеть."],["Тағам мен сусынның үйлесімі ұнады.","Понравилось сочетание еды и напитка."],["Порция көлемі көңілімнен шықты.","Размер порции меня устроил."],["Қызмет көрсету сыпайы болды.","Обслуживание было вежливым."],["Десерт дәмді болды.","Десерт оказался вкусным."],["Мәзірдегі бағалар түсінікті көрсетілген.","Цены в меню указаны понятно."]],detailing:[["Жуғаннан кейін көлік таза болды.","После мойки машина была чистой."],["Салонды мұқият тазалағаны ұнады.","Понравилось, как тщательно почистили салон."],["Көлікті тапсыру және алып кету оңай болды.","Машину было удобно сдать и забрать."],["Көлікті келісілген уақытта алдым.","Машину удалось забрать в согласованное время."],["Қызмет бағасын алдын ала түсіндірді.","Стоимость услуги объяснили заранее."],["Әйнектер таза, із қалмаған.","Стёкла чистые, без разводов."],["Кузовды өңдеу нәтижесі ұнады.","Понравился результат обработки кузова."],["Ыңғайлы уақытқа оңай жазылдым.","Удалось легко записаться на удобное время."],["Күту орны жайлы болды.","В зоне ожидания было удобно."],["Маман қандай жұмыс жасалғанын түсіндірді.","Мастер объяснил, какие работы выполнил."]],hotel:[["Қонақүйге жылдам тіркелдім.","Заселение прошло быстро."],["Бөлме жайлы болды.","В номере было удобно."],["Бөлменің тазалығы ұнады.","Понравилась чистота номера."],["Түнде тыныш болды.","Ночью было тихо."],["Қонақүйдің орналасуы маған ыңғайлы болды.","Расположение отеля мне подошло."],["Таңғы ас ұнады.","Завтрак мне понравился."],["Қызметкерлер сұрағыма тез жауап берді.","Сотрудники быстро ответили на мой вопрос."],["Бөлме брондау оңай болды.","Забронировать номер было легко."],["Бөлмеде қажет заттар болды.","В номере было всё, что мне понадобилось."],["Бағаға не кіретінін алдын ала түсіндірді.","Заранее объяснили, что входит в стоимость."]],beauty:[["Маман қалаған нәтижемді алдын ала сұрады.","Мастер заранее уточнил, какой результат мне нужен."],["Алған қызметімнің нәтижесі ұнады.","Результат услуги мне понравился."],["Маман жұмыс барысында не істейтінін түсіндірді.","В процессе мастер объяснял свои действия."],["Өзіме ыңғайлы уақытқа жазыла алдым.","Нашлось удобное для меня время."],["Жұмыс орны жинақы әрі таза болды.","Рабочее место было чистым и аккуратным."],["Қызмет келісілген уақытта аяқталды.","Услугу завершили в согласованное время."],["Кейінгі күтім бойынша түсінікті кеңес берді.","Дали понятный совет по дальнейшему уходу."],["Салонда отыру жайлы болды.","В салоне было комфортно."],["Бағасын қызмет басталмай тұрып білдім.","Стоимость была известна до начала услуги."],["Маман жұмысын ұқыпты орындады.","Мастер работал аккуратно."]],retail:[["Іздеген тауарымды таптым.","Удалось найти нужный товар."],["Өзіме лайық нұсқаны таңдауға ассортимент жеткілікті болды.","Ассортимента хватило, чтобы выбрать подходящий вариант."],["Кеңесші таңдауға көмектесті.","Консультант помог с выбором."],["Бағалар анық көрсетілген.","Цены указаны понятно."],["Төлем оңай өтті.","Оплата прошла без затруднений."],["Кассада көп күтпедім.","На кассе долго ждать не пришлось."],["Қажет бөлімді оңай таптым.","Нужный отдел нашёлся быстро."],["Алған тауарым күткеніме сай болды.","Покупка оправдала мои ожидания."],["Тапсырысты алып кету ыңғайлы болды.","Забрать заказ было удобно."],["Тауар туралы сұрақтарыма жауап алдым.","На мои вопросы о товаре ответили."]],fitness:[["Жаттығу форматы маған ұнады.","Мне понравился формат тренировки."],["Қажет жаттығу жабдығы қолжетімді болды.","Нужное оборудование было доступно."],["Жаттықтырушы тапсырманы түсінікті түсіндірді.","Тренер понятно объяснил упражнения."],["Сабақ кестесінен ыңғайлы уақыт таптым.","Нашлось удобное время в расписании."],["Киім ауыстыратын бөлме ыңғайлы болды.","Раздевалкой было удобно пользоваться."],["Сабаққа жазылу оңай болды.","Записаться на занятие было легко."],["Жаттығуға орын жеткілікті болды.","Для тренировки было достаточно места."],["Залда тазалық сақталған.","В зале было чисто."],["Абонемент шарттарын түсінікті түсіндірді.","Условия абонемента объяснили понятно."],["Қызметкерлер залды бағдарлауға көмектесті.","Сотрудники помогли сориентироваться в зале."]],clinic:[["Қабылдауға ыңғайлы уақытқа жазылдым.","Удалось записаться на удобное время."],["Тіркеу орнында сұрағыма жауап берді.","На стойке регистрации ответили на мой вопрос."],["Қабылдауға дер кезінде кірдім.","На приём удалось попасть вовремя."],["Мекемені оңай таптым.","Клинику было легко найти."],["Күту орны жайлы болды.","В зоне ожидания было удобно."],["Қызмет бағасын түсінікті түсіндірді.","Стоимость услуги объяснили понятно."],["Маманмен сөйлесу ыңғайлы болды.","Общение со специалистом было комфортным."],["Клиникада тазалық сақталған.","В клинике было чисто."],["Жұмыс кестесі маған ыңғайлы болды.","График работы мне подошёл."],["Қабылдау тәртібі алдын ала түсінікті болды.","Порядок приёма был понятен заранее."]],universal:[["Алған қызметім көңілімнен шықты.","Полученная услуга мне понравилась."],["Қызмет нәтижесі күткеніме сай болды.","Результат оправдал мои ожидания."],["Қызметкерлермен сөйлесу ыңғайлы болды.","Общение с сотрудниками было комфортным."],["Бағасы мен шарттарын анық түсіндірді.","Цену и условия объяснили ясно."],["Көп күтпей қызмет алдым.","Услугу оказали без долгого ожидания."],["Мекемені табу оңай болды.","Заведение было легко найти."],["Алдын ала жазылу ыңғайлы болды.","Предварительная запись была удобной."],["Іші таза және жайлы болды.","В помещении было чисто и комфортно."],["Қажет ақпаратты оңай таптым.","Нужную информацию было легко найти."],["Өтінішіме мұқият қарады.","К моей просьбе отнеслись внимательно."]]},me=[["Рақмет!","Спасибо!"],["Жақсы әсер қалды.","Хорошее впечатление."],["Тағы келер едім.","Приду ещё."],["Келгеніме ризамын.","Визитом доволен."],["Бәрі көңілімнен шықты.","Всё понравилось."],["Қайта баруды ойлаймын.","Планирую вернуться."],["Ұсына аламын.","Могу рекомендовать."],["Келгеніме өкінбедім.","Не зря зашёл."],["Жақсы жер екен.","Приятное место."],["Есіме сақтап қоямын.","Возьму на заметку."]];function Ne(e=Math.random){let n=me.map((t,i)=>i);return n.slice(0,3).map(()=>[n.splice(Math.floor(e()*n.length),1)[0],Math.floor(e()*me.length)])}function Re(e,n,t){let i=n==="ru"?1:0,a=Object.hasOwn(ue,e)?ue[e]:ue.universal;return t.map(([o,m])=>`${a[o][i]} ${me[m][i]}`)}function Z(e){try{let n=new URL(e);return["http:","https:"].includes(n.protocol)&&!n.username&&!n.password?n.href:""}catch{return""}}function Pe(e){let n=Z(e);if(!n)return"";let t=new URL(n);return t.protocol==="https:"&&/(^|\.)tiktok\.com$/.test(t.hostname)?n:""}function ne(e){let n=(e||"").replace(/\D/g,"");return/^[1-9]\d{7,14}$/.test(n)?n:""}function Oe(e,n=""){let t=Z(e);if(!t)return{};let i=new URL(t);if(!/(^|\.)2gis\.(kz|ru|com|ae|kg|uz|by)$/.test(i.hostname))return{};let a=i.pathname.split("/")[1],o=i.pathname.match(/\/firm\/(\d+)(?:\/|$)/)||i.pathname.match(/\/geo\/(700\d+)(?:\/|$)/);if(!o||!/^[a-z0-9-]+$/i.test(a))return{preferredUrl:t};let m=`/${a}/firm/${o[1]}/tab/reviews/addreview`,g=`https://${i.hostname}${m}`;return{preferredUrl:/Android/i.test(n)?`intent://${i.hostname}${m}#Intent;scheme=https;package=ru.dublgis.dgismobile;S.browser_fallback_url=${encodeURIComponent(g)};end`:g,webReviewUrl:g}}function xe(e){if(typeof e!="string"||!e||e.length>6e4)return[];try{let n=JSON.parse(e);return Array.isArray(n)?n.flatMap(t=>{if(typeof t?.name!="string"||!t.name.trim()||!Array.isArray(t.items))return[];let i=t.items.filter(a=>typeof a?.name=="string"&&a.name.trim()&&Number.isSafeInteger(a.price)&&a.price>=0&&a.price<=999999999);return i.length?[{name:t.name,items:i}]:[]}):[]}catch{return[]}}var Ue=5,Fe=9e5,ie=e=>typeof e=="string"&&/^menu-[a-f0-9]{32}$/.test(e),ve=e=>typeof e=="string"&&e.length<=Fe&&Qe.test(e),Qe=/^data:image\/jpeg;base64,[a-z0-9+/]+=*$/i;function we(e){return Array.isArray(e)?e.slice(0,Ue).filter(n=>ie(n)||ve(n)):[]}var K={LANG:"smart_nfc_user_lang_v1",THEME:"smart_nfc_user_theme_v1"};function ye(){return window.matchMedia&&window.matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"}function He(){try{let e=localStorage.getItem(K.THEME);if(e==="light"||e==="dark")return e}catch{}return ye()}function qe(){try{let e=localStorage.getItem(K.LANG);if(e==="ru"||e==="kk")return e}catch{}return"kk"}var Ge="smart-nfc-astana",ge="nfc_universal_active_v3",$={type:"restaurant",theme:"dark",accent:"#D4AF37",logo:"",name:"QAZAQ COFFEE & KITCHEN",subtitle:"Кофехана & Мейрамхана • Астана",gisUrl:"https://2gis.kz/astana",whatsapp:"",bonusText:"2GIS-те 5 жұлдыз қойып, экранды көрсетіңіз — тегін кофе немесе 10% жеңілдік алыңыз!",menuUrl:"",wifiName:"",wifiPass:"",instagramUrl:"https://www.instagram.com/"};function ke(){return window.location.hostname.endsWith(".pages.dev")}function Me(){return ke()?/^\/([a-z0-9_-]+)\/?$/i.exec(window.location.pathname)?.[1]??null:null}function Ve(){let e=new URLSearchParams(window.location.search);return e.has("id")||e.has("cfg")?null:e.has("owner")?"owner":Me()?null:"admin"}function pe(){let e=new URLSearchParams(window.location.search),n=Ve()==="owner"?e.get("owner"):e.get("id")??(e.has("cfg")?null:Me());return n===null?"default":/^[a-z0-9_-]+$/i.test(n)?n.toLowerCase():null}function Xe(e,n=!1){let t=new URL(window.location.href);return t.search="",t.hash="",ke()&&(t.pathname=n?"/":"/"+e,!n)||t.searchParams.set(n?"owner":"id",e),t.href}var ae={showBonus:!0,showRating:!0,showMenu:!0,showWifi:!0,showInstagram:!0,showTikTok:!0,showWhatsapp:!0};function We(e){l.userTheme=e;try{localStorage.setItem(K.THEME,e)}catch{}}function Ye(e){l.lang=e==="ru"?"ru":"kk";try{localStorage.setItem(K.LANG,l.lang)}catch{}}var l={config:{...$,blocks:{...ae}},lang:qe(),userTheme:He(),selectedRating:0,selectedFeedbackTags:new Set,editorRole:null,uploadedDataUrlLogo:""};function Le(e){return{...ae,...e&&typeof e=="object"?e:{}}}function Je(e){return typeof e!="number"?{...ae}:{showBonus:!!(e&1),showRating:!!(e&2),showMenu:!!(e&4),showWifi:!!(e&8),showInstagram:!!(e&16),showWhatsapp:!!(e&32)}}function Ze(e){return!e||typeof e!="object"?{}:"n"in e||"t"in e?{type:e.t==="d"?"detailing":"restaurant",theme:e.m==="l"?"light":"dark",accent:e.a||$.accent,logo:e.l||"",name:e.n||$.name,subtitle:e.s||"",gisUrl:e.g||$.gisUrl,whatsapp:e.w||"",bonusText:e.b||"",menuUrl:e.u||"",wifiName:e.wn||"",wifiPass:e.wp||"",instagramUrl:e.i||"",blocks:"k"in e?Je(e.k):{...ae}}:{...e,blocks:Le(e.blocks)}}function Ke(e){let n=e.replace(/-/g,"+").replace(/_/g,"/");for(;n.length%4;)n+="=";let t=atob(n),i=new Uint8Array(t.length);for(let a=0;a<t.length;a++)i[a]=t.charCodeAt(a);return Ze(JSON.parse(new TextDecoder().decode(i)))}function $e(e,n){let t=e==="default"?n:{accent:n.accent};try{localStorage.setItem(`${ge}_${e}`,JSON.stringify(t))}catch{}}function _e(){let e=pe();try{let t=localStorage.getItem(`${ge}_${e}`)||(e==="default"?localStorage.getItem(ge):null);if(t){let i=JSON.parse(t);l.config=oe(i);return}}catch(t){console.warn("localStorage оқу қатесі:",t)}let n=new URLSearchParams(window.location.search).get("cfg");if(n)try{let t=Ke(n);l.config=oe(t)}catch(t){console.error("URL cfg декодтау қатесі:",t)}}function oe(e){return{...$,...e,blocks:Le(e.blocks)}}var Ae={kk:{bonusBadge:"Арнайы ұсыныс",rateTitle:"Қызметті бағалаңыз",rateSub:"Сіздің пікіріңіз бізге күн сайын жақсаруға көмектеседі",pickStar:"Жұлдызшаны таңдаңыз ↑",yourRatingLow:e=>`Сіздің бағаңыз: ${e} ★ (Пікір жазу үшін басыңыз)`,yourRatingHigh:e=>`Керемет! Сіздің бағаңыз: ${e} ★`,modalRatingLow:e=>`Таңдалған баға: ${e} ★`,modalRatingHigh:e=>`Бағаңыз: ${e} ★`,modalReviewTitle:"Қызметті бағалау",modalReviewSub:"Пікіріңіз біз үшін өте маңызды",lowTitle:"Қызметімізді жақсартуға көмектесіңіз",lowSub:"Пікіріңізді WhatsApp арқылы жібере аласыз.",tags:["Қызмет көрсету","Сапа","Тазалық","Күту уақыты"],msgPlaceholder:"Ұсынысыңызды немесе ескертуіңізді осында жазыңыз...",waBtn:"WhatsApp арқылы жіберу",waCardTitle:"WhatsApp",waCardDesc:"Чатты ашу",waGreeting:(e,n)=>`Сәлеметсіз бе! "${e}" мекемесіне кері байланыс${n?` (${n}★)`:""}:`,waCategory:"Санаты",waDefaultMsg:"Қызмет көрсету бойынша ескертуім бар.",copyReview:"Көшіру",gisBtn:"2GIS-те пікір қалдыру",gisWebBtn:"Браузерде ашу",copiedBtn:"Көшірілді! ✓",copiedToast:"Көшірілді! ✓",wifiTitle:"Wi-Fi-ға қосылу",wifiSub:e=>`Тегін интернет • ${e}`,wifiNoPass:"Құпиясөзсіз",wifiQrHint:"Камерамен QR-кодты сканерлеңіз немесе құпиясөзді көшіріңіз",wifiSsidLabel:"Желі атауы (Wi-Fi):",wifiPwdLabel:"Құпиясөз:",wifiCopyBtn:"Құпиясөзді көшіру",igTitle:"Instagram парақшамыз",igDesc:"Жаңалықтар, акциялар және фотолар"},ru:{bonusBadge:"Специальное предложение",rateTitle:"Оцените сервис",rateSub:"Ваш отзыв помогает нам становиться лучше каждый день",pickStar:"Выберите оценку ↑",yourRatingLow:e=>`Ваша оценка: ${e} ★ (Нажмите, чтобы написать отзыв)`,yourRatingHigh:e=>`Отлично! Ваша оценка: ${e} ★`,modalRatingLow:e=>`Выбранная оценка: ${e} ★`,modalRatingHigh:e=>`Ваша оценка: ${e} ★`,modalReviewTitle:"Оценка качества",modalReviewSub:"Ваше мнение очень важно для нас",lowTitle:"Помогите нам улучшить сервис",lowSub:"Вы можете отправить отзыв в WhatsApp.",tags:["Обслуживание","Качество","Чистота","Время ожидания"],msgPlaceholder:"Напишите здесь ваше пожелание или замечание...",waBtn:"Отправить в WhatsApp",waCardTitle:"WhatsApp",waCardDesc:"Открыть чат",waGreeting:(e,n)=>`Здравствуйте! Обратная связь по заведению "${e}"${n?` (${n}★)`:""}:`,waCategory:"Категория",waDefaultMsg:"Есть замечание по качеству обслуживания.",copyReview:"Копировать",gisBtn:"Оставить отзыв в 2GIS",gisWebBtn:"Открыть в браузере",copiedBtn:"Скопировано! ✓",copiedToast:"Скопировано! ✓",wifiTitle:"Подключиться к Wi-Fi",wifiSub:e=>`Бесплатный интернет • ${e}`,wifiNoPass:"Без пароля",wifiQrHint:"Отсканируйте QR-код камерой или скопируйте пароль",wifiSsidLabel:"Название сети (Wi-Fi):",wifiPwdLabel:"Пароль:",wifiCopyBtn:"Скопировать пароль",igTitle:"Наш Instagram",igDesc:"Новости, акции и фотографии"}};function j(){return Ae[l.lang]||Ae.kk}function Ee(e,n){let t=(e||"#D4AF37").replace("#","");if(t.length!==6)return`rgba(212, 175, 55, ${n})`;let[i,a,o]=[0,2,4].map(m=>parseInt(t.substring(m,m+2),16));return`rgba(${i}, ${a}, ${o}, ${n})`}function et(e){let n=(e||"#D4AF37").replace("#","");if(n.length!==6)return"#09090B";let[t,i,a]=[0,2,4].map(o=>parseInt(n.substring(o,o+2),16));return(.299*t+.587*i+.114*a)/255>.6?"#09090B":"#FFFFFF"}function tt(e){let n=(e||"МЕКЕМЕ АТАУЫ").trim(),t=n.split(/\s+/).filter(Boolean);return t.length<=1?{main:n,sub:""}:{main:t[0],sub:t.slice(1).join(" ")}}function Ce(e,n){let t=document.documentElement,i=e==="light"?"light":"dark";t.setAttribute("data-theme",i);let a=/^#[0-9A-Fa-f]{6}$/.test(n)?n:"#D4AF37";t.style.setProperty("--accent",a),t.style.setProperty("--accent-soft",Ee(a,i==="light"?.12:.15)),t.style.setProperty("--accent-border",Ee(a,.42)),t.style.setProperty("--accent-contrast",et(a));let o=document.getElementById("public-theme-toggle-btn");o&&(o.textContent=i==="light"?"🌙":"☀️")}function re(e){let n=document.getElementById("toast-notification");n.textContent=e,n.classList.remove("hidden"),clearTimeout(window._toastTimer),window._toastTimer=setTimeout(()=>n.classList.add("hidden"),2400)}function se(e,n,t){let i=j(),a=()=>{re(i.copiedToast),n?.()},o=()=>{let m=document.createElement("textarea");m.value=e,m.style.cssText="position:fixed;opacity:0;",(document.querySelector("dialog[open]")||document.body).appendChild(m),m.select();let g=!1;try{g=document.execCommand("copy")}catch{}finally{m.remove()}g?a():t?.()};if(navigator.clipboard?.writeText)try{navigator.clipboard.writeText(e).then(a,o)}catch{o()}else o()}function nt(e){let n=(e||"NFC").trim().split(/\s+/).filter(Boolean);return n.length>=2?(n[0][0]+n[1][0]).toUpperCase():(n[0]||"NF").substring(0,2).toUpperCase()}function it(){let e=l.lang==="ru";document.documentElement.lang=e?"ru":"kk";let n=document.getElementById("lang-kk-btn"),t=document.getElementById("lang-ru-btn");n.setAttribute("aria-pressed",String(!e)),t.setAttribute("aria-pressed",String(e))}function at(){let e=document.getElementById("quick-tags-container");if(!e)return;let n=j();e.innerHTML="",n.tags.forEach(t=>{let i=document.createElement("button");i.type="button",i.dataset.tag=t;let a=l.selectedFeedbackTags.has(t);i.className=`quick-tag-btn text-xs font-medium px-3 py-1.5 rounded-xl border transition ${a?"accent-soft-bg accent-text":""}`,i.style.borderColor="var(--modal-border)",a||(i.style.color="var(--modal-sub)"),i.textContent=t,i.addEventListener("click",()=>{let o=l.selectedFeedbackTags.has(t);o?l.selectedFeedbackTags.delete(t):l.selectedFeedbackTags.add(t),i.classList.toggle("accent-soft-bg",!o),i.classList.toggle("accent-text",!o),i.style.color=o?"var(--modal-sub)":""}),e.appendChild(i)})}function le(){let e=l.config,n=e.blocks||{},t=j(),i=l.userTheme||e.theme||"dark";Ce(i,e.accent),it();let a=De(e.type,l.lang);document.title=`${e.name} — Smart NFC`;let o=document.getElementById("ui-logo-img"),m=document.getElementById("ui-logo-monogram");m.textContent=nt(e.name);const g=Be(e.logo);je(document.querySelector(".header-backdrop"),g.cover),Se(o,g.logo.trim(),(A,F)=>{o.classList.toggle("hidden",!A),m.classList.toggle("hidden",A),Ie(document.documentElement,Te(e.type,e.accent,F,i==="light"))});let b=tt(e.name);document.getElementById("ui-name").textContent=b.main;let f=document.getElementById("ui-name-sub");b.sub?(f.textContent=b.sub,f.classList.remove("hidden")):f.classList.add("hidden"),document.getElementById("ui-subtitle").textContent=e.subtitle||"";let s=n.showBonus!==!1&&!!e.bonusText?.trim(),h=n.showRating!==!1;if(document.getElementById("ui-bonus-badge").textContent=t.bonusBadge,document.getElementById("ui-bonus-text").textContent=e.bonusText||"",document.getElementById("ui-bonus-card").classList.toggle("hidden",!s),document.getElementById("ui-rating-card").classList.toggle("hidden",!h),document.getElementById("ui-feedback-card").classList.toggle("hidden",!h&&!s),document.getElementById("ui-rate-title").textContent=t.rateTitle,document.getElementById("ui-rate-sub").textContent=t.rateSub,l.selectedRating>0){let A=l.selectedRating<=3;document.getElementById("rating-status").textContent=A?t.yourRatingLow(l.selectedRating):t.yourRatingHigh(l.selectedRating),document.getElementById("modal-rating-status").textContent=A?t.modalRatingLow(l.selectedRating):t.modalRatingHigh(l.selectedRating)}else document.getElementById("rating-status").textContent=t.pickStar;document.getElementById("modal-review-title").textContent=t.modalReviewTitle,document.getElementById("modal-review-sub").textContent=t.modalReviewSub,document.getElementById("ui-low-title").textContent=t.lowTitle,document.getElementById("ui-low-sub").textContent=t.lowSub,document.getElementById("private-message-input").placeholder=t.msgPlaceholder,document.getElementById("ui-wa-btn-text").textContent=t.waBtn,document.getElementById("ui-wa-card-title").textContent=t.waCardTitle,document.getElementById("ui-wa-card-desc").textContent=t.waCardDesc,document.getElementById("ui-gis-btn-text").textContent=t.gisBtn;let w=document.getElementById("action-menu-btn"),E=!!(typeof e.menuText=="string"&&e.menuText.trim()||J||we(e.menuImages).length||xe(e.menuCatalog).length),R=Z(e.menuUrl);w.classList.toggle("hidden",n.showMenu===!1||!(E||R));let T=document.getElementById("ui-gis-btn"),{preferredUrl:U,webReviewUrl:v}=Oe(e.gisUrl,navigator.userAgent);U?T.href=U:T.removeAttribute("href"),T.classList.toggle("hidden",!U);let M=document.getElementById("gis-direct-link");M.textContent=l.lang==="ru"?"Оставить отзыв в 2ГИС":"2GIS-те пікір қалдыру",M.classList.toggle("hidden",!U);let y=document.getElementById("ui-gis-web-btn");v?y.href=v:y.removeAttribute("href"),y.classList.toggle("hidden",!v||!/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)),y.textContent=t.gisWebBtn,document.getElementById("send-wa-feedback-btn").disabled=!ne(e.whatsapp),document.getElementById("ui-menu-title").textContent=a.title,document.getElementById("ui-menu-desc").textContent=a.description,document.getElementById("ui-wifi-title").textContent=t.wifiTitle,document.getElementById("modal-wifi-title").innerHTML=`<span>📶</span> ${t.wifiTitle}`,document.getElementById("modal-wifi-qr-hint").textContent=t.wifiQrHint,document.getElementById("modal-wifi-ssid-label").textContent=t.wifiSsidLabel,document.getElementById("modal-wifi-pwd-label").textContent=t.wifiPwdLabel,document.getElementById("copy-wifi-pwd-btn").textContent=t.wifiCopyBtn;let X=document.getElementById("action-wifi-btn");n.showWifi!==!1&&e.wifiName?.trim()?(X.classList.remove("hidden"),document.getElementById("ui-wifi-sub").textContent=t.wifiSub(e.wifiName),document.getElementById("modal-wifi-ssid").textContent=e.wifiName,document.getElementById("modal-wifi-pwd").textContent=e.wifiPass||t.wifiNoPass):X.classList.add("hidden"),document.getElementById("ui-ig-title").textContent=t.igTitle,document.getElementById("ui-ig-desc").textContent=t.igDesc;let x=document.getElementById("action-ig-btn"),z=Z(e.instagramUrl);n.showInstagram!==!1&&z?(x.classList.remove("hidden"),x.href=z):x.classList.add("hidden");let B=document.getElementById("action-tiktok-btn"),C=n.showTikTok!==!1?Pe(e.tiktokUrl):"";B.classList.toggle("hidden",!C),C?B.href=C:B.removeAttribute("href"),document.getElementById("ui-tiktok-title").textContent=l.lang==="ru"?"Наш TikTok":"TikTok парақшамыз";let L=document.getElementById("action-wa-btn"),ee=ne(e.whatsapp);n.showWhatsapp!==!1&&ee?(L.href="https://wa.me/"+ee,L.classList.remove("hidden")):(L.removeAttribute("href"),L.classList.add("hidden"));for(let A of document.querySelectorAll(".action-group"))A.classList.toggle("hidden",!A.querySelector(":scope > :not(.hidden)"));let W=[["business-info-address",e.address],["business-info-hours",e.businessHours],["business-info-note",e.infoNote]],P=!1;for(let[A,F]of W){let D=typeof F=="string"?F.trim():"",q=document.getElementById(A),te=q.lastElementChild||q;te.textContent=D,q.classList.toggle("hidden",!D),P||(P=!!D)}let H=document.getElementById("business-info");H.setAttribute("aria-label",l.lang==="ru"?"О заведении":"Мекеме туралы"),H.classList.toggle("hidden",!P),at(),rt(T),ct(e)}var G;function ot(){G=Ne();try{let e="smart-nfc-review-templates:"+location.pathname+location.search;sessionStorage.getItem(e)===JSON.stringify(G)&&(G[0][1]=(G[0][1]+1)%10),sessionStorage.setItem(e,JSON.stringify(G))}catch{}}function rt(e){let n=document.getElementById("ui-high-sub");n.textContent="",G||ot();let t=document.getElementById("templates-container"),i=j();t.replaceChildren();let a=Re(l.config.type,l.lang,G),o=!1;function m(g,b){if(o||!g)return;n.textContent="";let f=e.getAttribute("href");o=!0,se(g,()=>{o=!1,b&&(b.textContent=i.copiedBtn),f&&window.location.assign(f)},()=>{o=!1,n.textContent=l.lang==="ru"?"Копирование недоступно. Разрешите доступ к буферу обмена или скопируйте текст вручную.":"Көшіру мүмкін болмады. Браузерде көшіруге рұқсат беріңіз немесе мәтінді қолмен көшіріңіз."})}e.onclick=null;for(let g of a){let b=document.createElement("div");b.className="review-template themed-input";let f=document.createElement("p");f.textContent=g;let s=document.createElement("button");s.type="button",s.className="menu-editor-button";let h=document.createElement("span");h.textContent=i.copyReview,s.title=i.copyReview,s.append(h),s.setAttribute("aria-label",i.gisBtn+" — "+g),b.onclick=w=>{let E=window.getSelection();w.target===f&&E?.toString()&&E.containsNode(f,!0)||m(g,h)},b.append(f,s),t.append(b)}}const d=e=>document.getElementById(e),p=(e,n)=>l.lang==="ru"?n:e,st={share:"M12 15V3m-5 5 5-5 5 5M5 11H3v10h18V11h-2",sun:"M16 12a4 4 0 1 1-8 0 4 4 0 0 1 8 0M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5",moon:"M20 15A9 9 0 0 1 9 4a9 9 0 1 0 11 11Z",menu:"M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5q-6-2-10 1v14M6 9l2 .2M6 13l2 .2M16 9l2-.2M16 13l2-.2",wifi:"M2 8q10-9 20 0M5.5 12q6.5-6 13 0M9 16q3-3 6 0M12 20v-.3",gift:"M3 9h18v4H3zM5 13v8h14v-8M12 9v12m0-12C1 9 6-4 12 9c6-13 11 0 0 0",pin:"M19 10c0 5-7 12-7 12S5 15 5 10a7 7 0 1 1 14 0M14.5 10a2.5 2.5 0 1 1-5 0 2.5 2.5 0 1 1 5 0",time:"M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0M12 7v5l3 2",lock:"M5 10h14v11H5zM8 10V7a4 4 0 1 1 8 0v3m-4 5v2",close:"M6 6l12 12M18 6 6 18",next:"M9 5l7 7-7 7",prev:"M15 5l-7 7 7 7",expand:"M9 4H4v5m11-5h5v5M4 15v5h5m6 0h5v-5",shrink:"M4 9h5V4m6 0v5h5M9 20v-5H4m16 0h-5v5",plus:"M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0m-2 5 6 6M7 10h6m-3-3v6",minus:"M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0m-2 5 6 6M7 10h6"};function _(e){return'<svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="'+st[e]+'"/></svg>'}function V(e,n,t){e.innerHTML=_(n),e.title=t,e.setAttribute("aria-label",t)}let J=!1;function lt(e){J=e==="demo";const n=document.querySelector(".header-backdrop"),t=Array.from({length:19},(i,a)=>'<path d="M-10 '+(70+a*6)+" Q105 "+(265-a*3)+" 241 "+(174+a*3)+" T510 "+(60+a*6)+'"/>').join("");n.insertAdjacentHTML("afterbegin",'<svg class="waves" aria-hidden="true" viewBox="0 0 460 280" preserveAspectRatio="none">'+t+"</svg>"),d("rating-intro").prepend(document.querySelector(".gis-mark")),d("action-menu-btn").querySelector(".w-10").insertAdjacentHTML("afterbegin",_("menu")),d("action-wifi-btn").querySelector(".w-10").innerHTML=_("wifi");for(const[i,a]of[["ui-bonus-card","gift"],["business-info-address","pin"],["business-info-hours","time"]])d(i).firstElementChild.innerHTML=_(a);if(d("security-lock-trigger").innerHTML=_("lock"),d("share-card").onclick=async()=>{const i=location.href;if(navigator.share)try{await navigator.share({title:l.config.name,url:i});return}catch(a){if(a.name==="AbortError")return}se(i,null,()=>window.prompt(p("Сілтеме","Ссылка"),i))},J){n.querySelector(".header-controls").insertAdjacentHTML("afterbegin",'<span class="demo-tag">DEMO</span>');for(const i of["ui-gis-btn","ui-gis-web-btn","send-wa-feedback-btn","templates-container","action-wa-btn","action-ig-btn","action-tiktok-btn"])d(i).addEventListener("click",a=>{a.preventDefault(),a.stopImmediatePropagation(),re(p("Демо режимі · Хабарлама жіберілмейді","Деморежим · Отправка отключена"))},!0)}for(const i of["review-modal","wifi-modal","sample-menu-modal"]){const a=d(i);a.setAttribute("role","dialog"),a.setAttribute("aria-modal","true"),a.addEventListener("keydown",o=>{if(o.key==="Escape"&&i!=="review-modal"&&(o.stopPropagation(),a.querySelector("[data-close]").click()),o.key!=="Tab")return;const m=[...a.querySelectorAll("button:enabled,a[href],input,textarea,summary")].filter(f=>f.getClientRects().length),g=m[0],b=m.at(-1);(o.shiftKey?document.activeElement===g:document.activeElement===b)&&(o.preventDefault(),(o.shiftKey?b:g).focus())}),new MutationObserver(o=>{a.classList.contains("hidden")||a.classList.contains("closing")||!o.some(m=>m.oldValue?.split(" ").includes("hidden"))||(document.body.style.overflow="hidden",a.querySelector("[data-close]").focus({preventScroll:!0}))}).observe(a,{attributes:!0,attributeOldValue:!0,attributeFilter:["class"]})}}function dt(e){e.id==="sample-menu-modal"&&e.dispatchEvent(new Event("menu-dismissed"));const n={"sample-menu-modal":"action-menu-btn","wifi-modal":"action-wifi-btn","review-modal":"gis-direct-link"}[e.id];d(n)?.focus({preventScroll:!0})}function ct(e){V(d("public-theme-toggle-btn"),l.userTheme==="light"?"moon":"sun",p("Теманы ауыстыру","Сменить тему")),V(d("share-card"),"share",p("Бөлісу","Поделиться"));for(const n of document.querySelectorAll("[data-close]"))V(n,"close",p("Жабу","Закрыть"));if(d("ui-ig-title").textContent="Instagram",d("ui-tiktok-title").textContent="TikTok",d("ui-wifi-title").textContent="Wi-Fi",d("ui-wifi-sub").textContent=e.wifiName||"",d("modal-wifi-title").textContent=j().wifiTitle,d("wifi-modal").setAttribute("aria-labelledby","modal-wifi-title"),d("copy-wifi-pwd-btn").hidden=!e.wifiPass,d("ui-menu-title").textContent=e.type==="restaurant"?p("Мәзір","Меню"):d("ui-menu-title").textContent,d("ui-rate-sub").textContent=p("Жұлдызшаны таңдаңыз","Выберите оценку"),e.whatsapp||(d("send-wa-feedback-btn").disabled=!0),J)for(const n of["ui-gis-btn","ui-gis-web-btn","action-wa-btn","action-ig-btn","action-tiktok-btn"])d(n).href="#demo"}function ut(){const e=d("sample-menu-modal"),n=d("menu-list"),t=d("menu-catalog"),i=d("menu-gallery"),a=d("menu-image-viewport"),o=d("menu-image"),m=d("menu-prev"),g=d("menu-next"),b=d("menu-zoom"),f=d("menu-expand"),s=d("menu-tabs"),h=d("menu-list-tab"),w=d("menu-photo-tab"),E=d("menu-image-status"),R=d("menu-retry"),T=d("menu-dots"),U=new Map,v=new Map;let M=[],y=0,X,x=1,z=0,B=0,C,L;function ee(r){if(t.replaceChildren(),!r.length)return;const c=document.createElement("input"),u=document.createElement("p");c.type="search",c.placeholder=p("Атауы бойынша іздеу","Поиск по названию"),c.setAttribute("aria-label",c.placeholder),u.textContent=p("Ештеңе табылмады","Ничего не найдено"),u.hidden=!0,u.setAttribute("role","status"),t.append(c,u);const k=r.map(S=>{const O=document.createElement("details"),N=document.createElement("summary"),Q=document.createElement("ul");N.textContent=S.name,N.className="menu-category-summary";for(const I of S.items){const Y=document.createElement("li"),he=document.createElement("span"),fe=document.createElement("span");he.textContent=I.name,fe.textContent=String(I.price).replace(/\B(?=(\d{3})+(?!\d))/g," ")+" ₸",Y.append(he,fe),Q.append(Y)}return O.append(N,Q),t.append(O),O});k[0].open=!0,c.oninput=()=>{const S=c.value.trim().toLowerCase();let O=!1;for(const N of k){const Q=N.firstChild.textContent.toLowerCase().includes(S);let I=!1;for(const Y of N.lastChild.children)Y.hidden=!Q&&!Y.firstChild.textContent.toLowerCase().includes(S),I||(I=!Y.hidden);N.hidden=!I,N.open=S?I:N===k[0],O||(O=I)}u.hidden=O}}function W(){const r=e.classList.contains("full");V(f,r?"shrink":"expand",r?p("Қалыпты көрініс","Свернуть"):p("Толық экран","На весь экран")),V(b,x>1?"minus":"plus",x>1?p("Бастапқы өлшем","Исходный размер"):p("Үлкейту","Увеличить"))}function P(){const r=Math.min(a.clientWidth/o.naturalWidth,a.clientHeight/o.naturalHeight),c=Math.max(0,(o.naturalWidth*r*x-a.clientWidth)/2)||0,u=Math.max(0,(o.naturalHeight*r*x-a.clientHeight)/2)||0;z=Math.max(-c,Math.min(z,c)),B=Math.max(-u,Math.min(B,u)),o.style.transform="translate3d("+z+"px,"+B+"px,0) scale("+x+")"}function H(){v.clear(),C=L=null,x=1,z=B=0,P(),W()}function A(r=0,c=0){if(x>1)return H();x=2.4,z=-r*(x-1),B=-c*(x-1),P(),W()}b.onclick=()=>A(),f.onclick=()=>{e.classList.toggle("full"),H()},new ResizeObserver(()=>{i.hidden||P()}).observe(a);function F(){X?.abort(),X=null}async function D(r){if(r<0||r>=M.length)return;F(),y=r,H();const c=X=new AbortController,u=M[r];m.disabled=!r,g.disabled=r===M.length-1,b.disabled=R.hidden=!0,d("menu-page").textContent=y+1+" / "+M.length,[...T.children].forEach((k,S)=>k.setAttribute("aria-current",String(S===y))),E.classList.add("loading"),E.textContent=p("Жүктелуде…","Загрузка…"),o.style.visibility="hidden",o.alt=p(y+1+"-бет","Страница "+(y+1));try{const k=ie(u)?U.get(u)||await pt(pe(),u,c.signal):u;if(c.signal.aborted||(o.src=k,await o.decode(),c.signal.aborted))return;ie(u)&&U.set(u,k),E.textContent="",o.style.visibility="visible",b.disabled=!1,P()}catch{if(c.signal.aborted)return;U.delete(u),R.hidden=!1,E.textContent=p("Сурет ашылмады","Не удалось открыть фото")}finally{c.signal.aborted||E.classList.remove("loading")}}R.onclick=()=>D(y),m.onclick=()=>D(y-1),g.onclick=()=>D(y+1),e.addEventListener("keydown",r=>{i.hidden||(r.key==="ArrowLeft"&&m.click(),r.key==="ArrowRight"&&g.click(),(r.key==="+"||r.key==="=")&&b.click(),r.key==="-"&&H())});function q(){const[r,c]=v.values(),u=a.getBoundingClientRect();return{x:(r.clientX+(c||r).clientX-u.left-u.right)/2,y:(r.clientY+(c||r).clientY-u.top-u.bottom)/2,distance:c?Math.hypot(r.clientX-c.clientX,r.clientY-c.clientY):0}}function te(){C={...q(),scale:x,dx:z,dy:B,multi:v.size>1}}a.onpointerdown=r=>{r.target===R||r.button!==0||v.size>=2||(a.setPointerCapture(r.pointerId),v.set(r.pointerId,r),te())},a.onpointermove=r=>{if(!v.has(r.pointerId)||b.disabled)return;v.set(r.pointerId,r);const c=q(),u=C;u.distance&&(x=Math.max(1,Math.min(5,u.scale*c.distance/u.distance))),!(x===1&&!u.distance)&&(z=c.x+(u.dx-u.x)*x/u.scale,B=c.y+(u.dy-u.y)*x/u.scale,P())},a.onpointercancel=()=>{v.clear(),C=L=null,W()},a.onpointerup=r=>{if(!v.has(r.pointerId))return;v.set(r.pointerId,r);const c=q(),u=c.x-C.x,k=c.y-C.y;if(v.delete(r.pointerId),v.size){te(),C.multi=!0,L=null;return}if(W(),!C.multi){if(x===1&&Math.abs(u)>48&&Math.abs(u)>1.4*Math.abs(k))return D(y+(u<0?1:-1));Math.hypot(u,k)>9||b.disabled||(L&&r.timeStamp-L.time<320&&Math.hypot(c.x-L.x,c.y-L.y)<28?(A(c.x,c.y),L=null):L={...c,time:r.timeStamp})}};function de(r){n.hidden=r,i.hidden=!r,w.setAttribute("aria-pressed",String(r)),h.setAttribute("aria-pressed",String(!r)),f.hidden=!r,f.classList.remove("hidden"),r?D(y):(F(),e.classList.remove("full"))}h.onclick=()=>de(!1),w.onclick=()=>{i.hidden&&de(!0)},e.addEventListener("menu-dismissed",()=>{F(),e.classList.remove("full"),o.removeAttribute("src"),v.clear()}),d("action-menu-btn").onclick=()=>{const r=l.config,c=Z(r.menuUrl),u=typeof r.menuText=="string"?r.menuText.trim():"",k=xe(r.menuCatalog);if(M=J?r.demoPages:we(r.menuImages),!u&&!M.length&&!k.length){c&&window.open(c,"_blank","noopener,noreferrer");return}y=0,d("sample-menu-title").textContent=d("ui-menu-title").textContent,ee(k),d("menu-text").textContent=u;const S=d("menu-external-link");S.href=c||"#",S.hidden=!c,S.textContent=p("Сілтемені ашу ↗","Открыть ссылку ↗");const O=!!(u||k.length||c);s.hidden=!M.length||!O,h.textContent=p("Тізім","Список"),w.textContent=p("Суреттер","Фото")+" · "+M.length,V(m,"prev",p("Алдыңғы бет","Предыдущая страница")),V(g,"next",p("Келесі бет","Следующая страница")),R.textContent=p("Қайталау","Повторить"),T.replaceChildren(),m.hidden=g.hidden=T.hidden=M.length<2,M.length>1&&M.forEach((N,Q)=>{const I=document.createElement("button");I.setAttribute("aria-label",p(Q+1+"-бет","Страница "+(Q+1))),I.onclick=()=>D(Q),T.append(I)}),e.classList.remove("hidden"),de(!!M.length&&!u&&!k.length),n.scrollTop=0}}var mt=`<style>:root{--ink:#103b34;--gold:#e0bf82;--page-bg:#081816;--shell-bg:#0e1c1b;--card-bg:#182927;--card-hover:#203633;--input-bg:#0d201e;--text-secondary:#aec1bc;--text-muted:#94aaa5;--modal-sub:#b9cac7;--brand:#b3dfcf;--button:#bee5d7;--on-button:#113b32}
+WhatsApp icon from Simple Icons. */ function ze(e, n = null) {
+  let t, i;
+  function a() {
+    (clearTimeout(t),
+      history.state?.nfcGuard || history.pushState({ nfcGuard: !0 }, ""));
+  }
+  function o() {
+    !n ||
+      !window.CloseWatcher ||
+      (n.classList.contains("hidden")
+        ? (i?.destroy(), (i = null))
+        : !i &&
+          !document.querySelector("dialog[open]") &&
+          ((i = new CloseWatcher()),
+          (i.onclose = () => {
+            ((i = null),
+              document.querySelector("dialog[open]") || e(),
+              setTimeout(o, 0));
+          })));
+  }
+  n &&
+    (new MutationObserver(o).observe(n, {
+      attributes: !0,
+      attributeFilter: ["class"],
+    }),
+    document.addEventListener("close", o, !0));
+  for (let m of ["pointerup", "keydown", "click", "input"])
+    document.addEventListener(
+      m,
+      (g) => {
+        g.isTrusted && a();
+      },
+      !0,
+    );
+  (window.addEventListener("pagehide", () => clearTimeout(t)),
+    window.addEventListener("popstate", (m) => {
+      m.state?.nfcGuard ||
+        (e() ? history.forward() : (t = setTimeout(a, 2400)));
+    }));
+}
+var ce = {
+  restaurant: [
+    "🍽️",
+    "Мәзір және баға",
+    "Тағамдар мен сусындар",
+    "Меню и цены",
+    "Блюда и напитки",
+  ],
+  detailing: [
+    "🚘",
+    "Қызметтер мен бағалар",
+    "Автожуу және күтім түрлері",
+    "Услуги и цены",
+    "Мойка и уход за авто",
+  ],
+  hotel: [
+    "🛏️",
+    "Бөлмелер мен бағалар",
+    "Бөлме түрлері және тұру шарттары",
+    "Номера и цены",
+    "Типы номеров и условия проживания",
+  ],
+  beauty: [
+    "✂️",
+    "Қызметтер мен бағалар",
+    "Қызмет түрлері мен портфолио",
+    "Услуги и цены",
+    "Виды услуг и портфолио",
+  ],
+  retail: [
+    "🛍️",
+    "Тауарлар каталогы",
+    "Тауарлар мен бағалар",
+    "Каталог товаров",
+    "Ассортимент и цены",
+  ],
+  fitness: [
+    "🏋️",
+    "Жаттығу кестесі",
+    "Жаттығулар, бағалар және портфолио",
+    "Расписание тренировок",
+    "Занятия, цены и портфолио",
+  ],
+  clinic: [
+    "🩺",
+    "Қабылдау және бағалар",
+    "Дәрігерлер мен қызметтер",
+    "Приём и цены",
+    "Специалисты и услуги",
+  ],
+  universal: [
+    "📋",
+    "Қызметтер мен бағалар",
+    "Ұсыныстар мен ақпарат",
+    "Услуги и цены",
+    "Предложения и информация",
+  ],
+};
+function De(e, n = "kk") {
+  let [t, i, a, o, m] = Object.hasOwn(ce, e) ? ce[e] : ce.universal;
+  return n === "ru"
+    ? { icon: t, title: o, description: m }
+    : { icon: t, title: i, description: a };
+}
+var ue = {
+    restaurant: [
+      [
+        "Тапсырыс берген тағамның дәмі ұнады.",
+        "Мне понравился вкус заказанного блюда.",
+      ],
+      [
+        "Мәзірден өзіме ұнайтын тағамды оңай таптым.",
+        "В меню легко нашлось блюдо по моему вкусу.",
+      ],
+      ["Тапсырысты көп күтпедім.", "Заказ принесли быстро."],
+      [
+        "Қызметкерлер мәзірден таңдауға көмектесті.",
+        "Сотрудники помогли выбрать блюдо из меню.",
+      ],
+      ["Залда отыру жайлы болды.", "В зале было приятно посидеть."],
+      [
+        "Тағам мен сусынның үйлесімі ұнады.",
+        "Понравилось сочетание еды и напитка.",
+      ],
+      ["Порция көлемі көңілімнен шықты.", "Размер порции меня устроил."],
+      ["Қызмет көрсету сыпайы болды.", "Обслуживание было вежливым."],
+      ["Десерт дәмді болды.", "Десерт оказался вкусным."],
+      [
+        "Мәзірдегі бағалар түсінікті көрсетілген.",
+        "Цены в меню указаны понятно.",
+      ],
+    ],
+    detailing: [
+      ["Жуғаннан кейін көлік таза болды.", "После мойки машина была чистой."],
+      [
+        "Салонды мұқият тазалағаны ұнады.",
+        "Понравилось, как тщательно почистили салон.",
+      ],
+      [
+        "Көлікті тапсыру және алып кету оңай болды.",
+        "Машину было удобно сдать и забрать.",
+      ],
+      [
+        "Көлікті келісілген уақытта алдым.",
+        "Машину удалось забрать в согласованное время.",
+      ],
+      [
+        "Қызмет бағасын алдын ала түсіндірді.",
+        "Стоимость услуги объяснили заранее.",
+      ],
+      ["Әйнектер таза, із қалмаған.", "Стёкла чистые, без разводов."],
+      [
+        "Кузовды өңдеу нәтижесі ұнады.",
+        "Понравился результат обработки кузова.",
+      ],
+      [
+        "Ыңғайлы уақытқа оңай жазылдым.",
+        "Удалось легко записаться на удобное время.",
+      ],
+      ["Күту орны жайлы болды.", "В зоне ожидания было удобно."],
+      [
+        "Маман қандай жұмыс жасалғанын түсіндірді.",
+        "Мастер объяснил, какие работы выполнил.",
+      ],
+    ],
+    hotel: [
+      ["Қонақүйге жылдам тіркелдім.", "Заселение прошло быстро."],
+      ["Бөлме жайлы болды.", "В номере было удобно."],
+      ["Бөлменің тазалығы ұнады.", "Понравилась чистота номера."],
+      ["Түнде тыныш болды.", "Ночью было тихо."],
+      [
+        "Қонақүйдің орналасуы маған ыңғайлы болды.",
+        "Расположение отеля мне подошло.",
+      ],
+      ["Таңғы ас ұнады.", "Завтрак мне понравился."],
+      [
+        "Қызметкерлер сұрағыма тез жауап берді.",
+        "Сотрудники быстро ответили на мой вопрос.",
+      ],
+      ["Бөлме брондау оңай болды.", "Забронировать номер было легко."],
+      [
+        "Бөлмеде қажет заттар болды.",
+        "В номере было всё, что мне понадобилось.",
+      ],
+      [
+        "Бағаға не кіретінін алдын ала түсіндірді.",
+        "Заранее объяснили, что входит в стоимость.",
+      ],
+    ],
+    beauty: [
+      [
+        "Маман қалаған нәтижемді алдын ала сұрады.",
+        "Мастер заранее уточнил, какой результат мне нужен.",
+      ],
+      ["Алған қызметімнің нәтижесі ұнады.", "Результат услуги мне понравился."],
+      [
+        "Маман жұмыс барысында не істейтінін түсіндірді.",
+        "В процессе мастер объяснял свои действия.",
+      ],
+      [
+        "Өзіме ыңғайлы уақытқа жазыла алдым.",
+        "Нашлось удобное для меня время.",
+      ],
+      [
+        "Жұмыс орны жинақы әрі таза болды.",
+        "Рабочее место было чистым и аккуратным.",
+      ],
+      [
+        "Қызмет келісілген уақытта аяқталды.",
+        "Услугу завершили в согласованное время.",
+      ],
+      [
+        "Кейінгі күтім бойынша түсінікті кеңес берді.",
+        "Дали понятный совет по дальнейшему уходу.",
+      ],
+      ["Салонда отыру жайлы болды.", "В салоне было комфортно."],
+      [
+        "Бағасын қызмет басталмай тұрып білдім.",
+        "Стоимость была известна до начала услуги.",
+      ],
+      ["Маман жұмысын ұқыпты орындады.", "Мастер работал аккуратно."],
+    ],
+    retail: [
+      ["Іздеген тауарымды таптым.", "Удалось найти нужный товар."],
+      [
+        "Өзіме лайық нұсқаны таңдауға ассортимент жеткілікті болды.",
+        "Ассортимента хватило, чтобы выбрать подходящий вариант.",
+      ],
+      ["Кеңесші таңдауға көмектесті.", "Консультант помог с выбором."],
+      ["Бағалар анық көрсетілген.", "Цены указаны понятно."],
+      ["Төлем оңай өтті.", "Оплата прошла без затруднений."],
+      ["Кассада көп күтпедім.", "На кассе долго ждать не пришлось."],
+      ["Қажет бөлімді оңай таптым.", "Нужный отдел нашёлся быстро."],
+      ["Алған тауарым күткеніме сай болды.", "Покупка оправдала мои ожидания."],
+      ["Тапсырысты алып кету ыңғайлы болды.", "Забрать заказ было удобно."],
+      [
+        "Тауар туралы сұрақтарыма жауап алдым.",
+        "На мои вопросы о товаре ответили.",
+      ],
+    ],
+    fitness: [
+      ["Жаттығу форматы маған ұнады.", "Мне понравился формат тренировки."],
+      [
+        "Қажет жаттығу жабдығы қолжетімді болды.",
+        "Нужное оборудование было доступно.",
+      ],
+      [
+        "Жаттықтырушы тапсырманы түсінікті түсіндірді.",
+        "Тренер понятно объяснил упражнения.",
+      ],
+      [
+        "Сабақ кестесінен ыңғайлы уақыт таптым.",
+        "Нашлось удобное время в расписании.",
+      ],
+      [
+        "Киім ауыстыратын бөлме ыңғайлы болды.",
+        "Раздевалкой было удобно пользоваться.",
+      ],
+      ["Сабаққа жазылу оңай болды.", "Записаться на занятие было легко."],
+      [
+        "Жаттығуға орын жеткілікті болды.",
+        "Для тренировки было достаточно места.",
+      ],
+      ["Залда тазалық сақталған.", "В зале было чисто."],
+      [
+        "Абонемент шарттарын түсінікті түсіндірді.",
+        "Условия абонемента объяснили понятно.",
+      ],
+      [
+        "Қызметкерлер залды бағдарлауға көмектесті.",
+        "Сотрудники помогли сориентироваться в зале.",
+      ],
+    ],
+    clinic: [
+      [
+        "Қабылдауға ыңғайлы уақытқа жазылдым.",
+        "Удалось записаться на удобное время.",
+      ],
+      [
+        "Тіркеу орнында сұрағыма жауап берді.",
+        "На стойке регистрации ответили на мой вопрос.",
+      ],
+      ["Қабылдауға дер кезінде кірдім.", "На приём удалось попасть вовремя."],
+      ["Мекемені оңай таптым.", "Клинику было легко найти."],
+      ["Күту орны жайлы болды.", "В зоне ожидания было удобно."],
+      [
+        "Қызмет бағасын түсінікті түсіндірді.",
+        "Стоимость услуги объяснили понятно.",
+      ],
+      [
+        "Маманмен сөйлесу ыңғайлы болды.",
+        "Общение со специалистом было комфортным.",
+      ],
+      ["Клиникада тазалық сақталған.", "В клинике было чисто."],
+      ["Жұмыс кестесі маған ыңғайлы болды.", "График работы мне подошёл."],
+      [
+        "Қабылдау тәртібі алдын ала түсінікті болды.",
+        "Порядок приёма был понятен заранее.",
+      ],
+    ],
+    universal: [
+      [
+        "Алған қызметім көңілімнен шықты.",
+        "Полученная услуга мне понравилась.",
+      ],
+      [
+        "Қызмет нәтижесі күткеніме сай болды.",
+        "Результат оправдал мои ожидания.",
+      ],
+      [
+        "Қызметкерлермен сөйлесу ыңғайлы болды.",
+        "Общение с сотрудниками было комфортным.",
+      ],
+      [
+        "Бағасы мен шарттарын анық түсіндірді.",
+        "Цену и условия объяснили ясно.",
+      ],
+      ["Көп күтпей қызмет алдым.", "Услугу оказали без долгого ожидания."],
+      ["Мекемені табу оңай болды.", "Заведение было легко найти."],
+      [
+        "Алдын ала жазылу ыңғайлы болды.",
+        "Предварительная запись была удобной.",
+      ],
+      ["Іші таза және жайлы болды.", "В помещении было чисто и комфортно."],
+      ["Қажет ақпаратты оңай таптым.", "Нужную информацию было легко найти."],
+      ["Өтінішіме мұқият қарады.", "К моей просьбе отнеслись внимательно."],
+    ],
+  },
+  me = [
+    ["Рақмет!", "Спасибо!"],
+    ["Жақсы әсер қалды.", "Хорошее впечатление."],
+    ["Тағы келер едім.", "Приду ещё."],
+    ["Келгеніме ризамын.", "Визитом доволен."],
+    ["Бәрі көңілімнен шықты.", "Всё понравилось."],
+    ["Қайта баруды ойлаймын.", "Планирую вернуться."],
+    ["Ұсына аламын.", "Могу рекомендовать."],
+    ["Келгеніме өкінбедім.", "Не зря зашёл."],
+    ["Жақсы жер екен.", "Приятное место."],
+    ["Есіме сақтап қоямын.", "Возьму на заметку."],
+  ];
+function Ne(e = Math.random) {
+  let n = me.map((t, i) => i);
+  return n
+    .slice(0, 3)
+    .map(() => [
+      n.splice(Math.floor(e() * n.length), 1)[0],
+      Math.floor(e() * me.length),
+    ]);
+}
+function Re(e, n, t) {
+  let i = n === "ru" ? 1 : 0,
+    a = Object.hasOwn(ue, e) ? ue[e] : ue.universal;
+  return t.map(([o, m]) => `${a[o][i]} ${me[m][i]}`);
+}
+function Z(e) {
+  try {
+    let n = new URL(e);
+    return ["http:", "https:"].includes(n.protocol) &&
+      !n.username &&
+      !n.password
+      ? n.href
+      : "";
+  } catch {
+    return "";
+  }
+}
+function Pe(e) {
+  let n = Z(e);
+  if (!n) return "";
+  let t = new URL(n);
+  return t.protocol === "https:" && /(^|\.)tiktok\.com$/.test(t.hostname)
+    ? n
+    : "";
+}
+function ne(e) {
+  let n = (e || "").replace(/\D/g, "");
+  return /^[1-9]\d{7,14}$/.test(n) ? n : "";
+}
+function Oe(e, n = "") {
+  let t = Z(e);
+  if (!t) return {};
+  let i = new URL(t);
+  if (!/(^|\.)2gis\.(kz|ru|com|ae|kg|uz|by)$/.test(i.hostname)) return {};
+  let a = i.pathname.split("/")[1],
+    o =
+      i.pathname.match(/\/firm\/(\d+)(?:\/|$)/) ||
+      i.pathname.match(/\/geo\/(700\d+)(?:\/|$)/);
+  if (!o || !/^[a-z0-9-]+$/i.test(a)) return { preferredUrl: t };
+  let m = `/${a}/firm/${o[1]}/tab/reviews/addreview`,
+    g = `https://${i.hostname}${m}`;
+  return {
+    preferredUrl: /Android/i.test(n)
+      ? `intent://${i.hostname}${m}#Intent;scheme=https;package=ru.dublgis.dgismobile;S.browser_fallback_url=${encodeURIComponent(g)};end`
+      : g,
+    webReviewUrl: g,
+  };
+}
+function xe(e) {
+  if (typeof e != "string" || !e || e.length > 6e4) return [];
+  try {
+    let n = JSON.parse(e);
+    return Array.isArray(n)
+      ? n.flatMap((t) => {
+          if (
+            typeof t?.name != "string" ||
+            !t.name.trim() ||
+            !Array.isArray(t.items)
+          )
+            return [];
+          let i = t.items.filter(
+            (a) =>
+              typeof a?.name == "string" &&
+              a.name.trim() &&
+              Number.isSafeInteger(a.price) &&
+              a.price >= 0 &&
+              a.price <= 999999999,
+          );
+          return i.length ? [{ name: t.name, items: i }] : [];
+        })
+      : [];
+  } catch {
+    return [];
+  }
+}
+var Ue = 5,
+  Fe = 9e5,
+  ie = (e) => typeof e == "string" && /^menu-[a-f0-9]{32}$/.test(e),
+  ve = (e) => typeof e == "string" && e.length <= Fe && Qe.test(e),
+  Qe = /^data:image\/(?:webp|jpeg);base64,[a-z0-9+/]+=*$/i;
+function we(e) {
+  return Array.isArray(e) ? e.slice(0, Ue).filter((n) => ie(n) || ve(n)) : [];
+}
+var K = { LANG: "smart_nfc_user_lang_v1", THEME: "smart_nfc_user_theme_v1" };
+function ye() {
+  return window.matchMedia &&
+    window.matchMedia("(prefers-color-scheme: light)").matches
+    ? "light"
+    : "dark";
+}
+function He() {
+  try {
+    let e = window.frameElement?.draft?.theme || localStorage.getItem(K.THEME);
+    if (e === "light" || e === "dark") return e;
+  } catch {}
+  return ye();
+}
+function qe() {
+  try {
+    let e = document.documentElement.lang;
+    if (e === "ru" || e === "kk") return e;
+  } catch {}
+  return "kk";
+}
+var Ge = "smart-nfc-astana",
+  ge = "nfc_universal_active_v3",
+  $ = {
+    type: "restaurant",
+    theme: "dark",
+    accent: "#D4AF37",
+    logo: "",
+    name: "QAZAQ COFFEE & KITCHEN",
+    subtitle: "Кофехана & Мейрамхана • Астана",
+    gisUrl: "https://2gis.kz/astana",
+    whatsapp: "",
+    bonusText:
+      "2GIS-те 5 жұлдыз қойып, экранды көрсетіңіз — тегін кофе немесе 10% жеңілдік алыңыз!",
+    menuUrl: "",
+    wifiName: "",
+    wifiPass: "",
+    instagramUrl: "https://www.instagram.com/",
+  };
+function ke() {
+  return window.location.hostname.endsWith(".pages.dev");
+}
+function Me() {
+  return ke()
+    ? (/^\/([a-z0-9_-]+)\/?$/i.exec(window.location.pathname)?.[1] ?? null)
+    : null;
+}
+function Ve() {
+  let e = new URLSearchParams(window.location.search);
+  return e.has("id") || e.has("cfg")
+    ? null
+    : e.has("owner")
+      ? "owner"
+      : Me()
+        ? null
+        : "admin";
+}
+function pe() {
+  let e = new URLSearchParams(window.location.search),
+    n =
+      Ve() === "owner"
+        ? e.get("owner")
+        : (e.get("id") ?? (e.has("cfg") ? null : Me()));
+  return n === null
+    ? "default"
+    : /^[a-z0-9_-]+$/i.test(n)
+      ? n.toLowerCase()
+      : null;
+}
+function Xe(e, n = !1) {
+  let t = new URL(window.location.href);
+  return (
+    (t.search = ""),
+    (t.hash = ""),
+    (ke() && ((t.pathname = n ? "/" : "/" + e), !n)) ||
+      t.searchParams.set(n ? "owner" : "id", e),
+    t.href
+  );
+}
+var ae = {
+  showBonus: !0,
+  showRating: !0,
+  showMenu: !0,
+  showWifi: !0,
+  showInstagram: !0,
+  showTikTok: !0,
+  showWhatsapp: !0,
+};
+function We(e) {
+  l.userTheme = e;
+  try {
+    if (!window.frameElement?.draft) localStorage.setItem(K.THEME, e);
+  } catch {}
+}
+function Ye(e) {
+  l.lang = e === "ru" ? "ru" : "kk";
+  try {
+    if (!window.frameElement?.draft) localStorage.setItem(K.LANG, l.lang);
+  } catch {}
+}
+var l = {
+  config: { ...$, blocks: { ...ae } },
+  lang: qe(),
+  userTheme: He(),
+  selectedRating: 0,
+  selectedFeedbackTags: new Set(),
+  editorRole: null,
+  uploadedDataUrlLogo: "",
+};
+function Le(e) {
+  return { ...ae, ...(e && typeof e == "object" ? e : {}) };
+}
+function Je(e) {
+  return typeof e != "number"
+    ? { ...ae }
+    : {
+        showBonus: !!(e & 1),
+        showRating: !!(e & 2),
+        showMenu: !!(e & 4),
+        showWifi: !!(e & 8),
+        showInstagram: !!(e & 16),
+        showWhatsapp: !!(e & 32),
+      };
+}
+function Ze(e) {
+  return !e || typeof e != "object"
+    ? {}
+    : "n" in e || "t" in e
+      ? {
+          type: e.t === "d" ? "detailing" : "restaurant",
+          theme: e.m === "l" ? "light" : "dark",
+          accent: e.a || $.accent,
+          logo: e.l || "",
+          name: e.n || $.name,
+          subtitle: e.s || "",
+          gisUrl: e.g || $.gisUrl,
+          whatsapp: e.w || "",
+          bonusText: e.b || "",
+          menuUrl: e.u || "",
+          wifiName: e.wn || "",
+          wifiPass: e.wp || "",
+          instagramUrl: e.i || "",
+          blocks: "k" in e ? Je(e.k) : { ...ae },
+        }
+      : { ...e, blocks: Le(e.blocks) };
+}
+function Ke(e) {
+  let n = e.replace(/-/g, "+").replace(/_/g, "/");
+  for (; n.length % 4;) n += "=";
+  let t = atob(n),
+    i = new Uint8Array(t.length);
+  for (let a = 0; a < t.length; a++) i[a] = t.charCodeAt(a);
+  return Ze(JSON.parse(new TextDecoder().decode(i)));
+}
+function $e(e, n) {
+  let t = e === "default" ? n : { accent: n.accent };
+  try {
+    localStorage.setItem(`${ge}_${e}`, JSON.stringify(t));
+  } catch {}
+}
+function _e() {
+  let e = pe();
+  try {
+    let t =
+      localStorage.getItem(`${ge}_${e}`) ||
+      (e === "default" ? localStorage.getItem(ge) : null);
+    if (t) {
+      let i = JSON.parse(t);
+      l.config = oe(i);
+      return;
+    }
+  } catch (t) {
+    console.warn("localStorage оқу қатесі:", t);
+  }
+  let n = new URLSearchParams(window.location.search).get("cfg");
+  if (n)
+    try {
+      let t = Ke(n);
+      l.config = oe(t);
+    } catch (t) {
+      console.error("URL cfg декодтау қатесі:", t);
+    }
+}
+function oe(e) {
+  return { ...$, ...e, blocks: Le(e.blocks) };
+}
+var Ae = {
+  kk: {
+    bonusBadge: "Арнайы ұсыныс",
+    rateTitle: "Қызметті бағалаңыз",
+    rateSub: "Сіздің пікіріңіз бізге күн сайын жақсаруға көмектеседі",
+    pickStar: "Жұлдызшаны таңдаңыз ↑",
+    yourRatingLow: (e) => `Сіздің бағаңыз: ${e} ★ (Пікір жазу үшін басыңыз)`,
+    yourRatingHigh: (e) => `Керемет! Сіздің бағаңыз: ${e} ★`,
+    modalRatingLow: (e) => `Таңдалған баға: ${e} ★`,
+    modalRatingHigh: (e) => `Бағаңыз: ${e} ★`,
+    modalReviewTitle: "Қызметті бағалау",
+    modalReviewSub: "Пікіріңіз біз үшін өте маңызды",
+    lowTitle: "Қызметімізді жақсартуға көмектесіңіз",
+    lowSub: "Пікіріңізді WhatsApp арқылы жібере аласыз.",
+    tags: ["Қызмет көрсету", "Сапа", "Тазалық", "Күту уақыты"],
+    msgPlaceholder: "Ұсынысыңызды немесе ескертуіңізді осында жазыңыз...",
+    waBtn: "WhatsApp арқылы жіберу",
+    waCardTitle: "WhatsApp",
+    waCardDesc: "Чатты ашу",
+    waGreeting: (e, n) =>
+      `Сәлеметсіз бе! "${e}" мекемесіне кері байланыс${n ? ` (${n}★)` : ""}:`,
+    waCategory: "Санаты",
+    waDefaultMsg: "Қызмет көрсету бойынша ескертуім бар.",
+    copyReview: "Көшіру",
+    gisBtn: "2GIS-те пікір қалдыру",
+    gisWebBtn: "Браузерде ашу",
+    copiedBtn: "Көшірілді! ✓",
+    copiedToast: "Көшірілді! ✓",
+    wifiTitle: "Wi-Fi-ға қосылу",
+    wifiSub: (e) => `Тегін интернет • ${e}`,
+    wifiNoPass: "Құпиясөзсіз",
+    wifiQrHint: "Камерамен QR-кодты сканерлеңіз немесе құпиясөзді көшіріңіз",
+    wifiSsidLabel: "Желі атауы (Wi-Fi):",
+    wifiPwdLabel: "Құпиясөз:",
+    wifiCopyBtn: "Құпиясөзді көшіру",
+    igTitle: "Instagram парақшамыз",
+    igDesc: "Жаңалықтар, акциялар және фотолар",
+  },
+  ru: {
+    bonusBadge: "Специальное предложение",
+    rateTitle: "Оцените сервис",
+    rateSub: "Ваш отзыв помогает нам становиться лучше каждый день",
+    pickStar: "Выберите оценку ↑",
+    yourRatingLow: (e) => `Ваша оценка: ${e} ★ (Нажмите, чтобы написать отзыв)`,
+    yourRatingHigh: (e) => `Отлично! Ваша оценка: ${e} ★`,
+    modalRatingLow: (e) => `Выбранная оценка: ${e} ★`,
+    modalRatingHigh: (e) => `Ваша оценка: ${e} ★`,
+    modalReviewTitle: "Оценка качества",
+    modalReviewSub: "Ваше мнение очень важно для нас",
+    lowTitle: "Помогите нам улучшить сервис",
+    lowSub: "Вы можете отправить отзыв в WhatsApp.",
+    tags: ["Обслуживание", "Качество", "Чистота", "Время ожидания"],
+    msgPlaceholder: "Напишите здесь ваше пожелание или замечание...",
+    waBtn: "Отправить в WhatsApp",
+    waCardTitle: "WhatsApp",
+    waCardDesc: "Открыть чат",
+    waGreeting: (e, n) =>
+      `Здравствуйте! Обратная связь по заведению "${e}"${n ? ` (${n}★)` : ""}:`,
+    waCategory: "Категория",
+    waDefaultMsg: "Есть замечание по качеству обслуживания.",
+    copyReview: "Копировать",
+    gisBtn: "Оставить отзыв в 2GIS",
+    gisWebBtn: "Открыть в браузере",
+    copiedBtn: "Скопировано! ✓",
+    copiedToast: "Скопировано! ✓",
+    wifiTitle: "Подключиться к Wi-Fi",
+    wifiSub: (e) => `Бесплатный интернет • ${e}`,
+    wifiNoPass: "Без пароля",
+    wifiQrHint: "Отсканируйте QR-код камерой или скопируйте пароль",
+    wifiSsidLabel: "Название сети (Wi-Fi):",
+    wifiPwdLabel: "Пароль:",
+    wifiCopyBtn: "Скопировать пароль",
+    igTitle: "Наш Instagram",
+    igDesc: "Новости, акции и фотографии",
+  },
+};
+function j() {
+  return Ae[l.lang] || Ae.kk;
+}
+function Ee(e, n) {
+  let t = (e || "#D4AF37").replace("#", "");
+  if (t.length !== 6) return `rgba(212, 175, 55, ${n})`;
+  let [i, a, o] = [0, 2, 4].map((m) => parseInt(t.substring(m, m + 2), 16));
+  return `rgba(${i}, ${a}, ${o}, ${n})`;
+}
+function et(e) {
+  let n = (e || "#D4AF37").replace("#", "");
+  if (n.length !== 6) return "#09090B";
+  let [t, i, a] = [0, 2, 4].map((o) => parseInt(n.substring(o, o + 2), 16));
+  return (0.299 * t + 0.587 * i + 0.114 * a) / 255 > 0.6
+    ? "#09090B"
+    : "#FFFFFF";
+}
+function tt(e) {
+  let n = (e || "МЕКЕМЕ АТАУЫ").trim(),
+    t = n.split(/\s+/).filter(Boolean);
+  return t.length <= 1
+    ? { main: n, sub: "" }
+    : { main: t[0], sub: t.slice(1).join(" ") };
+}
+function Ce(e, n) {
+  let t = document.documentElement,
+    i = e === "light" ? "light" : "dark";
+  t.setAttribute("data-theme", i);
+  let a = /^#[0-9A-Fa-f]{6}$/.test(n) ? n : "#D4AF37";
+  (t.style.setProperty("--accent", a),
+    t.style.setProperty("--accent-soft", Ee(a, i === "light" ? 0.12 : 0.15)),
+    t.style.setProperty("--accent-border", Ee(a, 0.42)),
+    t.style.setProperty("--accent-contrast", et(a)));
+  let o = document.getElementById("public-theme-toggle-btn");
+  o && (o.textContent = i === "light" ? "🌙" : "☀️");
+}
+function re(e) {
+  let n = document.getElementById("toast-notification");
+  ((n.textContent = e),
+    n.classList.remove("hidden"),
+    clearTimeout(window._toastTimer),
+    (window._toastTimer = setTimeout(() => n.classList.add("hidden"), 2400)));
+}
+function se(e, n, t) {
+  let i = j(),
+    a = () => {
+      (re(i.copiedToast), n?.());
+    },
+    o = () => {
+      let m = document.createElement("textarea");
+      ((m.value = e),
+        (m.style.cssText = "position:fixed;opacity:0;"),
+        (document.querySelector("dialog[open]") || document.body).appendChild(
+          m,
+        ),
+        m.select());
+      let g = !1;
+      try {
+        g = document.execCommand("copy");
+      } catch {
+      } finally {
+        m.remove();
+      }
+      g ? a() : t?.();
+    };
+  if (navigator.clipboard?.writeText)
+    try {
+      navigator.clipboard.writeText(e).then(a, o);
+    } catch {
+      o();
+    }
+  else o();
+}
+function nt(e) {
+  let n = (e || "NFC").trim().split(/\s+/).filter(Boolean);
+  return n.length >= 2
+    ? (n[0][0] + n[1][0]).toUpperCase()
+    : (n[0] || "NF").substring(0, 2).toUpperCase();
+}
+function it() {
+  let e = l.lang === "ru";
+  document.documentElement.lang = e ? "ru" : "kk";
+  let n = document.getElementById("lang-kk-btn"),
+    t = document.getElementById("lang-ru-btn");
+  (n.setAttribute("aria-pressed", String(!e)),
+    t.setAttribute("aria-pressed", String(e)));
+}
+function at() {
+  let e = document.getElementById("quick-tags-container");
+  if (!e) return;
+  let n = j();
+  ((e.innerHTML = ""),
+    n.tags.forEach((t) => {
+      let i = document.createElement("button");
+      ((i.type = "button"), (i.dataset.tag = t));
+      let a = l.selectedFeedbackTags.has(t);
+      ((i.className = `quick-tag-btn text-xs font-medium px-3 py-1.5 rounded-xl border transition ${a ? "accent-soft-bg accent-text" : ""}`),
+        (i.style.borderColor = "var(--modal-border)"),
+        a || (i.style.color = "var(--modal-sub)"),
+        (i.textContent = t),
+        i.addEventListener("click", () => {
+          let o = l.selectedFeedbackTags.has(t);
+          (o ? l.selectedFeedbackTags.delete(t) : l.selectedFeedbackTags.add(t),
+            i.classList.toggle("accent-soft-bg", !o),
+            i.classList.toggle("accent-text", !o),
+            (i.style.color = o ? "var(--modal-sub)" : ""));
+        }),
+        e.appendChild(i));
+    }));
+}
+function le() {
+  let e = l.config,
+    n = e.blocks || {},
+    t = j(),
+    i = l.userTheme || e.theme || "dark";
+  (Ce(i, e.accent), it());
+  let a = De(e.type, l.lang);
+  document.title = `${e.name} — Smart NFC`;
+  let o = document.getElementById("ui-logo-img"),
+    m = document.getElementById("ui-logo-monogram");
+  m.textContent = nt(e.name);
+  const g = Be(e.logo);
+  (je(document.querySelector(".header-backdrop"), g.cover),
+    Se(o, g.logo.trim(), (A, F) => {
+      (o.classList.toggle("hidden", !A),
+        m.classList.toggle("hidden", A),
+        Ie(document.documentElement, Te(e.type, e.accent, F, i === "light")));
+    }));
+  let b = tt(e.name);
+  document.getElementById("ui-name").textContent = b.main;
+  let f = document.getElementById("ui-name-sub");
+  (b.sub
+    ? ((f.textContent = b.sub), f.classList.remove("hidden"))
+    : f.classList.add("hidden"),
+    (document.getElementById("ui-subtitle").textContent = e.subtitle || ""));
+  let s = n.showBonus !== !1 && !!e.bonusText?.trim(),
+    h = n.showRating !== !1;
+  if (
+    ((document.getElementById("ui-bonus-badge").textContent = t.bonusBadge),
+    (document.getElementById("ui-bonus-text").textContent = e.bonusText || ""),
+    document.getElementById("ui-bonus-card").classList.toggle("hidden", !s),
+    document.getElementById("ui-rating-card").classList.toggle("hidden", !h),
+    document
+      .getElementById("ui-feedback-card")
+      .classList.toggle("hidden", !h && !s),
+    (document.getElementById("ui-rate-title").textContent = t.rateTitle),
+    (document.getElementById("ui-rate-sub").textContent = t.rateSub),
+    l.selectedRating > 0)
+  ) {
+    let A = l.selectedRating <= 3;
+    ((document.getElementById("rating-status").textContent = A
+      ? t.yourRatingLow(l.selectedRating)
+      : t.yourRatingHigh(l.selectedRating)),
+      (document.getElementById("modal-rating-status").textContent = A
+        ? t.modalRatingLow(l.selectedRating)
+        : t.modalRatingHigh(l.selectedRating)));
+  } else document.getElementById("rating-status").textContent = t.pickStar;
+  ((document.getElementById("modal-review-title").textContent =
+    t.modalReviewTitle),
+    (document.getElementById("modal-review-sub").textContent =
+      t.modalReviewSub),
+    (document.getElementById("ui-low-title").textContent = t.lowTitle),
+    (document.getElementById("ui-low-sub").textContent = t.lowSub),
+    (document.getElementById("private-message-input").placeholder =
+      t.msgPlaceholder),
+    (document.getElementById("ui-wa-btn-text").textContent = t.waBtn),
+    (document.getElementById("ui-wa-card-title").textContent = t.waCardTitle),
+    (document.getElementById("ui-wa-card-desc").textContent = t.waCardDesc),
+    (document.getElementById("ui-gis-btn-text").textContent = t.gisBtn));
+  let w = document.getElementById("action-menu-btn"),
+    E = !!(
+      (typeof e.menuText == "string" && e.menuText.trim()) ||
+      J ||
+      we(e.menuImages).length ||
+      xe(e.menuCatalog).length
+    ),
+    R = Z(e.menuUrl);
+  w.classList.toggle("hidden", n.showMenu === !1 || !(E || R));
+  let T = document.getElementById("ui-gis-btn"),
+    { preferredUrl: U, webReviewUrl: v } = Oe(e.gisUrl, navigator.userAgent);
+  (U ? (T.href = U) : T.removeAttribute("href"),
+    T.classList.toggle("hidden", !U));
+  let M = document.getElementById("gis-direct-link");
+  ((M.textContent =
+    l.lang === "ru" ? "Оставить отзыв в 2ГИС" : "2GIS-те пікір қалдыру"),
+    M.classList.toggle("hidden", !U));
+  let y = document.getElementById("ui-gis-web-btn");
+  (v ? (y.href = v) : y.removeAttribute("href"),
+    y.classList.toggle(
+      "hidden",
+      !v || !/Android|iPhone|iPad|iPod/i.test(navigator.userAgent),
+    ),
+    (y.textContent = t.gisWebBtn),
+    (document.getElementById("send-wa-feedback-btn").disabled = !ne(
+      e.whatsapp,
+    )),
+    (document.getElementById("ui-menu-title").textContent = a.title),
+    (document.getElementById("ui-menu-desc").textContent = a.description),
+    (document.getElementById("ui-wifi-title").textContent = t.wifiTitle),
+    (document.getElementById("modal-wifi-title").innerHTML =
+      `<span>📶</span> ${t.wifiTitle}`),
+    (document.getElementById("modal-wifi-qr-hint").textContent = t.wifiQrHint),
+    (document.getElementById("modal-wifi-ssid-label").textContent =
+      t.wifiSsidLabel),
+    (document.getElementById("modal-wifi-pwd-label").textContent =
+      t.wifiPwdLabel),
+    (document.getElementById("copy-wifi-pwd-btn").textContent = t.wifiCopyBtn));
+  let X = document.getElementById("action-wifi-btn");
+  (n.showWifi !== !1 && e.wifiName?.trim()
+    ? (X.classList.remove("hidden"),
+      (document.getElementById("ui-wifi-sub").textContent = t.wifiSub(
+        e.wifiName,
+      )),
+      (document.getElementById("modal-wifi-ssid").textContent = e.wifiName),
+      (document.getElementById("modal-wifi-pwd").textContent =
+        e.wifiPass || t.wifiNoPass))
+    : X.classList.add("hidden"),
+    (document.getElementById("ui-ig-title").textContent = t.igTitle),
+    (document.getElementById("ui-ig-desc").textContent = t.igDesc));
+  let x = document.getElementById("action-ig-btn"),
+    z = Z(e.instagramUrl);
+  n.showInstagram !== !1 && z
+    ? (x.classList.remove("hidden"), (x.href = z))
+    : x.classList.add("hidden");
+  let B = document.getElementById("action-tiktok-btn"),
+    C = n.showTikTok !== !1 ? Pe(e.tiktokUrl) : "";
+  (B.classList.toggle("hidden", !C),
+    C ? (B.href = C) : B.removeAttribute("href"),
+    (document.getElementById("ui-tiktok-title").textContent =
+      l.lang === "ru" ? "Наш TikTok" : "TikTok парақшамыз"));
+  let L = document.getElementById("action-wa-btn"),
+    ee = ne(e.whatsapp);
+  n.showWhatsapp !== !1 && ee
+    ? ((L.href = "https://wa.me/" + ee), L.classList.remove("hidden"))
+    : (L.removeAttribute("href"), L.classList.add("hidden"));
+  for (let A of document.querySelectorAll(".action-group"))
+    A.classList.toggle("hidden", !A.querySelector(":scope > :not(.hidden)"));
+  let W = [
+      ["business-info-address", e.address],
+      ["business-info-hours", e.businessHours],
+      ["business-info-note", e.infoNote],
+    ],
+    P = !1;
+  for (let [A, F] of W) {
+    let D = typeof F == "string" ? F.trim() : "",
+      q = document.getElementById(A),
+      te = q.lastElementChild || q;
+    ((te.textContent = D), q.classList.toggle("hidden", !D), P || (P = !!D));
+  }
+  let H = document.getElementById("business-info");
+  (H.setAttribute(
+    "aria-label",
+    l.lang === "ru" ? "О заведении" : "Мекеме туралы",
+  ),
+    H.classList.toggle("hidden", !P),
+    at(),
+    rt(T),
+    ct(e));
+}
+var G;
+function ot() {
+  G = Ne();
+  try {
+    let e = "smart-nfc-review-templates:" + location.pathname + location.search;
+    (sessionStorage.getItem(e) === JSON.stringify(G) &&
+      (G[0][1] = (G[0][1] + 1) % 10),
+      sessionStorage.setItem(e, JSON.stringify(G)));
+  } catch {}
+}
+function rt(e) {
+  let n = document.getElementById("ui-high-sub");
+  ((n.textContent = ""), G || ot());
+  let t = document.getElementById("templates-container"),
+    i = j();
+  t.replaceChildren();
+  let a = Re(l.config.type, l.lang, G),
+    o = !1;
+  function m(g, b) {
+    if (o || !g) return;
+    n.textContent = "";
+    let f = e.getAttribute("href");
+    ((o = !0),
+      se(
+        g,
+        () => {
+          ((o = !1),
+            b && (b.textContent = i.copiedBtn),
+            f && window.location.assign(f));
+        },
+        () => {
+          ((o = !1),
+            (n.textContent =
+              l.lang === "ru"
+                ? "Копирование недоступно. Разрешите доступ к буферу обмена или скопируйте текст вручную."
+                : "Көшіру мүмкін болмады. Браузерде көшіруге рұқсат беріңіз немесе мәтінді қолмен көшіріңіз."));
+        },
+      ));
+  }
+  e.onclick = null;
+  for (let g of a) {
+    let b = document.createElement("div");
+    b.className = "review-template themed-input";
+    let f = document.createElement("p");
+    f.textContent = g;
+    let s = document.createElement("button");
+    ((s.type = "button"), (s.className = "menu-editor-button"));
+    let h = document.createElement("span");
+    ((h.textContent = i.copyReview),
+      (s.title = i.copyReview),
+      s.append(h),
+      s.setAttribute("aria-label", i.gisBtn + " — " + g),
+      (b.onclick = (w) => {
+        let E = window.getSelection();
+        (w.target === f && E?.toString() && E.containsNode(f, !0)) || m(g, h);
+      }),
+      b.append(f, s),
+      t.append(b));
+  }
+}
+const d = (e) => document.getElementById(e),
+  p = (e, n) => (l.lang === "ru" ? n : e),
+  st = {
+    share: "M12 15V3m-5 5 5-5 5 5M5 11H3v10h18V11h-2",
+    sun: "M16 12a4 4 0 1 1-8 0 4 4 0 0 1 8 0M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5",
+    moon: "M20 15A9 9 0 0 1 9 4a9 9 0 1 0 11 11Z",
+    menu: "M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5q-6-2-10 1v14M6 9l2 .2M6 13l2 .2M16 9l2-.2M16 13l2-.2",
+    wifi: "M2 8q10-9 20 0M5.5 12q6.5-6 13 0M9 16q3-3 6 0M12 20v-.3",
+    gift: "M3 9h18v4H3zM5 13v8h14v-8M12 9v12m0-12C1 9 6-4 12 9c6-13 11 0 0 0",
+    pin: "M19 10c0 5-7 12-7 12S5 15 5 10a7 7 0 1 1 14 0M14.5 10a2.5 2.5 0 1 1-5 0 2.5 2.5 0 1 1 5 0",
+    time: "M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0M12 7v5l3 2",
+    lock: "M5 10h14v11H5zM8 10V7a4 4 0 1 1 8 0v3m-4 5v2",
+    close: "M6 6l12 12M18 6 6 18",
+    next: "M9 5l7 7-7 7",
+    prev: "M15 5l-7 7 7 7",
+    expand: "M9 4H4v5m11-5h5v5M4 15v5h5m6 0h5v-5",
+    shrink: "M4 9h5V4m6 0v5h5M9 20v-5H4m16 0h-5v5",
+    plus: "M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0m-2 5 6 6M7 10h6m-3-3v6",
+    minus: "M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0m-2 5 6 6M7 10h6",
+  };
+function _(e) {
+  return (
+    '<svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="' +
+    st[e] +
+    '"/></svg>'
+  );
+}
+function V(e, n, t) {
+  ((e.innerHTML = _(n)), (e.title = t), e.setAttribute("aria-label", t));
+}
+let J = !1;
+function lt(e) {
+  J = e === "demo";
+  const n = document.querySelector(".header-backdrop"),
+    t = Array.from(
+      { length: 19 },
+      (i, a) =>
+        '<path d="M-10 ' +
+        (70 + a * 6) +
+        " Q105 " +
+        (265 - a * 3) +
+        " 241 " +
+        (174 + a * 3) +
+        " T510 " +
+        (60 + a * 6) +
+        '"/>',
+    ).join("");
+  (n.insertAdjacentHTML(
+    "afterbegin",
+    '<svg class="waves" aria-hidden="true" viewBox="0 0 460 280" preserveAspectRatio="none">' +
+      t +
+      "</svg>",
+  ),
+    d("rating-intro").prepend(document.querySelector(".gis-mark")),
+    d("action-menu-btn")
+      .querySelector(".w-10")
+      .insertAdjacentHTML("afterbegin", _("menu")),
+    (d("action-wifi-btn").querySelector(".w-10").innerHTML = _("wifi")));
+  for (const [i, a] of [
+    ["ui-bonus-card", "gift"],
+    ["business-info-address", "pin"],
+    ["business-info-hours", "time"],
+  ])
+    d(i).firstElementChild.innerHTML = _(a);
+  if (
+    ((d("security-lock-trigger").innerHTML = _("lock")),
+    (d("share-card").onclick = async () => {
+      const i = location.href;
+      if (navigator.share)
+        try {
+          await navigator.share({ title: l.config.name, url: i });
+          return;
+        } catch (a) {
+          if (a.name === "AbortError") return;
+        }
+      se(i, null, () => window.prompt(p("Сілтеме", "Ссылка"), i));
+    }),
+    J)
+  ) {
+    n.querySelector(".header-controls").insertAdjacentHTML(
+      "afterbegin",
+      '<span class="demo-tag">DEMO</span>',
+    );
+    for (const i of [
+      "ui-gis-btn",
+      "ui-gis-web-btn",
+      "send-wa-feedback-btn",
+      "templates-container",
+      "action-wa-btn",
+      "action-ig-btn",
+      "action-tiktok-btn",
+    ])
+      d(i).addEventListener(
+        "click",
+        (a) => {
+          (a.preventDefault(),
+            a.stopImmediatePropagation(),
+            re(
+              p(
+                "Демо режимі · Хабарлама жіберілмейді",
+                "Деморежим · Отправка отключена",
+              ),
+            ));
+        },
+        !0,
+      );
+  }
+  for (const i of ["review-modal", "wifi-modal", "sample-menu-modal"]) {
+    const a = d(i);
+    (a.setAttribute("role", "dialog"),
+      a.setAttribute("aria-modal", "true"),
+      a.addEventListener("keydown", (o) => {
+        if (
+          (o.key === "Escape" &&
+            i !== "review-modal" &&
+            (o.stopPropagation(), a.querySelector("[data-close]").click()),
+          o.key !== "Tab")
+        )
+          return;
+        const m = [
+            ...a.querySelectorAll(
+              "button:enabled,a[href],input,textarea,summary",
+            ),
+          ].filter((f) => f.getClientRects().length),
+          g = m[0],
+          b = m.at(-1);
+        (o.shiftKey
+          ? document.activeElement === g
+          : document.activeElement === b) &&
+          (o.preventDefault(), (o.shiftKey ? b : g).focus());
+      }),
+      new MutationObserver((o) => {
+        a.classList.contains("hidden") ||
+          a.classList.contains("closing") ||
+          !o.some((m) => m.oldValue?.split(" ").includes("hidden")) ||
+          ((document.body.style.overflow = "hidden"),
+          a.querySelector("[data-close]").focus({ preventScroll: !0 }));
+      }).observe(a, {
+        attributes: !0,
+        attributeOldValue: !0,
+        attributeFilter: ["class"],
+      }));
+  }
+}
+function dt(e) {
+  e.id === "sample-menu-modal" && e.dispatchEvent(new Event("menu-dismissed"));
+  const n = {
+    "sample-menu-modal": "action-menu-btn",
+    "wifi-modal": "action-wifi-btn",
+    "review-modal": "gis-direct-link",
+  }[e.id];
+  d(n)?.focus({ preventScroll: !0 });
+}
+function ct(e) {
+  (V(
+    d("public-theme-toggle-btn"),
+    l.userTheme === "light" ? "moon" : "sun",
+    p("Теманы ауыстыру", "Сменить тему"),
+  ),
+    V(d("share-card"), "share", p("Бөлісу", "Поделиться")));
+  for (const n of document.querySelectorAll("[data-close]"))
+    V(n, "close", p("Жабу", "Закрыть"));
+  if (
+    ((d("ui-ig-title").textContent = "Instagram"),
+    (d("ui-tiktok-title").textContent = "TikTok"),
+    (d("ui-wifi-title").textContent = "Wi-Fi"),
+    (d("ui-wifi-sub").textContent = e.wifiName || ""),
+    (d("modal-wifi-title").textContent = j().wifiTitle),
+    d("wifi-modal").setAttribute("aria-labelledby", "modal-wifi-title"),
+    (d("copy-wifi-pwd-btn").hidden = !e.wifiPass),
+    (d("ui-menu-title").textContent =
+      e.type === "restaurant"
+        ? p("Мәзір", "Меню")
+        : d("ui-menu-title").textContent),
+    (d("ui-rate-sub").textContent = p(
+      "Жұлдызшаны таңдаңыз",
+      "Выберите оценку",
+    )),
+    e.whatsapp || (d("send-wa-feedback-btn").disabled = !0),
+    J)
+  )
+    for (const n of [
+      "ui-gis-btn",
+      "ui-gis-web-btn",
+      "action-wa-btn",
+      "action-ig-btn",
+      "action-tiktok-btn",
+    ])
+      d(n).href = "#demo";
+}
+function ut() {
+  const e = d("sample-menu-modal"),
+    n = d("menu-list"),
+    t = d("menu-catalog"),
+    i = d("menu-gallery"),
+    a = d("menu-image-viewport"),
+    o = d("menu-image"),
+    m = d("menu-prev"),
+    g = d("menu-next"),
+    b = d("menu-zoom"),
+    f = d("menu-expand"),
+    s = d("menu-tabs"),
+    h = d("menu-list-tab"),
+    w = d("menu-photo-tab"),
+    E = d("menu-image-status"),
+    R = d("menu-retry"),
+    T = d("menu-dots"),
+    U = new Map(),
+    v = new Map();
+  let M = [],
+    y = 0,
+    X,
+    x = 1,
+    z = 0,
+    B = 0,
+    C,
+    L;
+  function ee(r) {
+    if ((t.replaceChildren(), !r.length)) return;
+    const c = document.createElement("input"),
+      u = document.createElement("p");
+    ((c.type = "search"),
+      (c.placeholder = p("Атауы бойынша іздеу", "Поиск по названию")),
+      c.setAttribute("aria-label", c.placeholder),
+      (u.textContent = p("Ештеңе табылмады", "Ничего не найдено")),
+      (u.hidden = !0),
+      u.setAttribute("role", "status"),
+      t.append(c, u));
+    const k = r.map((S) => {
+      const O = document.createElement("details"),
+        N = document.createElement("summary"),
+        Q = document.createElement("ul");
+      ((N.textContent = S.name), (N.className = "menu-category-summary"));
+      for (const I of S.items) {
+        const Y = document.createElement("li"),
+          he = document.createElement("span"),
+          fe = document.createElement("span");
+        ((he.textContent = I.name),
+          (fe.textContent =
+            String(I.price).replace(/\B(?=(\d{3})+(?!\d))/g, " ") + " ₸"),
+          Y.append(he, fe),
+          Q.append(Y));
+        if (I.available === false) fe.textContent = p("Жоқ", "Нет в наличии");
+        if (typeof I.desc === "string") {
+          const desc = document.createElement("small");
+          desc.style.display = "block";
+          desc.textContent = I.desc;
+          he.append(desc);
+        }
+        if (I.photo && Z(I.photo)) {
+          const photo = new Image(64, 64);
+          photo.loading = "lazy";
+          photo.alt = "";
+          photo.style.cssText =
+            "object-fit:cover;border-radius:10px;margin-bottom:6px";
+          photo.onerror = () => photo.remove();
+          photo.src = Z(I.photo);
+          he.prepend(photo);
+        }
+      }
+      return (O.append(N, Q), t.append(O), O);
+    });
+    ((k[0].open = !0),
+      (c.oninput = () => {
+        const S = c.value.trim().toLowerCase();
+        let O = !1;
+        for (const N of k) {
+          const Q = N.firstChild.textContent.toLowerCase().includes(S);
+          let I = !1;
+          for (const Y of N.lastChild.children)
+            ((Y.hidden =
+              !Q && !Y.firstChild.textContent.toLowerCase().includes(S)),
+              I || (I = !Y.hidden));
+          ((N.hidden = !I), (N.open = S ? I : N === k[0]), O || (O = I));
+        }
+        u.hidden = O;
+      }));
+  }
+  function W() {
+    const r = e.classList.contains("full");
+    (V(
+      f,
+      r ? "shrink" : "expand",
+      r ? p("Қалыпты көрініс", "Свернуть") : p("Толық экран", "На весь экран"),
+    ),
+      V(
+        b,
+        x > 1 ? "minus" : "plus",
+        x > 1
+          ? p("Бастапқы өлшем", "Исходный размер")
+          : p("Үлкейту", "Увеличить"),
+      ));
+  }
+  function P() {
+    const r = Math.min(
+        a.clientWidth / o.naturalWidth,
+        a.clientHeight / o.naturalHeight,
+      ),
+      c = Math.max(0, (o.naturalWidth * r * x - a.clientWidth) / 2) || 0,
+      u = Math.max(0, (o.naturalHeight * r * x - a.clientHeight) / 2) || 0;
+    ((z = Math.max(-c, Math.min(z, c))),
+      (B = Math.max(-u, Math.min(B, u))),
+      (o.style.transform =
+        "translate3d(" + z + "px," + B + "px,0) scale(" + x + ")"));
+  }
+  function H() {
+    (v.clear(), (C = L = null), (x = 1), (z = B = 0), P(), W());
+  }
+  function A(r = 0, c = 0) {
+    if (x > 1) return H();
+    ((x = 2.4), (z = -r * (x - 1)), (B = -c * (x - 1)), P(), W());
+  }
+  ((b.onclick = () => A()),
+    (f.onclick = () => {
+      (e.classList.toggle("full"), H());
+    }),
+    new ResizeObserver(() => {
+      i.hidden || P();
+    }).observe(a));
+  function F() {
+    (X?.abort(), (X = null));
+  }
+  async function D(r) {
+    if (r < 0 || r >= M.length) return;
+    (F(), (y = r), H());
+    const c = (X = new AbortController()),
+      u = M[r];
+    ((m.disabled = !r),
+      (g.disabled = r === M.length - 1),
+      (b.disabled = R.hidden = !0),
+      (d("menu-page").textContent = y + 1 + " / " + M.length),
+      [...T.children].forEach((k, S) =>
+        k.setAttribute("aria-current", String(S === y)),
+      ),
+      E.classList.add("loading"),
+      (E.textContent = p("Жүктелуде…", "Загрузка…")),
+      (o.style.visibility = "hidden"),
+      (o.alt = p(y + 1 + "-бет", "Страница " + (y + 1))));
+    try {
+      const k = ie(u)
+        ? U.get(u) ||
+          (await pt(window.frameElement?.businessId || pe(), u, c.signal))
+        : u;
+      if (c.signal.aborted || ((o.src = k), await o.decode(), c.signal.aborted))
+        return;
+      (ie(u) && U.set(u, k),
+        (E.textContent = ""),
+        (o.style.visibility = "visible"),
+        (b.disabled = !1),
+        P());
+    } catch {
+      if (c.signal.aborted) return;
+      (U.delete(u),
+        (R.hidden = !1),
+        (E.textContent = p("Сурет ашылмады", "Не удалось открыть фото")));
+    } finally {
+      c.signal.aborted || E.classList.remove("loading");
+    }
+  }
+  ((R.onclick = () => D(y)),
+    (m.onclick = () => D(y - 1)),
+    (g.onclick = () => D(y + 1)),
+    e.addEventListener("keydown", (r) => {
+      i.hidden ||
+        (r.key === "ArrowLeft" && m.click(),
+        r.key === "ArrowRight" && g.click(),
+        (r.key === "+" || r.key === "=") && b.click(),
+        r.key === "-" && H());
+    }));
+  function q() {
+    const [r, c] = v.values(),
+      u = a.getBoundingClientRect();
+    return {
+      x: (r.clientX + (c || r).clientX - u.left - u.right) / 2,
+      y: (r.clientY + (c || r).clientY - u.top - u.bottom) / 2,
+      distance: c
+        ? Math.hypot(r.clientX - c.clientX, r.clientY - c.clientY)
+        : 0,
+    };
+  }
+  function te() {
+    C = { ...q(), scale: x, dx: z, dy: B, multi: v.size > 1 };
+  }
+  ((a.onpointerdown = (r) => {
+    r.target === R ||
+      r.button !== 0 ||
+      v.size >= 2 ||
+      (a.setPointerCapture(r.pointerId), v.set(r.pointerId, r), te());
+  }),
+    (a.onpointermove = (r) => {
+      if (!v.has(r.pointerId) || b.disabled) return;
+      v.set(r.pointerId, r);
+      const c = q(),
+        u = C;
+      (u.distance &&
+        (x = Math.max(1, Math.min(5, (u.scale * c.distance) / u.distance))),
+        !(x === 1 && !u.distance) &&
+          ((z = c.x + ((u.dx - u.x) * x) / u.scale),
+          (B = c.y + ((u.dy - u.y) * x) / u.scale),
+          P()));
+    }),
+    (a.onpointercancel = () => {
+      (v.clear(), (C = L = null), W());
+    }),
+    (a.onpointerup = (r) => {
+      if (!v.has(r.pointerId)) return;
+      v.set(r.pointerId, r);
+      const c = q(),
+        u = c.x - C.x,
+        k = c.y - C.y;
+      if ((v.delete(r.pointerId), v.size)) {
+        (te(), (C.multi = !0), (L = null));
+        return;
+      }
+      if ((W(), !C.multi)) {
+        if (x === 1 && Math.abs(u) > 48 && Math.abs(u) > 1.4 * Math.abs(k))
+          return D(y + (u < 0 ? 1 : -1));
+        Math.hypot(u, k) > 9 ||
+          b.disabled ||
+          (L &&
+          r.timeStamp - L.time < 320 &&
+          Math.hypot(c.x - L.x, c.y - L.y) < 28
+            ? (A(c.x, c.y), (L = null))
+            : (L = { ...c, time: r.timeStamp }));
+      }
+    }));
+  function de(r) {
+    ((n.hidden = r),
+      (i.hidden = !r),
+      w.setAttribute("aria-pressed", String(r)),
+      h.setAttribute("aria-pressed", String(!r)),
+      (f.hidden = !r),
+      f.classList.remove("hidden"),
+      r ? D(y) : (F(), e.classList.remove("full")));
+  }
+  ((h.onclick = () => de(!1)),
+    (w.onclick = () => {
+      i.hidden && de(!0);
+    }),
+    e.addEventListener("menu-dismissed", () => {
+      (F(), e.classList.remove("full"), o.removeAttribute("src"), v.clear());
+    }),
+    (d("action-menu-btn").onclick = () => {
+      const r = l.config,
+        c = Z(r.menuUrl),
+        u = typeof r.menuText == "string" ? r.menuText.trim() : "",
+        k = xe(r.menuCatalog);
+      if (
+        ((M = J ? r.demoPages : we(r.menuImages)), !u && !M.length && !k.length)
+      ) {
+        c && window.open(c, "_blank", "noopener,noreferrer");
+        return;
+      }
+      ((y = 0),
+        (d("sample-menu-title").textContent = d("ui-menu-title").textContent),
+        ee(k),
+        (d("menu-text").textContent = u));
+      const S = d("menu-external-link");
+      ((S.href = c || "#"),
+        (S.hidden = !c),
+        (S.textContent = p("Сілтемені ашу ↗", "Открыть ссылку ↗")));
+      const O = !!(u || k.length || c);
+      ((s.hidden = !M.length || !O),
+        (h.textContent = p("Тізім", "Список")),
+        (w.textContent = p("Суреттер", "Фото") + " · " + M.length),
+        V(m, "prev", p("Алдыңғы бет", "Предыдущая страница")),
+        V(g, "next", p("Келесі бет", "Следующая страница")),
+        (R.textContent = p("Қайталау", "Повторить")),
+        T.replaceChildren(),
+        (m.hidden = g.hidden = T.hidden = M.length < 2),
+        M.length > 1 &&
+          M.forEach((N, Q) => {
+            const I = document.createElement("button");
+            (I.setAttribute(
+              "aria-label",
+              p(Q + 1 + "-бет", "Страница " + (Q + 1)),
+            ),
+              (I.onclick = () => D(Q)),
+              T.append(I));
+          }),
+        e.classList.remove("hidden"),
+        de(!!M.length && !u && !k.length),
+        (n.scrollTop = 0));
+    }));
+}
+var mt = `<style>:root{--ink:#103b34;--gold:#e0bf82;--page-bg:#081816;--shell-bg:#0e1c1b;--card-bg:#182927;--card-hover:#203633;--input-bg:#0d201e;--text-secondary:#aec1bc;--text-muted:#94aaa5;--modal-sub:#b9cac7;--brand:#b3dfcf;--button:#bee5d7;--on-button:#113b32}
 :root[data-theme=light]{--page-bg:#e6ebe7;--shell-bg:#f5f6f2;--card-hover:#fafbf7;--text-primary:#122d29;--text-secondary:#566d66;--text-muted:#60746d;--input-bg:#f3f6f4;--brand:#11594b;--button:#104d41;--on-button:white}
 body{background:var(--page-bg)}
 .app-shell{max-width:490px;min-height:100dvh}
@@ -530,6 +2035,254 @@ class="py-2.5 px-3.5 rounded-xl accent-bg active:scale-95 font-bold text-xs tran
 </div>
 </div>
 </div>
-`,gt=`https://firestore.googleapis.com/v1/projects/${Ge}/databases/(default)/documents/businesses`;async function pt(e,n,t){if(!/^[a-z0-9_-]+$/.test(e)||!ie(n))throw new Error("invalid-menu-page");let i=await fetch(gt+"/"+e+"/menuPages/"+n,{cache:"no-store",credentials:"omit",signal:t});if(!i.ok)throw new Error("menu-page-unavailable");let{fields:a}=await i.json(),o=a?.image?.stringValue;if(!ve(o))throw new Error("invalid-menu-image");return o}function be(e,n){document.querySelectorAll(`${e} .star-btn`).forEach(t=>{let i=parseInt(t.dataset.star,10),a=i<=n;t.setAttribute("aria-pressed",String(i===n)),t.style.color=a?"var(--accent)":"",t.classList.toggle("text-slate-400/50",!a),t.style.transform=i===n?"scale(1.12)":"scale(1)"})}function bt(){let e=document.getElementById("review-modal"),n=document.getElementById("private-feedback-panel"),t=document.getElementById("public-feedback-panel"),i=document.getElementById("rating-status"),a=document.getElementById("modal-rating-status");function o(s){s=s&&!!ne(l.config.whatsapp),t.classList.toggle("hidden",s),n.classList.toggle("hidden",!s),e.classList.remove("hidden"),document.body.style.overflow="hidden"}document.getElementById("gis-direct-link").addEventListener("click",()=>{be("#modal-star-group",l.selectedRating),l.selectedRating||(a.textContent=j().pickStar),o(!1),e.querySelector('[data-close="review-modal"]').focus({preventScroll:!0})});let m=document.getElementById("rating-intro");m.onclick=()=>document.getElementById("gis-direct-link").click(),m.onkeydown=s=>{(s.key==="Enter"||s.key===" ")&&(s.preventDefault(),m.click())};for(let s of["kk","ru"])document.getElementById(`lang-${s}-btn`).addEventListener("click",()=>{l.lang!==s&&(l.selectedFeedbackTags.clear(),Ye(s),le())});document.getElementById("public-theme-toggle-btn")?.addEventListener("click",()=>{let s=l.userTheme==="light"?"dark":"light";We(s),le()}),window.matchMedia&&window.matchMedia("(prefers-color-scheme: light)").addEventListener("change",()=>{try{localStorage.getItem(K.THEME)||(l.userTheme=ye(),le())}catch{}});function g(s){l.selectedRating=s;let h=j();be("#star-group",s),be("#modal-star-group",s);let w=s<=3;i.textContent=w?h.yourRatingLow(s):h.yourRatingHigh(s),a.textContent=w?h.modalRatingLow(s):h.modalRatingHigh(s),o(w)}function b(s){if(s.classList.contains("closing"))return;function h(){s.classList.add("hidden"),s.classList.remove("closing"),document.body.style.overflow="",dt(s)}if(matchMedia("(prefers-reduced-motion: reduce)").matches)return h();s.classList.add("closing"),setTimeout(h,105)}function f(){b(e)}document.querySelectorAll("#star-group .star-btn, #modal-star-group .star-btn").forEach(s=>{s.addEventListener("click",()=>{g(parseInt(s.dataset.star,10))})}),e.addEventListener("click",s=>{s.target===e&&f()}),document.addEventListener("keydown",s=>{s.key==="Escape"&&!e.classList.contains("hidden")&&f()}),document.getElementById("send-wa-feedback-btn").addEventListener("click",()=>{let s=j(),h=document.getElementById("private-message-input").value.trim(),w=ne(l.config.whatsapp);if(!w)return;let E=l.selectedFeedbackTags.size>0?`${s.waCategory}: ${Array.from(l.selectedFeedbackTags).join(", ")}
-`:"",R=l.selectedRating>0?s.waGreeting(l.config.name,l.selectedRating):l.config.name,T=encodeURIComponent(`${R}
-${E}${h||s.waDefaultMsg}`);window.open(`https://wa.me/${w}?text=${T}`,"_blank","noopener,noreferrer")}),ut(),ft();for(let s of["sample-menu-modal","wifi-modal"]){let h=document.getElementById(s);h.addEventListener("click",w=>{w.target===h&&b(h)})}document.querySelectorAll("[data-close]").forEach(s=>{s.addEventListener("click",()=>{b(document.getElementById(s.dataset.close))})})}function ht({status:e,data:n}){let t=document.getElementById("cloud-status");if(t.insertAdjacentHTML("afterend",mt),document.querySelector(".header-backdrop").after(t),e==="ready"){l.config=oe(n);let i=pe();$e(i,l.config);let a=document.getElementById("security-lock-trigger");a.classList.remove("hidden");let o=0;a.addEventListener("click",()=>{++o===5&&location.assign(Xe(i,!0))})}else e==="demo"?l.config=oe(n):e==="legacy"&&_e();lt(e),bt(),ze(()=>{let i=document.querySelector("#review-modal:not(.hidden) [data-close], #wifi-modal:not(.hidden) [data-close], #sample-menu-modal:not(.hidden) [data-close]");return i?(i.click(),!1):(re(l.lang==="ru"?"Ещё раз для выхода":"Шығу үшін қайта басыңыз"),!1)}),e==="ready"||e==="legacy"||e==="demo"?le():Ce(l.userTheme,l.config.accent)}function ft(){const e=d("modal-wifi-qr"),n=d("modal-wifi-qr-hint"),t=d("copy-wifi-pwd-btn");let i=0,a;const o=()=>re(p("Көшіру мүмкін болмады. Мәтінді басып тұрып көшіріңіз.","Не удалось скопировать. Нажмите и удерживайте текст."));d("action-wifi-btn").addEventListener("click",async()=>{const{wifiName:m,wifiPass:g}=l.config,b=++i;d("wifi-modal").classList.remove("hidden"),d("wifi-ssid-copy").textContent=p("Атауын көшіру","Копировать имя"),d("wifi-open").hidden=!!g,d("wifi-open").textContent=p("Ашық желі · Құпиясөз қажет емес","Открытая сеть · Пароль не нужен"),d("wifi-secret").hidden=!g,clearTimeout(a),t.textContent=j().wifiCopyBtn,n.textContent=p("QR-код дайындалуда…","Создаём QR-код…"),e.parentElement.hidden=!1,e.style.visibility="hidden",e.removeAttribute("src"),e.alt=p("Wi-Fi желісіне қосылу коды","Код подключения к Wi-Fi");try{const{renderWifi:f}=await import("./wifi-qr.js?v=5a0579f36bd8");if(b!==i)return;e.src=f(m,g||""),e.style.visibility="visible",n.textContent=J?p("Демо · Бұл сынақ желісі","Демо · Это тестовая сеть"):g?p("Басқа телефонмен сканерлеңіз немесе төмендегі құпиясөзді көшіріңіз.","Сканируйте другим телефоном или скопируйте пароль ниже."):p("QR-кодты сканерлеңіз немесе Wi-Fi баптауларынан желіні таңдаңыз.","Сканируйте код или выберите сеть в настройках Wi-Fi.")}catch{if(b!==i)return;e.parentElement.hidden=!0,n.textContent=p("QR-код ашылмады. Wi-Fi баптауларынан желіні таңдаңыз.","QR-код недоступен. Выберите сеть в настройках Wi-Fi.")}}),d("wifi-ssid-copy").onclick=()=>se(l.config.wifiName,null,o),t.onclick=()=>{l.config.wifiPass&&se(l.config.wifiPass,()=>{clearTimeout(a),t.textContent=j().copiedBtn,a=setTimeout(()=>t.textContent=j().wifiCopyBtn,1700)},o)}}export{ht as mount};
+`,
+  gt = `https://firestore.googleapis.com/v1/projects/${Ge}/databases/(default)/documents/businesses`;
+async function pt(e, n, t) {
+  if (!/^[a-z0-9_-]+$/.test(e) || !ie(n)) throw new Error("invalid-menu-page");
+  let i = await fetch(gt + "/" + e + "/menuPages/" + n, {
+    cache: "no-store",
+    credentials: "omit",
+    signal: t,
+  });
+  if (!i.ok) throw new Error("menu-page-unavailable");
+  let { fields: a } = await i.json(),
+    o = a?.image?.stringValue;
+  if (!ve(o)) throw new Error("invalid-menu-image");
+  return o;
+}
+function be(e, n) {
+  document.querySelectorAll(`${e} .star-btn`).forEach((t) => {
+    let i = parseInt(t.dataset.star, 10),
+      a = i <= n;
+    (t.setAttribute("aria-pressed", String(i === n)),
+      (t.style.color = a ? "var(--accent)" : ""),
+      t.classList.toggle("text-slate-400/50", !a),
+      (t.style.transform = i === n ? "scale(1.12)" : "scale(1)"));
+  });
+}
+function bt() {
+  let e = document.getElementById("review-modal"),
+    n = document.getElementById("private-feedback-panel"),
+    t = document.getElementById("public-feedback-panel"),
+    i = document.getElementById("rating-status"),
+    a = document.getElementById("modal-rating-status");
+  function o(s) {
+    ((s = s && !!ne(l.config.whatsapp)),
+      t.classList.toggle("hidden", s),
+      n.classList.toggle("hidden", !s),
+      e.classList.remove("hidden"),
+      (document.body.style.overflow = "hidden"));
+  }
+  document.getElementById("gis-direct-link").addEventListener("click", () => {
+    (be("#modal-star-group", l.selectedRating),
+      l.selectedRating || (a.textContent = j().pickStar),
+      o(!1),
+      e
+        .querySelector('[data-close="review-modal"]')
+        .focus({ preventScroll: !0 }));
+  });
+  let m = document.getElementById("rating-intro");
+  ((m.onclick = () => document.getElementById("gis-direct-link").click()),
+    (m.onkeydown = (s) => {
+      (s.key === "Enter" || s.key === " ") && (s.preventDefault(), m.click());
+    }));
+  for (let s of ["kk", "ru"])
+    document.getElementById(`lang-${s}-btn`).addEventListener("click", () => {
+      l.lang !== s && (l.selectedFeedbackTags.clear(), Ye(s), le());
+    });
+  (document
+    .getElementById("public-theme-toggle-btn")
+    ?.addEventListener("click", () => {
+      let s = l.userTheme === "light" ? "dark" : "light";
+      (We(s), le());
+    }),
+    window.matchMedia &&
+      window
+        .matchMedia("(prefers-color-scheme: light)")
+        .addEventListener("change", () => {
+          try {
+            localStorage.getItem(K.THEME) || ((l.userTheme = ye()), le());
+          } catch {}
+        }));
+  function g(s) {
+    l.selectedRating = s;
+    let h = j();
+    (be("#star-group", s), be("#modal-star-group", s));
+    let w = s <= 3;
+    ((i.textContent = w ? h.yourRatingLow(s) : h.yourRatingHigh(s)),
+      (a.textContent = w ? h.modalRatingLow(s) : h.modalRatingHigh(s)),
+      o(w));
+  }
+  function b(s) {
+    if (s.classList.contains("closing")) return;
+    function h() {
+      (s.classList.add("hidden"),
+        s.classList.remove("closing"),
+        (document.body.style.overflow = ""),
+        dt(s));
+    }
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return h();
+    (s.classList.add("closing"), setTimeout(h, 105));
+  }
+  function f() {
+    b(e);
+  }
+  (document
+    .querySelectorAll("#star-group .star-btn, #modal-star-group .star-btn")
+    .forEach((s) => {
+      s.addEventListener("click", () => {
+        g(parseInt(s.dataset.star, 10));
+      });
+    }),
+    e.addEventListener("click", (s) => {
+      s.target === e && f();
+    }),
+    document.addEventListener("keydown", (s) => {
+      s.key === "Escape" && !e.classList.contains("hidden") && f();
+    }),
+    document
+      .getElementById("send-wa-feedback-btn")
+      .addEventListener("click", () => {
+        let s = j(),
+          h = document.getElementById("private-message-input").value.trim(),
+          w = ne(l.config.whatsapp);
+        if (!w) return;
+        let E =
+            l.selectedFeedbackTags.size > 0
+              ? `${s.waCategory}: ${Array.from(l.selectedFeedbackTags).join(", ")}
+`
+              : "",
+          R =
+            l.selectedRating > 0
+              ? s.waGreeting(l.config.name, l.selectedRating)
+              : l.config.name,
+          T = encodeURIComponent(`${R}
+${E}${h || s.waDefaultMsg}`);
+        window.open(
+          `https://wa.me/${w}?text=${T}`,
+          "_blank",
+          "noopener,noreferrer",
+        );
+      }),
+    ut(),
+    ft());
+  for (let s of ["sample-menu-modal", "wifi-modal"]) {
+    let h = document.getElementById(s);
+    h.addEventListener("click", (w) => {
+      w.target === h && b(h);
+    });
+  }
+  document.querySelectorAll("[data-close]").forEach((s) => {
+    s.addEventListener("click", () => {
+      b(document.getElementById(s.dataset.close));
+    });
+  });
+}
+function ht({ status: e, data: n }) {
+  let t = document.getElementById("cloud-status");
+  if (
+    (t.insertAdjacentHTML("afterend", mt),
+    document.querySelector(".header-backdrop").after(t),
+    e === "ready")
+  ) {
+    l.config = oe(n);
+    let i = pe();
+    if (!window.frameElement?.draft) $e(i, l.config);
+    let a = document.getElementById("security-lock-trigger");
+    if (!window.frameElement?.draft) a.classList.remove("hidden");
+    let o = 0;
+    a.addEventListener("click", () => {
+      ++o === 5 && location.assign(Xe(i, !0));
+    });
+  } else e === "demo" ? (l.config = oe(n)) : e === "legacy" && _e();
+  (lt(e),
+    bt(),
+    !window.frameElement?.draft &&
+      ze(() => {
+        let i = document.querySelector(
+          "#review-modal:not(.hidden) [data-close], #wifi-modal:not(.hidden) [data-close], #sample-menu-modal:not(.hidden) [data-close]",
+        );
+        return i
+          ? (i.click(), !1)
+          : (re(
+              l.lang === "ru"
+                ? "Ещё раз для выхода"
+                : "Шығу үшін қайта басыңыз",
+            ),
+            !1);
+      }),
+    e === "ready" || e === "legacy" || e === "demo"
+      ? le()
+      : Ce(l.userTheme, l.config.accent));
+}
+function ft() {
+  const e = d("modal-wifi-qr"),
+    n = d("modal-wifi-qr-hint"),
+    t = d("copy-wifi-pwd-btn");
+  let i = 0,
+    a;
+  const o = () =>
+    re(
+      p(
+        "Көшіру мүмкін болмады. Мәтінді басып тұрып көшіріңіз.",
+        "Не удалось скопировать. Нажмите и удерживайте текст.",
+      ),
+    );
+  (d("action-wifi-btn").addEventListener("click", async () => {
+    const { wifiName: m, wifiPass: g } = l.config,
+      b = ++i;
+    (d("wifi-modal").classList.remove("hidden"),
+      (d("wifi-ssid-copy").textContent = p("Атауын көшіру", "Копировать имя")),
+      (d("wifi-open").hidden = !!g),
+      (d("wifi-open").textContent = p(
+        "Ашық желі · Құпиясөз қажет емес",
+        "Открытая сеть · Пароль не нужен",
+      )),
+      (d("wifi-secret").hidden = !g),
+      clearTimeout(a),
+      (t.textContent = j().wifiCopyBtn),
+      (n.textContent = p("QR-код дайындалуда…", "Создаём QR-код…")),
+      (e.parentElement.hidden = !1),
+      (e.style.visibility = "hidden"),
+      e.removeAttribute("src"),
+      (e.alt = p("Wi-Fi желісіне қосылу коды", "Код подключения к Wi-Fi")));
+    try {
+      const { renderWifi: f } = await import("./wifi-qr.js?v=5a0579f36bd8");
+      if (b !== i) return;
+      ((e.src = f(m, g || "")),
+        (e.style.visibility = "visible"),
+        (n.textContent = J
+          ? p("Демо · Бұл сынақ желісі", "Демо · Это тестовая сеть")
+          : g
+            ? p(
+                "Басқа телефонмен сканерлеңіз немесе төмендегі құпиясөзді көшіріңіз.",
+                "Сканируйте другим телефоном или скопируйте пароль ниже.",
+              )
+            : p(
+                "QR-кодты сканерлеңіз немесе Wi-Fi баптауларынан желіні таңдаңыз.",
+                "Сканируйте код или выберите сеть в настройках Wi-Fi.",
+              )));
+    } catch {
+      if (b !== i) return;
+      ((e.parentElement.hidden = !0),
+        (n.textContent = p(
+          "QR-код ашылмады. Wi-Fi баптауларынан желіні таңдаңыз.",
+          "QR-код недоступен. Выберите сеть в настройках Wi-Fi.",
+        )));
+    }
+  }),
+    (d("wifi-ssid-copy").onclick = () => se(l.config.wifiName, null, o)),
+    (t.onclick = () => {
+      l.config.wifiPass &&
+        se(
+          l.config.wifiPass,
+          () => {
+            (clearTimeout(a),
+              (t.textContent = j().copiedBtn),
+              (a = setTimeout(() => (t.textContent = j().wifiCopyBtn), 1700)));
+          },
+          o,
+        );
+    }));
+}
+export { ht as mount };

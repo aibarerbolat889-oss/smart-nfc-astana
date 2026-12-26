@@ -38,7 +38,10 @@ export function wifiMatrix(ssid,password){
   return QrCode.encodeSegments(parts,QrCode.Ecc.MEDIUM);
 }
 export function renderWifi(ssid,password){
-  const qr=wifiMatrix(ssid,password);
+  return renderMatrix(wifiMatrix(ssid,password));
+}
+export function renderLink(url){return renderMatrix(qrcodegen.QrCode.encodeText(url,qrcodegen.QrCode.Ecc.MEDIUM));}
+function renderMatrix(qr){
   const edge=qr.size+8, scale=Math.max(4,Math.ceil(640/edge));
   const canvas=document.createElement("canvas");
   canvas.width=canvas.height=edge*scale;
