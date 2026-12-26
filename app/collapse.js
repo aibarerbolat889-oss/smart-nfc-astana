@@ -16,6 +16,10 @@ export function collapse(
     el.style.transform = `translate3d(${x}px,${y}px,0) scale(${scale})`;
   };
   const items = [logo, ...lines];
+  const theme = controls.querySelector(
+    '#public-theme-toggle-btn,[data-act="theme"]',
+  );
+  const fading = [...controls.children].filter((el) => el !== theme);
   function paint() {
     frame = 0;
     if (!active || !geometry) return;
@@ -23,10 +27,13 @@ export function collapse(
       geometry;
     const p = clamp((scrollY - top) / 120);
     const opacity = clamp(1 - p * 2.4);
-    controls.style.opacity = opacity;
-    controls.style.pointerEvents = opacity === 0 ? "none" : "";
-    controls.inert = opacity === 0;
-    pos(controls, 0, -16 * p);
+    for (const el of fading) {
+      el.style.opacity = opacity;
+      el.style.pointerEvents = opacity === 0 ? "none" : "";
+      if (el.inert !== (opacity === 0)) el.inert = opacity === 0;
+      pos(el, 0, -16 * p);
+    }
+    if (theme) pos(theme, 0, geometry.themeOffset * p);
     // Lead with the logo, so the two bounding boxes never cross.
     const textProgress = p * (0.52 + 0.48 * p);
     const left = 1 - (1 - p) ** 4;
@@ -79,14 +86,16 @@ export function collapse(
     header.classList.remove("fold-head");
     sheet.classList.remove("fold-sheet");
     container.classList.remove("fold-root");
-    for (const el of [...items, controls, sheet])
+    for (const el of [...items, ...controls.children, sheet])
       el.style.removeProperty("transform");
     for (const key of ["--lip", "--head-height", "--head-bg"])
       sheet.style.removeProperty(key);
     header.style.removeProperty("clip-path");
-    controls.style.removeProperty("opacity");
-    controls.style.removeProperty("pointer-events");
-    controls.inert = false;
+    for (const el of fading) {
+      el.style.removeProperty("opacity");
+      el.style.removeProperty("pointer-events");
+      el.inert = false;
+    }
   }
   function measure() {
     if (!mobile.matches || reduced.matches) {
@@ -112,7 +121,9 @@ export function collapse(
       mark = box(logo);
     if (!mark.w || !rect.width) return;
     const inset = parseFloat(getComputedStyle(pin).paddingTop) || 0;
-    const width = rect.width - 74 - 16;
+    if (theme) theme.style.transform = "none";
+    const toggle = theme ? box(theme) : null;
+    const width = (toggle ? toggle.x - 12 : rect.width - 16) - 74;
     const scale = Math.min(0.76, width / Math.max(1, ...rows.map((r) => r.w)));
     const height =
       rows.reduce((h, r) => h + r.h * scale, 0) +
@@ -129,6 +140,9 @@ export function collapse(
     sheet.style.setProperty("--head-height", expanded + "px");
     sheet.style.setProperty("--head-bg", getComputedStyle(header).background);
     geometry = {
+      themeOffset: toggle
+        ? inset + (compact - inset - toggle.h) / 2 - toggle.y
+        : 0,
       compact,
       expanded,
       inset,

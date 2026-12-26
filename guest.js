@@ -1,3 +1,6 @@
+import { colorGis } from "./app/gis-color.js";
+import { classicContacts } from "./app/swipe.js";
+import { guestNavigation, leaveReview } from "./app/navigation.js";
 import {
   bindLogo as Se,
   paint as Ie,
@@ -27,46 +30,7 @@ import {
     LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
     OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
     SOFTWARE
-WhatsApp icon from Simple Icons. */ function ze(e, n = null) {
-  let t, i;
-  function a() {
-    (clearTimeout(t),
-      history.state?.nfcGuard || history.pushState({ nfcGuard: !0 }, ""));
-  }
-  function o() {
-    !n ||
-      !window.CloseWatcher ||
-      (n.classList.contains("hidden")
-        ? (i?.destroy(), (i = null))
-        : !i &&
-          !document.querySelector("dialog[open]") &&
-          ((i = new CloseWatcher()),
-          (i.onclose = () => {
-            ((i = null),
-              document.querySelector("dialog[open]") || e(),
-              setTimeout(o, 0));
-          })));
-  }
-  n &&
-    (new MutationObserver(o).observe(n, {
-      attributes: !0,
-      attributeFilter: ["class"],
-    }),
-    document.addEventListener("close", o, !0));
-  for (let m of ["pointerup", "keydown", "click", "input"])
-    document.addEventListener(
-      m,
-      (g) => {
-        g.isTrusted && a();
-      },
-      !0,
-    );
-  (window.addEventListener("pagehide", () => clearTimeout(t)),
-    window.addEventListener("popstate", (m) => {
-      m.state?.nfcGuard ||
-        (e() ? history.forward() : (t = setTimeout(a, 2400)));
-    }));
-}
+WhatsApp icon from Simple Icons. */
 var ce = {
   restaurant: [
     "🍽️",
@@ -904,6 +868,8 @@ function le() {
   (U ? (T.href = U) : T.removeAttribute("href"),
     T.classList.toggle("hidden", !U));
   let M = document.getElementById("gis-direct-link");
+  colorGis(M, e.gisColor);
+  colorGis(T, e.gisColor);
   ((M.textContent =
     l.lang === "ru" ? "Оставить отзыв в 2ГИС" : "2GIS-те пікір қалдыру"),
     M.classList.toggle("hidden", !U));
@@ -1008,7 +974,7 @@ function rt(e) {
         () => {
           ((o = !1),
             b && (b.textContent = i.copiedBtn),
-            f && window.location.assign(f));
+            f && (leaveReview(), window.location.assign(f)));
         },
         () => {
           ((o = !1),
@@ -1965,7 +1931,7 @@ style="border-color: var(--modal-border);">
 class="w-full py-3.5 px-4 rounded-2xl bg-[#26B34B] hover:bg-[#209e41] active:scale-[0.99] transition text-white font-bold text-sm flex items-center justify-center gap-2 shadow-lg shadow-[#26B34B]/25">
 <span id="ui-gis-btn-text">2GIS-те пікір қалдыру</span>
 </a>
-<a id="ui-gis-web-btn" target="_blank" rel="noopener noreferrer"
+<a id="ui-gis-web-btn" target="_self" rel="noopener noreferrer"
 class="hidden block text-center text-xs underline">Браузерде ашу</a>
 </div>
 </div>
@@ -2061,6 +2027,10 @@ function be(e, n) {
   });
 }
 function bt() {
+  for (const link of document.querySelectorAll("#ui-gis-btn,#ui-gis-web-btn"))
+    link.addEventListener("click", (e) => {
+      if (!e.defaultPrevented) leaveReview();
+    });
   let e = document.getElementById("review-modal"),
     n = document.getElementById("private-feedback-panel"),
     t = document.getElementById("public-feedback-panel"),
@@ -2197,23 +2167,12 @@ function ht({ status: e, data: n }) {
   } else e === "demo" ? (l.config = oe(n)) : e === "legacy" && _e();
   (lt(e),
     bt(),
-    !window.frameElement?.draft &&
-      ze(() => {
-        let i = document.querySelector(
-          "#review-modal:not(.hidden) [data-close], #wifi-modal:not(.hidden) [data-close], #sample-menu-modal:not(.hidden) [data-close]",
-        );
-        return i
-          ? (i.click(), !1)
-          : (re(
-              l.lang === "ru"
-                ? "Ещё раз для выхода"
-                : "Шығу үшін қайта басыңыз",
-            ),
-            !1);
-      }),
+    !window.frameElement?.draft && guestNavigation(),
     e === "ready" || e === "legacy" || e === "demo"
       ? le()
       : Ce(l.userTheme, l.config.accent));
+  if (["ready", "demo", "legacy"].includes(e))
+    classicContacts(l.config, e === "demo" || !!window.frameElement?.draft);
 }
 function ft() {
   const e = d("modal-wifi-qr"),

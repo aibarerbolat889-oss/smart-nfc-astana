@@ -39,6 +39,7 @@ export function setLanguage(v) {
   store(key, v);
 }
 const paths = {
+  sun: "M16 12a4 4 0 1 1-8 0 4 4 0 1 1 8 0M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5",
   share: "M12 15V3m-5 5 5-5 5 5M5 11H3v10h18V11h-2",
   theme: "M21 14A9 9 0 0 1 10 3a9 9 0 0 0 11 11Z",
   menu: "M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5q-6-2-10 1v14M6 9l2 .2M6 13l2 .2",

@@ -9,7 +9,7 @@ import {
   link,
   str,
 } from "./core.js";
-import { webUrl, whatsappNumber } from "../js/links.js";
+import { webUrl } from "../js/links.js";
 export function extras(data, id, preview) {
   const sheet = $(".curved-sheet"),
     ru = () => document.documentElement.lang === "ru";
@@ -57,34 +57,7 @@ export function extras(data, id, preview) {
     sections.info.append(map);
   }
   if (data.offer && blocks.showPromo !== false) sections.promo = make();
-  const phone = whatsappNumber(str(data.phone));
-  let call, save;
-  if (phone && blocks.showPhone !== false) {
-    const s = make();
-    s.style.order = orderOf(data.order).indexOf("social");
-    call = anchor("tel:+" + phone, "", "call");
-    save = anchor("#", "", "");
-    save.download = "contact.vcf";
-    save.onclick = (e) => {
-      if (preview) return e.preventDefault();
-      const name = str(data.name).replace(/[\r\n;,\\]/g, " ");
-      save.href =
-        "data:text/vcard;charset=utf-8," +
-        encodeURIComponent(
-          [
-            "BEGIN:VCARD",
-            "VERSION:3.0",
-            "FN:" + name,
-            "N:" + name + ";;;;",
-            "TEL:+" + phone,
-            "URL:" + link(id),
-            "END:VCARD",
-            "",
-          ].join("\r\n"),
-        );
-    };
-    s.append(call, save);
-  }
+  sections.social = sections.social.closest(".swipe-wrap") || sections.social;
   if (Array.isArray(data.photos) && blocks.showGallery !== false) {
     const list = data.photos.map(webUrl).filter(Boolean).slice(0, 8);
     if (list.length) {
@@ -133,10 +106,6 @@ export function extras(data, id, preview) {
           ? "Сейчас закрыто"
           : "Қазір жабық";
     if (map) map.textContent = ru() ? "Открыть на карте ↗" : "Картадан ашу ↗";
-    if (call) {
-      call.textContent = (ru() ? "Позвонить +" : "Қоңырау шалу +") + phone;
-      save.textContent = ru() ? "Сохранить контакт" : "Контакт сақтау";
-    }
     if (sections.promo) {
       const today = astana().slice(0, 10);
       sections.promo.hidden = !(

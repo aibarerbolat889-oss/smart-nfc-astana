@@ -199,12 +199,41 @@ const { createMockUserToken } = require("@firebase/util");
     await click("stats");
     await page.waitForSelector(".counts b");
     await view("stats");
-    assert.equal(await page.locator(".counts b").nth(2).textContent(), "1");
+    assert.equal(await page.locator('[data-key="wifi"] b').textContent(), "1");
+    await click("share");
+    assert.equal(
+      await page.locator('[data-key="wifi"] b').textContent(),
+      "100%",
+    );
+    await click("amount");
+    await click("1");
+    await page.waitForSelector('[data-key="wifi"] b');
+    assert.equal(await page.locator('[data-key="wifi"] b').textContent(), "1");
+    await click("30");
+    await page.waitForSelector('[data-key="wifi"] b');
+    await size("stats");
     console.log("stats", await page.locator(".counts").innerText());
     await click("close");
     await page.click("#sec-design summary");
     await click("design:3");
     await view("design");
+    await page.click("#sec-review summary");
+    await page.fill('[data-field="gisColor"]', "#25468c");
+    assert.equal(
+      await page
+        .locator(".gis-sample")
+        .evaluate((el) => el.style.backgroundColor),
+      "rgb(37, 70, 140)",
+    );
+    await click("gisGreen");
+    assert.equal(await page.inputValue('[data-field="gisColor"]'), "#26b34b");
+    await page
+      .locator("#sec-review")
+      .evaluate((el) => el.scrollIntoView({ block: "center" }));
+    await page.waitForTimeout(350);
+    await view("gis-color");
+    await page.click('[data-swatch="#25468c"]');
+    assert.equal(await page.inputValue('[data-field="gisColor"]'), "#25468c");
     await page.click("#sec-promo summary");
     await page.fill("[data-field=offer]", "–20%");
     await page.fill("[data-field=offerEnd]", "2030-12-31");
@@ -225,7 +254,21 @@ const { createMockUserToken } = require("@firebase/util");
     await view("save");
     await page.goto(url + "/?id=okadzaki");
     await page.waitForSelector(".hero");
+    assert.equal(
+      await page
+        .locator('[data-act="review"]')
+        .evaluate((el) => getComputedStyle(el).backgroundColor),
+      "rgb(37, 70, 140)",
+    );
     await view("modern");
+    const wa = page.locator('a[data-event="wa"] img');
+    assert.equal(await wa.getAttribute("src"), "./assets/icons/whatsapp.svg");
+    assert.ok(await wa.evaluate((el) => el.complete && el.naturalWidth > 0));
+    await page.evaluate(() => scrollTo(0, 160));
+    await page.waitForTimeout(300);
+    await page
+      .locator(".social")
+      .screenshot({ path: "test-results/social.png" });
     await size("modern");
     await click("wifi");
     await page.waitForSelector(".qr img");

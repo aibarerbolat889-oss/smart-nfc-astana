@@ -1,3 +1,4 @@
+import { colorGis } from "./gis-color.js";
 import {
   $,
   all,
@@ -184,6 +185,7 @@ export async function interact({
   );
   const text = tr("Пікіріңіз", "Ваш отзыв", "Your feedback");
   box.innerHTML = `<div class="stars">${[1, 2, 3, 4, 5].map((n) => only("rate" + n, "star", n + " / 5")).join("")}</div><div class="chips">${tags.map((t) => btn("tag", t)).join("")}</div><label>${text}<textarea maxlength="1200" rows="3"></textarea></label><small>${tr("Мәтінді өзіңіз тексеріп, жіберіңіз.", "Проверьте и отправьте текст самостоятельно.", "Review and submit the message yourself.")}</small><div class="stack">${wa ? btn("wa", send, low || !link ? "primary" : "") : ""}${link ? btn("gis", review, low ? "" : "primary") : ""}${gis.webReviewUrl && link !== gis.webReviewUrl ? btn("web", tr("Браузерде ашу", "В браузере", "Open in browser")) : ""}</div>${link ? `<details><summary>${tr("Мәтін үлгілері", "Примеры текста", "Writing ideas")}</summary><div class="examples"></div></details>` : ""}`;
+  colorGis($('[data-act="gis"]', box), p.gisColor);
   function paint() {
     all(".stars button", box).forEach((el, i) => {
       el.setAttribute("aria-pressed", i < rating);
@@ -227,6 +229,7 @@ export async function interact({
       if (blocked) return prevent();
       if (field.value.trim()) await copy(field.value);
       event("gis");
+      d.close();
       location.assign(key === "web" ? gis.webReviewUrl : link);
     });
   if (link) {

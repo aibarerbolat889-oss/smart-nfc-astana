@@ -46,10 +46,11 @@ service cloud.firestore {
       let links = data.get('photos', []);
       let pages = data.get('menuImages', []);
       return data.diff(resource.data).affectedKeys().hasOnly([
-        'design', 'order', 'photos', 'phone', 'offer', 'offerStart', 'offerEnd', 'type', 'theme', 'accent', 'logo', 'name', 'subtitle', 'gisUrl',
+        'gisColor','design', 'order', 'photos', 'phone', 'offer', 'offerStart', 'offerEnd', 'type', 'theme', 'accent', 'logo', 'name', 'subtitle', 'gisUrl',
         'whatsapp', 'bonusText', 'menuUrl', 'menuText', 'menuCatalog', 'menuImages', 'wifiName', 'wifiPass',
         'instagramUrl', 'tiktokUrl', 'address', 'businessHours', 'infoNote', 'blocks', 'updatedAt', 'version'
       ])
+      && data.get('gisColor','#26b34b') is string && data.get('gisColor','#26b34b').matches('^#[0-9a-fA-F]{6}$')
       && data.get('design','') is string && data.get('design','').size() <= 40
       && data.get('phone','') is string && data.get('phone','').size() <= 30
       && data.get('offer','') is string && data.get('offer','').size() <= 320

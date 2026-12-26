@@ -1,3 +1,4 @@
+import { guestNavigation } from "./navigation.js";
 import {
   app,
   $,
@@ -25,6 +26,7 @@ export async function render(data, id, demo, preview = false) {
   if (!classic) {
     const [{ card }] = await Promise.all([import("./card.js"), css("style")]);
     card(app, data, { id, demo, preview });
+    if (!preview) guestNavigation();
     let dispose;
     function bind() {
       dispose?.();
@@ -87,6 +89,7 @@ export async function render(data, id, demo, preview = false) {
     "ui-gis-btn": "gis",
     "ui-gis-web-btn": "gis",
     "action-wa-btn": "wa",
+    "action-call-btn": "call",
     "action-ig-btn": "ig",
     "action-tiktok-btn": "tt",
     "send-wa-feedback-btn": "wa",

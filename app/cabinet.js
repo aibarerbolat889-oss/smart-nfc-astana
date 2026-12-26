@@ -21,7 +21,6 @@ import {
   loading,
   retry,
   stack,
-  events,
   validId,
   back,
 } from "./core.js";
@@ -312,43 +311,11 @@ export async function showLinks(id) {
 export function qr(src, id) {
   return `<img src="${src}" alt="QR"><a class="btn wide" href="${src}" download="${esc(id)}.png">${tr("QR жүктеу", "Скачать QR", "Download QR")} · PNG</a>`;
 }
-async function statistics(id) {
-  const d = modal(
-    stats(),
-    `<div class="row">${[tr("Бүгін", "Сегодня", "Today"), tr("7 күн", "7 дней", "7 days"), tr("30 күн", "30 дней", "30 days")].map((s, i) => btn([1, 7, 30][i], s)).join("")}</div><div class="counts" role="status"></div><small>${tr("Астана уақыты. Әр ашылу мен басу саналады. Бұл бірегей адамдар немесе жіберілген хабарламалар саны емес.", "Время Астаны. Учитываются открытия и нажатия, а не уникальные люди или отправленные сообщения.", "Astana time. Counts views and taps, not unique visitors or sent messages.")}</small>`,
-  );
-  let controller;
-  d.addEventListener("close", () => controller?.abort());
-  async function load(days) {
-    controller?.abort();
-    controller = new AbortController();
-    const signal = controller.signal,
-      box = $(".counts", d);
-    const timer = setTimeout(() => {
-      if (!signal.aborted) controller.abort("timeout");
-    }, 12000);
-    all("[data-act]", $(".inner>.row", d)).forEach((el) =>
-      el.setAttribute("aria-pressed", el.dataset.act === String(days)),
-    );
-    box.textContent = loading();
-    try {
-      const rows = await db.totals(id, days, signal);
-      if (!signal.aborted)
-        box.innerHTML = rows
-          .map(
-            ([k, n]) =>
-              `<div class="row"><span>${events()[k]}</span><b>${n.toLocaleString(lang)}</b></div>`,
-          )
-          .join("");
-    } catch {
-      if (!signal.aborted || signal.reason === "timeout") {
-        box.innerHTML = failed() + btn("retry", retry());
-        action("retry", () => load(days), box);
-      }
-    } finally {
-      clearTimeout(timer);
-    }
+async function statistics(id, name) {
+  try {
+    const { openReport } = await import("./report.js");
+    if (edit) openReport(name, (days, signal) => db.totals(id, days, signal));
+  } catch {
+    toast(failed());
   }
-  for (const n of [1, 7, 30]) action(n, () => load(n), d);
-  load(7);
 }

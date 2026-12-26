@@ -1,3 +1,5 @@
+import { picker, bindPicker } from "./gis-picker.js";
+import { gisColor } from "./gis-color.js";
 import {
   app,
   $,
@@ -96,6 +98,7 @@ function draft(p, uid) {
     type: Object.hasOwn(types(), p.type) ? p.type : "universal",
     theme: p.theme === "dark" ? "dark" : "light",
     accent: p.accent || AUTO,
+    gisColor: gisColor(p.gisColor),
     design: p.design || "",
     order: orderOf(p.order),
     photos: Array.isArray(p.photos) ? [...p.photos] : [],
@@ -259,7 +262,7 @@ export function editor({
  ${section("design", "paint", tr("Дайын дизайндар", "Готовые дизайны", "Designs"), design(d))}
  ${section("logo", "photo", logoLabel(), `<h3>${tr("Логотип", "Логотип", "Logo")}</h3>${d.logo ? `<img class="thumb" alt="" src="${esc(d.logo.startsWith("data:image/") ? d.logo : webUrl(d.logo))}">${btn("clearLogo", remove())}` : ""}${upload("logo", media())}${upload("logo", camera(), false, true)}${input("logo", "URL", d.logo.startsWith("data:") ? "" : d.logo, 1500, "url", "https://")}<h3>${tr("Фон", "Фон", "Cover")}</h3>${d.cover ? `<img class="thumb" alt="" src="${esc(d.cover)}">${btn("clearCover", remove())}` : ""}${upload("cover", media())}`)}
  ${section("contacts", "phone", labels().social, f("phone", tr("Телефон", "Телефон", "Phone"), 30, "tel") + f("whatsapp", "WhatsApp", 30, "tel") + f("instagramUrl", "Instagram", 1500, "url", "https://") + f("tiktokUrl", "TikTok", 512, "url", "https://"))}
- ${section("review", "star", "2GIS / " + labels().review, f("gisUrl", "2GIS", 1500, "url", "https://2gis.kz/…") + f("bonusText", blockNames().Bonus, 500, "area"))}
+ ${section("review", "star", "2GIS / " + labels().review, f("gisUrl", "2GIS", 1500, "url", "https://2gis.kz/…") + picker(d.gisColor) + f("bonusText", blockNames().Bonus, 500, "area"))}
  ${section("promo", "tag", labels().promo, f("offer", tr("Ұсыныс", "Предложение", "Offer"), 320, "area") + f("offerStart", tr("Басталуы", "Начало", "Start"), 10, "date") + f("offerEnd", tr("Соңғы күн", "Последний день", "Last day"), 10, "date") + `<small>${tr("Астана уақыты. Мерзімі өткенде автоматты түрде жасырылады.", "Время Астаны. Скрывается после окончания акции.", "Astana time. Automatically hidden after the end date.")}</small>`)}
  ${section("menu", "menu", nameMenu(d.type), `${menu(d)}${btn("addCat", "+ " + category())}${f("menuText", tr("Мәзір мәтіні", "Меню текстом", "Menu text"), 10000, "area")}${f("menuUrl", "URL", 1500, "url", "https://")}<div class="stack">${d.menuImages.map((v, i) => `<div class="row"><img data-page="${i}" class="thumb" alt="${i + 1}">${move("menuImages", i, d.menuImages.length)}</div>`).join("")}</div>${upload("menu", media() + " · 5", true)}${upload("menu", camera(), false, true)}`)}
  ${section("wifi", "wifi", "Wi-Fi", f("wifiName", tr("Желі атауы", "Имя сети", "Network name"), 64) + f("wifiPass", tr("Құпиясөз", "Пароль", "Password"), 128) + `<small>${tr("Тек қонақ желісін қолданыңыз. Сілтемесі бар адам деректерді көре алады.", "Используйте гостевую сеть. Данные доступны по ссылке.", "Use a guest network only. Anyone with the link can access these details.")}</small>` + btn("qr", "Wi-Fi QR"))}
@@ -285,6 +288,7 @@ export function editor({
       resolveImage(id, d.menuImages[img.dataset.page])
         .then((src) => (img.src = src))
         .catch(() => (img.alt = failed()));
+    bindPicker($(".gis-picker"));
     const edit = $(".edit");
     edit.oninput = onInput;
     edit.onclick = onClick;
@@ -418,7 +422,7 @@ export function editor({
       case "links":
         return showLinks(id);
       case "stats":
-        return statistics(id);
+        return statistics(id, data.name);
       case "preview": {
         const scroll = scrollY,
           dlg = modal(view(), `<iframe title="${view()}"></iframe>`, "preview");

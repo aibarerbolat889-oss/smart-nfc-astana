@@ -1,3 +1,5 @@
+import { colorGis } from "./gis-color.js";
+import { swipeContacts, saveContact } from "./swipe.js";
 import {
   $,
   all,
@@ -43,7 +45,7 @@ import {
 import { imageUrl } from "./media.js";
 const themeKey = "smart_nfc_user_theme_v1";
 const anchor = (href, text, event = "", cls = "") =>
-  `<a class="btn ${cls}" data-event="${event}" href="${esc(href)}" target="_blank" rel="noopener noreferrer">${text}</a>`;
+  `<a class="btn ${cls}" data-event="${event}" href="${esc(href)}" target="${event === "gis" ? "_self" : "_blank"}" rel="noopener noreferrer">${text}</a>`;
 export function card(root, p, { id, preview = false, demo = false } = {}) {
   const b = p.blocks || {},
     shown = (k) => b["show" + k] !== false;
@@ -113,7 +115,7 @@ export function card(root, p, { id, preview = false, demo = false } = {}) {
           ? anchor(
               url,
               (k === "Whatsapp"
-                ? icon("phone")
+                ? '<img alt="" width="26" height="26" src="./assets/icons/whatsapp.svg">'
                 : `<img alt="" width="24" height="24" src="./assets/icons/${k.toLowerCase()}.png">`) +
                 (k === "Whatsapp" ? "WhatsApp" : k),
               key,
@@ -122,19 +124,19 @@ export function card(root, p, { id, preview = false, demo = false } = {}) {
       )
       .join("");
     const contacts =
-      (phone && shown("Phone")
-        ? anchor(
-            "tel:+" + phone,
-            icon("phone") + tr("Қоңырау шалу", "Позвонить", "Call"),
-            "call",
-          )
-        : "") +
       ((phone && shown("Phone")) || (wa && shown("Whatsapp"))
         ? btn(
             "contact",
             tr("Контакт сақтау", "Сохранить контакт", "Save contact"),
             "",
             "contact",
+          )
+        : "") +
+      (phone && shown("Phone")
+        ? anchor(
+            "tel:+" + phone,
+            icon("phone") + tr("Қоңырау шалу", "Позвонить", "Call"),
+            "call",
           )
         : "");
     if (social || contacts)
@@ -147,13 +149,15 @@ export function card(root, p, { id, preview = false, demo = false } = {}) {
     root.classList.add("public");
     root.dataset.look = style?.[3] ?? 0;
     root.dataset.mode = theme;
-    root.innerHTML = `<article class="card"><header class="hero"><div class="tools">${only("share", "share", tr("Бөлісу", "Поделиться", "Share"))}${demo ? "DEMO" : ""}${preview ? "" : languages()}${only("theme", "theme", tr("Тақырыпты өзгерту", "Сменить тему", "Switch theme"))}</div><div class="identity"><div class="seal"><img width="88" height="88" hidden fetchpriority="high" alt=""><span>${esc(Array.from(name).slice(0, 2).join("").toUpperCase())}</span></div><h1>${esc(name)}</h1>${p.subtitle ? `<p>${esc(p.subtitle)}</p>` : ""}</div></header><div class="sheet">${orderOf(
+    root.innerHTML = `<article class="card"><header class="hero"><div class="tools">${only("share", "share", tr("Бөлісу", "Поделиться", "Share"))}${demo ? "<span>DEMO</span>" : ""}${preview ? "" : languages()}${only("theme", theme === "light" ? "theme" : "sun", tr("Тақырыпты өзгерту", "Сменить тему", "Switch theme"))}</div><div class="identity"><div class="seal"><img width="88" height="88" hidden fetchpriority="high" alt=""><span>${esc(Array.from(name).slice(0, 2).join("").toUpperCase())}</span></div><h1>${esc(name)}</h1>${p.subtitle ? `<p>${esc(p.subtitle)}</p>` : ""}</div></header><div class="sheet">${orderOf(
       p.order,
     )
       .map((k) => section[k] || "")
       .join(
         "",
       )}<footer>${id && !preview ? btn("lock", "Smart NFC", "quiet", "lock") : "Smart NFC"}</footer></div></article>`;
+    if (map) colorGis($('[data-act="review"]', root), p.gisColor);
+    swipeContacts($(".social", root));
     const img = $(".seal img", root);
     applyCover($(".hero", root), media.cover);
     bindLogo(img, demo ? media.logo : imageUrl(media.logo), (show, color) => {
@@ -200,6 +204,7 @@ export function card(root, p, { id, preview = false, demo = false } = {}) {
       return;
     }
     const act = hit.dataset.act;
+    if (!act) return;
     if (act === "theme") {
       theme = theme === "dark" ? "light" : "dark";
       if (!preview) store(themeKey, theme);
@@ -223,26 +228,7 @@ export function card(root, p, { id, preview = false, demo = false } = {}) {
     }
     if (act === "contact") {
       if (preview || demo) return prevent();
-      const clean = (v) =>
-        str(v)
-          .replace(/\\/g, "\\\\")
-          .replace(/\r?\n/g, "\\n")
-          .replace(/[;,]/g, "\\$&");
-      const data = [
-        "BEGIN:VCARD",
-        "VERSION:3.0",
-        "FN:" + clean(name),
-        "N:" + clean(name) + ";;;;",
-        "TEL;TYPE=WORK:+" + ((shown("Phone") && phone) || wa),
-        "URL:" + clean(location.href),
-        "END:VCARD",
-        "",
-      ].join("\r\n");
-      const a = document.createElement("a");
-      a.href = URL.createObjectURL(new Blob([data], { type: "text/vcard" }));
-      a.download = "contact.vcf";
-      a.click();
-      setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+      saveContact(name, (shown("Phone") && phone) || wa);
       return;
     }
     if (act === "wifi" || act === "menu") event(act);

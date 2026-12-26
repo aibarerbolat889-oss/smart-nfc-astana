@@ -58,7 +58,14 @@ async function run() {
   if (data.statsEnabled === true && id) track(id, "view");
   if (id)
     window.addEventListener("pageshow", (e) => {
-      if (e.persisted) location.reload();
+      if (!e.persisted) return;
+      profile()
+        .then((fresh) => {
+          if (JSON.stringify(fresh) !== JSON.stringify(data)) location.reload();
+        })
+        .catch((err) => {
+          if (["403", "404"].includes(err.message)) location.reload();
+        });
     });
 }
 run().catch(async (e) => {
