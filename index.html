@@ -4,7 +4,7 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover">
     <link rel="preconnect" href="https://firestore.googleapis.com" crossorigin>
     <link rel="modulepreload" href="./brand.js?v=34ad4894d01c">
     <title>Smart NFC — Цифрлық Бизнес Карта</title>
@@ -61,7 +61,7 @@ html.profile-loading .app-shell{border:0}
   #wifi-modal .my-4{margin-bottom:0}
 }
 </style>
-</head>
+<link rel="stylesheet" href="./app/collapse.css"><script type="module">import {classicHeader} from "./app/collapse.js";const obs=new MutationObserver(()=>{if(document.querySelector(".header-backdrop")){obs.disconnect();classicHeader()}});if(document.querySelector(".header-backdrop"))classicHeader();else obs.observe(document.body,{childList:true,subtree:true})</script></head>
 
 <body class="min-h-screen flex justify-center items-start sm:py-6 px-0 sm:px-4 font-sans antialiased">
 
@@ -76,3 +76,4 @@ html.profile-loading .app-shell{border:0}
 
 </body>
 </html>
+
